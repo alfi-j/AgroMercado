@@ -1,4 +1,10 @@
-import { type LucideIcon, Coffee, Wheat } from 'lucide-react';
+import { type LucideIcon, Coffee, Wheat, Leaf } from 'lucide-react';
+
+export const ICONS: Record<string, LucideIcon> = {
+  Coffee: Coffee,
+  Wheat: Wheat,
+  Leaf: Leaf,
+};
 
 export interface PriceData {
   date: string;
@@ -8,7 +14,7 @@ export interface PriceData {
 export interface AgroGood {
   id: string;
   name: string;
-  icon: LucideIcon;
+  icon: keyof typeof ICONS;
   currentPrice: number;
   lastPrice: number;
   priceHistory: PriceData[];
@@ -43,7 +49,7 @@ const agroGoods: AgroGood[] = [
   {
     id: 'cocoa',
     name: 'Cocoa',
-    icon: Coffee,
+    icon: 'Coffee',
     currentPrice: parseFloat(cocoaHistory[cocoaHistory.length - 1].price.toFixed(2)),
     lastPrice: parseFloat(cocoaHistory[cocoaHistory.length - 2].price.toFixed(2)),
     priceHistory: cocoaHistory,
@@ -52,7 +58,7 @@ const agroGoods: AgroGood[] = [
   {
     id: 'coffee',
     name: 'Coffee',
-    icon: Coffee,
+    icon: 'Coffee',
     currentPrice: parseFloat(coffeeHistory[coffeeHistory.length - 1].price.toFixed(2)),
     lastPrice: parseFloat(coffeeHistory[coffeeHistory.length - 2].price.toFixed(2)),
     priceHistory: coffeeHistory,
@@ -61,7 +67,7 @@ const agroGoods: AgroGood[] = [
   {
     id: 'maize',
     name: 'Maize (Corn)',
-    icon: Wheat,
+    icon: 'Wheat',
     currentPrice: parseFloat(maizeHistory[maizeHistory.length - 1].price.toFixed(2)),
     lastPrice: parseFloat(maizeHistory[maizeHistory.length - 2].price.toFixed(2)),
     priceHistory: maizeHistory,

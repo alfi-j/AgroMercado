@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
-import { type AgroGood, getAveragePrice, getPriceChangePercentage } from '@/lib/data';
+import { type AgroGood, getAveragePrice, getPriceChangePercentage, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
 
 export function ProductDetailClient({ good }: { good: AgroGood }) {
@@ -27,12 +27,13 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
   const percentageChange = getPriceChangePercentage(good.currentPrice, good.lastPrice);
   const isPositive = percentageChange >= 0;
   const averagePrice = getAveragePrice(good.priceHistory);
+  const Icon = ICONS[good.icon];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         <div className="p-3 rounded-lg bg-primary/10">
-            <good.icon className="w-8 h-8 text-primary" />
+            {Icon && <Icon className="w-8 h-8 text-primary" />}
         </div>
         <div>
             <h1 className="text-4xl font-bold font-headline">{good.name}</h1>

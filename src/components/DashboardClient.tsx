@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { RefreshCw, ArrowUp, ArrowDown } from 'lucide-react';
-import { type AgroGood, getPriceChangePercentage } from '@/lib/data';
+import { type AgroGood, getPriceChangePercentage, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Onboarding } from './Onboarding';
 
@@ -58,6 +58,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
           {goods.map((good) => {
             const percentageChange = getPriceChangePercentage(good.currentPrice, good.lastPrice);
             const isPositive = percentageChange >= 0;
+            const Icon = ICONS[good.icon];
 
             return (
               <motion.div
@@ -73,7 +74,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                       <div className="flex items-center gap-3">
                         <div className="p-2 rounded-lg bg-primary/10">
-                          <good.icon className="w-6 h-6 text-primary" />
+                          {Icon && <Icon className="w-6 h-6 text-primary" />}
                         </div>
                         <CardTitle className="text-xl font-headline">{good.name}</CardTitle>
                       </div>
