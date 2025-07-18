@@ -1,0 +1,103 @@
+"use client";
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { RefreshCw, ArrowUp, ArrowDown } from 'lucide-react';
+import { type AgroGood, getPriceChangePercentage } from '@/lib/data';
+import { useSettings } from '@/contexts/SettingsContext';
+import { Onboarding } from './Onboarding';
+
+const refreshData = (goods: AgroGood[]): AgroGood[] => {
+  return goods.map(good => {
+    const newPrice = good.currentPrice * (1 + (Math.random() - 0.5) * 0.05); // +/- 2.5%
+    return {
+      ...good,
+      lastPrice: good.currentPrice,
+      currentPrice: parseFloat(newPrice.toFixed(2)),
+    };
+  });
+};
+
+export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) {
+  const [goods, setGoods] = useState(initialGoods);
+  const [isLoading, setIsLoading] = useState(false);
+  const { formatCurrency } = useSettings();
+
+  const handleRefresh = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setGoods(prevGoods => refreshData(prevGoods));
+      setIsLoading(false);
+    }, 700);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h1 className="text-3xl font-bold font-headline text-foreground">Market Dashboard</h1>
+          <p className="text-muted-foreground">Live prices for key agricultural commodities.</p>
+        </div>
+        <Button onClick={handleRefresh} disabled={isLoading}>
+          <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+          {isLoading ? 'Refreshing...' : 'Refresh Prices'}
+        </Button>
+      </div>
+
+      <AnimatePresence>
+        <motion.div 
+          className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          {goods.map((good) => {
+            const percentageChange = getPriceChangePercentage(good.currentPrice, good.lastPrice);
+            const isPositive = percentageChange >= 0;
+
+            return (
+              <motion.div
+                key={good.id}
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Link href={`/products/${good.id}`} className="block group">
+                  <Card className="h-full transition-all duration-300 border-2 border-transparent group-hover:shadow-lg group-hover:border-primary/50">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg bg-primary/10">
+                          <good.icon className="w-6 h-6 text-primary" />
+                        </div>
+                        <CardTitle className="text-xl font-headline">{good.name}</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-3xl font-bold text-foreground">
+                        {formatCurrency(good.currentPrice)}
+                      </div>
+                      <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
+                        <Badge variant={isPositive ? 'default' : 'destructive'} className="flex items-center">
+                           {isPositive ? <ArrowUp className="w-4 h-4 mr-1"/> : <ArrowDown className="w-4 h-4 mr-1" />}
+                           {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
+                        </Badge>
+                        <span>vs last price</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+      <Onboarding />
+    </div>
+  );
+}

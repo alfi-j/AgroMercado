@@ -1,0 +1,123 @@
+"use client";
+
+import { useMemo } from 'react';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet } from 'lucide-react';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
+import { type AgroGood, getAveragePrice, getPriceChangePercentage } from '@/lib/data';
+import { useSettings } from '@/contexts/SettingsContext';
+
+export function ProductDetailClient({ good }: { good: AgroGood }) {
+  const { formatCurrency, settings } = useSettings();
+
+  const chartData = useMemo(() => good.priceHistory.map(p => ({
+    date: p.date,
+    price: p.price,
+  })), [good.priceHistory]);
+
+  const chartConfig = {
+    price: {
+      label: `Price (${settings.currency})`,
+      color: "hsl(var(--primary))",
+    },
+  } satisfies ChartConfig;
+
+  const percentageChange = getPriceChangePercentage(good.currentPrice, good.lastPrice);
+  const isPositive = percentageChange >= 0;
+  const averagePrice = getAveragePrice(good.priceHistory);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <div className="p-3 rounded-lg bg-primary/10">
+            <good.icon className="w-8 h-8 text-primary" />
+        </div>
+        <div>
+            <h1 className="text-4xl font-bold font-headline">{good.name}</h1>
+            <p className="text-muted-foreground">{good.description}</p>
+        </div>
+      </div>
+      
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Current Price</CardTitle>
+            <Wallet className="w-4 h-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{formatCurrency(good.currentPrice)}</div>
+            <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
+                <Badge variant={isPositive ? 'default' : 'destructive'} className="flex items-center">
+                    {isPositive ? <ArrowUp className="w-3 h-3 mr-0.5"/> : <ArrowDown className="w-3 h-3 mr-0.5" />}
+                    {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
+                </Badge>
+                <span> from last price</span>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">30-Day Average</CardTitle>
+            <CalendarDays className="w-4 h-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{formatCurrency(averagePrice)}</div>
+            <p className="text-xs text-muted-foreground">Average price over the last month</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <LineChartIcon className="w-5 h-5" />
+            30-Day Price Trend
+          </CardTitle>
+          <CardDescription>Price fluctuation over the last 30 days. All prices are in USD and converted to your local currency.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ChartContainer config={chartConfig} className="h-[300px] w-full">
+            <LineChart
+              accessibilityLayer
+              data={chartData}
+              margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+            >
+              <CartesianGrid vertical={false} strokeDasharray="3 3" />
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickFormatter={(value) => new Date(value).toLocaleDateString(settings.language, { month: 'short', day: 'numeric' })}
+              />
+              <YAxis 
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                domain={['dataMin - (dataMax-dataMin)*0.1', 'dataMax + (dataMax-dataMin)*0.1']}
+                tickFormatter={(value) => formatCurrency(Number(value)).replace(/(\.00|,[0-9]*)/g, '')}
+              />
+              <ChartTooltip
+                cursor={false}
+                content={<ChartTooltipContent 
+                    nameKey="price" 
+                    labelFormatter={(label, payload) => payload?.[0]?.payload.date ? new Date(payload[0].payload.date).toLocaleDateString(settings.language, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}
+                    formatter={(value) => formatCurrency(Number(value))}
+                />}
+              />
+              <Line
+                dataKey="price"
+                type="monotone"
+                stroke="var(--color-price)"
+                strokeWidth={2}
+                dot={false}
+              />
+            </LineChart>
+          </ChartContainer>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
