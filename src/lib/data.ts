@@ -76,11 +76,15 @@ const agroGoods: AgroGood[] = [
 ];
 
 export const getAgroGoods = (): AgroGood[] => {
-  return agroGoods;
+  return agroGoods.map(good => ({ ...good, name: '', description: '' }));
 };
 
 export const getAgroGoodById = (id: string): AgroGood | undefined => {
-  return agroGoods.find((good) => good.id === id);
+  const good = agroGoods.find((good) => good.id === id);
+  if (good) {
+    return { ...good, name: '', description: '' };
+  }
+  return undefined;
 };
 
 export const getAveragePrice = (history: PriceData[]): number => {

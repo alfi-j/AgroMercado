@@ -14,9 +14,11 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
+import { useSettings } from '@/contexts/SettingsContext';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = useSettings();
 
   return (
     <SidebarProvider>
@@ -33,11 +35,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuButton
                 asChild
                 isActive={pathname === '/'}
-                tooltip="Dashboard"
+                tooltip={t.sidebar.dashboard}
               >
                 <Link href="/">
                   <Home />
-                  <span>Dashboard</span>
+                  <span>{t.sidebar.dashboard}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -45,11 +47,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuButton
                 asChild
                 isActive={pathname.startsWith('/settings')}
-                tooltip="Settings"
+                tooltip={t.sidebar.settings}
               >
                 <Link href="/settings">
                   <Settings />
-                  <span>Settings</span>
+                  <span>{t.sidebar.settings}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

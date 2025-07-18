@@ -1,19 +1,20 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { locales, type Locale, type Translations } from '@/lib/locales';
 
 type Currency = 'USD' | 'GHS' | 'NGN' | 'BRL';
-type Language = 'en' | 'es';
 
 interface Settings {
   currency: Currency;
-  language: Language;
+  language: Locale;
 }
 
 interface SettingsContextType {
   settings: Settings;
   setSettings: (settings: Partial<Settings>) => void;
   formatCurrency: (value: number) => string;
+  t: Translations;
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
@@ -35,7 +36,7 @@ const conversionRates: Record<Currency, number> = {
 export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettingsState] = useState<Settings>({
     currency: 'USD',
-    language: 'en',
+    language: 'es', // Default to Spanish
   });
   const [isInitialized, setIsInitialized] = useState(false);
 
@@ -77,13 +78,15 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         maximumFractionDigits: 2,
     }).format(convertedValue);
   };
+
+  const t = locales[settings.language];
   
   if (!isInitialized) {
       return null;
   }
 
   return (
-    <SettingsContext.Provider value={{ settings, setSettings, formatCurrency }}>
+    <SettingsContext.Provider value={{ settings, setSettings, formatCurrency, t }}>
       {children}
     </SettingsContext.Provider>
   );

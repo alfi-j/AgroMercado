@@ -11,37 +11,39 @@ import {
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-
-const onboardingSteps = [
-    {
-        title: "Welcome to AgriValue!",
-        description: "Your personal guide to agricultural commodity prices. Let's take a quick tour.",
-        image: "https://placehold.co/400x300",
-        imageHint: "farm landscape"
-    },
-    {
-        title: "The Dashboard",
-        description: "Here you can see an overview of the latest prices for key goods. Click on any card to see more details.",
-        image: "https://placehold.co/400x300",
-        imageHint: "dashboard analytics"
-    },
-    {
-        title: "Detailed View & Trends",
-        description: "Dive deep into a specific commodity. View price history, averages, and trends on an interactive chart.",
-        image: "https://placehold.co/400x300",
-        imageHint: "stock chart"
-    },
-    {
-        title: "Customize Your Experience",
-        description: "Go to the Settings page to change your preferred language and currency. Your preferences are saved automatically.",
-        image: "https://placehold.co/400x300",
-        imageHint: "settings gear"
-    },
-];
+import { useSettings } from '@/contexts/SettingsContext';
 
 export function Onboarding() {
     const [isOpen, setIsOpen] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
+    const { t } = useSettings();
+
+    const onboardingSteps = [
+        {
+            title: t.onboarding.step1.title,
+            description: t.onboarding.step1.description,
+            image: "https://placehold.co/400x300",
+            imageHint: "farm landscape"
+        },
+        {
+            title: t.onboarding.step2.title,
+            description: t.onboarding.step2.description,
+            image: "https://placehold.co/400x300",
+            imageHint: "dashboard analytics"
+        },
+        {
+            title: t.onboarding.step3.title,
+            description: t.onboarding.step3.description,
+            image: "https://placehold.co/400x300",
+            imageHint: "stock chart"
+        },
+        {
+            title: t.onboarding.step4.title,
+            description: t.onboarding.step4.description,
+            image: "https://placehold.co/400x300",
+            imageHint: "settings gear"
+        },
+    ];
 
     useEffect(() => {
         setIsMounted(true);
@@ -90,7 +92,7 @@ export function Onboarding() {
                     <CarouselNext />
                 </Carousel>
                 <DialogFooter>
-                    <Button onClick={handleFinish} className="w-full">Get Started</Button>
+                    <Button onClick={handleFinish} className="w-full">{t.onboarding.getStarted}</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

@@ -25,7 +25,7 @@ const refreshData = (goods: AgroGood[]): AgroGood[] => {
 export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) {
   const [goods, setGoods] = useState(initialGoods);
   const [isLoading, setIsLoading] = useState(false);
-  const { formatCurrency } = useSettings();
+  const { formatCurrency, t } = useSettings();
 
   const handleRefresh = () => {
     setIsLoading(true);
@@ -39,12 +39,12 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold font-headline text-foreground">Market Dashboard</h1>
-          <p className="text-muted-foreground">Live prices for key agricultural commodities.</p>
+          <h1 className="text-3xl font-bold font-headline text-foreground">{t.dashboard.title}</h1>
+          <p className="text-muted-foreground">{t.dashboard.description}</p>
         </div>
         <Button onClick={handleRefresh} disabled={isLoading}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-          {isLoading ? 'Refreshing...' : 'Refresh Prices'}
+          {isLoading ? t.dashboard.refreshing : t.dashboard.refresh}
         </Button>
       </div>
 
@@ -76,7 +76,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
                         <div className="p-2 rounded-lg bg-primary/10">
                           {Icon && <Icon className="w-6 h-6 text-primary" />}
                         </div>
-                        <CardTitle className="text-xl font-headline">{good.name}</CardTitle>
+                        <CardTitle className="text-xl font-headline">{t.goods[good.id] || good.name}</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -88,7 +88,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
                            {isPositive ? <ArrowUp className="w-4 h-4 mr-1"/> : <ArrowDown className="w-4 h-4 mr-1" />}
                            {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
                         </Badge>
-                        <span>vs last price</span>
+                        <span>{t.dashboard.vsLastPrice}</span>
                       </div>
                     </CardContent>
                   </Card>

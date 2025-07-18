@@ -10,7 +10,7 @@ import { type AgroGood, getAveragePrice, getPriceChangePercentage, ICONS } from 
 import { useSettings } from '@/contexts/SettingsContext';
 
 export function ProductDetailClient({ good }: { good: AgroGood }) {
-  const { formatCurrency, settings } = useSettings();
+  const { formatCurrency, settings, t } = useSettings();
 
   const chartData = useMemo(() => good.priceHistory.map(p => ({
     date: p.date,
@@ -19,7 +19,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
 
   const chartConfig = {
     price: {
-      label: `Price (${settings.currency})`,
+      label: `${t.product.price} (${settings.currency})`,
       color: "hsl(var(--primary))",
     },
   } satisfies ChartConfig;
@@ -36,15 +36,15 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
             {Icon && <Icon className="w-8 h-8 text-primary" />}
         </div>
         <div>
-            <h1 className="text-4xl font-bold font-headline">{good.name}</h1>
-            <p className="text-muted-foreground">{good.description}</p>
+            <h1 className="text-4xl font-bold font-headline">{t.goods[good.id] || good.name}</h1>
+            <p className="text-muted-foreground">{t.descriptions[good.id] || good.description}</p>
         </div>
       </div>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Current Price</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.product.currentPrice}</CardTitle>
             <Wallet className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -54,18 +54,18 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
                     {isPositive ? <ArrowUp className="w-3 h-3 mr-0.5"/> : <ArrowDown className="w-3 h-3 mr-0.5" />}
                     {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
                 </Badge>
-                <span> from last price</span>
+                <span>{t.product.fromLastPrice}</span>
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">30-Day Average</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.product.thirtyDayAverage}</CardTitle>
             <CalendarDays className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{formatCurrency(averagePrice)}</div>
-            <p className="text-xs text-muted-foreground">Average price over the last month</p>
+            <p className="text-xs text-muted-foreground">{t.product.thirtyDayAverageDesc}</p>
           </CardContent>
         </Card>
       </div>
@@ -74,9 +74,9 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <LineChartIcon className="w-5 h-5" />
-            30-Day Price Trend
+            {t.product.thirtyDayTrend}
           </CardTitle>
-          <CardDescription>Price fluctuation over the last 30 days. All prices are in USD and converted to your local currency.</CardDescription>
+          <CardDescription>{t.product.thirtyDayTrendDesc}</CardDescription>
         </CardHeader>
         <CardContent>
           <ChartContainer config={chartConfig} className="h-[300px] w-full">

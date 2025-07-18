@@ -5,8 +5,8 @@ import { SettingsProvider } from '@/contexts/SettingsContext';
 import { AppLayout } from '@/components/AppLayout';
 
 export const metadata: Metadata = {
-  title: 'AgriValue - Agricultural Market Prices',
-  description: 'Track real-time prices for agricultural goods.',
+  title: 'AgriValue - Precios del Mercado Agrícola',
+  description: 'Rastree los precios en tiempo real de los productos agrícolas.',
 };
 
 export default function RootLayout({
