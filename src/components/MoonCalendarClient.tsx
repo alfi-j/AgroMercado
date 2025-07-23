@@ -2,7 +2,8 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { DayPicker, type DayProps, isSameDay } from 'react-day-picker';
+import { DayPicker, type DayProps } from 'react-day-picker';
+import { isSameDay } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, Moon, AlertCircle, CalendarCheck2 } from 'lucide-react';
@@ -25,8 +26,6 @@ interface MoonPhaseData {
   Phase: string;
   Distance: number;
   Illumination: number;
-  AngularDiameter: number;
-  DistanceToSun: number;
   SunAngularDiameter: number;
 }
 
@@ -297,6 +296,3 @@ export function MoonCalendarClient() {
         </div>
     )
 }
-
-
-    
