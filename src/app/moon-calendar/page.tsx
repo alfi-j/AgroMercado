@@ -1,5 +1,7 @@
 import { MoonCalendarClient } from '@/components/MoonCalendarClient';
+import { getSchedule } from '@/lib/data';
 
 export default function MoonCalendarPage() {
-  return <MoonCalendarClient />;
+  const schedule = getSchedule();
+  return <MoonCalendarClient initialSchedule={schedule} />;
 }

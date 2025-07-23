@@ -117,28 +117,33 @@ function CalendarSkeleton() {
     )
 }
 
-export function MoonCalendarClient() {
+export function MoonCalendarClient({ initialSchedule }: { initialSchedule: ScheduleItem[] }) {
     const { t, settings } = useSettings();
     const [month, setMonth] = useState(new Date());
     const [moonData, setMoonData] = useState<Record<string, MoonPhaseData>>({});
     const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [isMounted, setIsMounted] = useState(false);
 
      useEffect(() => {
+        setIsMounted(true);
         try {
             const storedSchedule = localStorage.getItem('agriValueSchedule');
             if (storedSchedule) {
-                const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
+                 const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
                     ...item,
                     date: new Date(item.date).toISOString().split('T')[0] + 'T00:00:00.000Z' // Normalize date
                 }));
                 setSchedule(parsed);
+            } else {
+                setSchedule(initialSchedule);
             }
         } catch (error) {
             console.error("Could not load schedule from localStorage", error);
+            setSchedule(initialSchedule);
         }
-    }, []);
+    }, [initialSchedule]);
 
     const fetchMoonData = useCallback(async (currentMonth: Date) => {
         setIsLoading(true);
@@ -185,8 +190,10 @@ export function MoonCalendarClient() {
     }, []);
 
     useEffect(() => {
-        fetchMoonData(month);
-    }, [month, fetchMoonData]);
+        if (isMounted) {
+            fetchMoonData(month);
+        }
+    }, [month, fetchMoonData, isMounted]);
 
     const handlePrevMonth = () => {
         setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1));
