@@ -9,7 +9,6 @@ import { Badge } from '@/components/ui/badge';
 import { RefreshCw, ArrowUp, ArrowDown } from 'lucide-react';
 import { type AgroGood, getPriceChangePercentage, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
-import { Onboarding } from './Onboarding';
 
 const refreshData = (goods: AgroGood[]): AgroGood[] => {
   return goods.map(good => {
@@ -98,7 +97,6 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
           })}
         </motion.div>
       </AnimatePresence>
-      <Onboarding />
     </div>
   );
 }
