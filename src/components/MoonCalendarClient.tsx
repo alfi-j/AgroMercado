@@ -7,7 +7,7 @@ import { DayPicker, type DayProps } from 'react-day-picker';
 import { isSameDay } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Moon, AlertCircle, CalendarCheck2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, AlertCircle, CalendarCheck2 } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
 import { type ScheduleItem } from '@/lib/data';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { locales } from '@/lib/locales';
 
 
 interface MoonPhaseData {
@@ -93,7 +94,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
     const dayContent = (
          <div className={cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-full w-full p-1 hover:border-primary/50 rounded-md transition-colors relative group",
+            "h-full w-full p-1 rounded-md transition-colors relative group",
             "flex flex-col items-center justify-center text-base sm:text-sm",
             isToday && "bg-accent/50 text-accent-foreground border-accent-foreground/50 border-2",
             isOutside && "text-muted-foreground opacity-50",
@@ -295,7 +296,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                         <CalendarSkeleton />
                     ) : error ? (
                          <Alert variant="destructive">
-                            <AlertCircle className="h-4 h-4" />
+                            <AlertCircle className="h-4 w-4" />
                             <AlertTitle>Error</AlertTitle>
                             <AlertDescription>{error}</AlertDescription>
                         </Alert>
