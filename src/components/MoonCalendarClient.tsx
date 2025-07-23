@@ -1,13 +1,16 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { DayPicker } from 'react-day-picker';
+import { DayPicker, type DayProps } from 'react-day-picker';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, Moon, AlertCircle } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from './ui/button';
 
 interface MoonPhaseData {
   Error: number;
@@ -45,34 +48,37 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
             title={phase}
             className={`${size} rounded-full overflow-hidden bg-gray-400 relative flex items-center justify-center border-2 border-slate-600`}
             style={{ 
-                background: `linear-gradient(90deg, #1f2937 ${50 - darkness/2}%, #fde047 ${50 - darkness/2}%, #fde047 ${50 + darkness/2}%, #1f2937 ${50 + darkness/2}%)`
+                background: `linear-gradient(90deg, #1f2937 ${50 - darkness/2}%, #fde047 ${50 - darkness/2}%, #fde047 ${50 + darkness/2}%, #fde047 ${50 + darkness/2}%)`
              }}
         >
         </div>
     );
 }
 
-function MoonDay(props: { date: Date, data?: MoonPhaseData }) {
+function MoonDay(props: DayProps & { data?: MoonPhaseData }) {
     const { t } = useSettings();
-    if (!props.data) {
-        return (
-            <div className="flex flex-col items-center justify-center h-full w-full relative">
-                {props.date.getDate()}
-            </div>
-        )
-    }
+    const { date, data } = props;
 
     return (
-        <div className="flex flex-col items-center justify-center h-full w-full relative group">
-            <div className="absolute top-1 right-1">
-                <MoonPhaseIcon illumination={props.data.Illumination} phase={props.data.Phase} className="w-4 h-4"/>
-            </div>
-            {props.date.getDate()}
-            <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
-                {props.data.Phase}
-            </div>
+        <div className={cn(
+            props.className,
+            buttonVariants({ variant: 'ghost' }),
+            "h-full w-full p-1 border border-transparent hover:border-primary/50 rounded-md transition-colors relative group",
+            "flex flex-col items-center justify-center"
+        )}>
+            {data && (
+                <div className="absolute top-1 right-1">
+                    <MoonPhaseIcon illumination={data.Illumination} phase={data.Phase} className="w-4 h-4"/>
+                </div>
+            )}
+            {date.getDate()}
+            {data && (
+                <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
+                    {data.Phase}
+                </div>
+            )}
         </div>
-    )
+    );
 }
 
 function CalendarSkeleton() {
@@ -190,7 +196,7 @@ export function MoonCalendarClient() {
                             showOutsideDays
                             fixedWeeks
                             components={{
-                                Day: ({ date }) => <MoonDay date={date} data={moonData[date.toISOString().split('T')[0]]} />,
+                                Day: (props) => <MoonDay {...props} data={moonData[props.date.toISOString().split('T')[0]]} />,
                                 IconLeft: () => null,
                                 IconRight: () => null,
                             }}
@@ -201,9 +207,11 @@ export function MoonCalendarClient() {
                                 head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                                 row: "flex w-full mt-2",
                                 cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                                day: "h-full w-full p-1 border border-transparent hover:border-primary/50 rounded-md transition-colors",
+                                day: "h-full w-full p-1", // Simplified, base styles are in MoonDay now
                                 day_today: "bg-accent/50 text-accent-foreground",
                                 day_outside: "text-muted-foreground opacity-50",
+                                day_disabled: "text-muted-foreground opacity-50",
+                                day_hidden: "invisible",
                             }}
                         />
                     )}
