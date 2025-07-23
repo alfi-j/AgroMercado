@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet, BookOpen } from 'lucide-react';
@@ -132,7 +133,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         <CardContent>
             {guide && (
                 <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
-                    <div dangerouslySetInnerHTML={{ __html: guide.replace(/\n/g, '<br />') }} />
+                    <ReactMarkdown>{guide}</ReactMarkdown>
                 </div>
             )}
         </CardContent>
