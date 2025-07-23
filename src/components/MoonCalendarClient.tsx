@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
@@ -121,29 +122,32 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
     const { t, settings } = useSettings();
     const [month, setMonth] = useState(new Date());
     const [moonData, setMoonData] = useState<Record<string, MoonPhaseData>>({});
-    const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
+    const [schedule, setSchedule] = useState<ScheduleItem[]>(initialSchedule);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [isMounted, setIsMounted] = useState(false);
 
-     useEffect(() => {
+    useEffect(() => {
         setIsMounted(true);
-        try {
-            const storedSchedule = localStorage.getItem('agriValueSchedule');
-            if (storedSchedule) {
-                 const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
-                    ...item,
-                    date: new Date(item.date).toISOString().split('T')[0] + 'T00:00:00.000Z' // Normalize date
-                }));
-                setSchedule(parsed);
-            } else {
-                setSchedule(initialSchedule);
+    }, []);
+
+     useEffect(() => {
+        if (isMounted) {
+            try {
+                const storedSchedule = localStorage.getItem('agriValueSchedule');
+                if (storedSchedule) {
+                     const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
+                        ...item,
+                        date: new Date(item.date).toISOString().split('T')[0] + 'T00:00:00.000Z' // Normalize date
+                    }));
+                    setSchedule(parsed);
+                }
+            } catch (error) {
+                console.error("Could not load schedule from localStorage", error);
+                // Fallback to initial schedule is already handled by useState
             }
-        } catch (error) {
-            console.error("Could not load schedule from localStorage", error);
-            setSchedule(initialSchedule);
         }
-    }, [initialSchedule]);
+    }, [isMounted]);
 
     const fetchMoonData = useCallback(async (currentMonth: Date) => {
         setIsLoading(true);
@@ -208,7 +212,8 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
     const scheduledTasksPerDay = useMemo(() => {
         return schedule.reduce((acc, task) => {
             const taskDate = new Date(task.date);
-            const key = taskDate.toISOString().split('T')[0];
+            // Ensure we are using UTC date to avoid timezone issues with keys
+            const key = new Date(Date.UTC(taskDate.getFullYear(), taskDate.getMonth(), taskDate.getDate())).toISOString().split('T')[0];
             if (!acc[key]) {
                 acc[key] = [];
             }
@@ -258,13 +263,16 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                             showOutsideDays
                             fixedWeeks
                             components={{
-                                Day: (props) => (
-                                    <MoonDay 
-                                        {...props} 
-                                        data={moonData[props.date.toISOString().split('T')[0]]}
-                                        scheduledTasks={scheduledTasksPerDay[props.date.toISOString().split('T')[0]] || []} 
-                                    />
-                                ),
+                                Day: (props) => {
+                                    const dateKey = new Date(Date.UTC(props.date.getFullYear(), props.date.getMonth(), props.date.getDate())).toISOString().split('T')[0];
+                                    return (
+                                        <MoonDay 
+                                            {...props} 
+                                            data={moonData[props.date.toISOString().split('T')[0]]}
+                                            scheduledTasks={scheduledTasksPerDay[dateKey] || []} 
+                                        />
+                                    );
+                                },
                                 IconLeft: () => null,
                                 IconRight: () => null,
                             }}
@@ -303,3 +311,5 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
+
+    
