@@ -16,6 +16,7 @@ import { buttonVariants } from './ui/button';
 import { type ScheduleItem } from '@/lib/data';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { locales } from '@/lib/locales';
+import { es } from 'date-fns/locale';
 
 
 interface MoonPhaseData {
@@ -61,7 +62,8 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
 
 const phaseApiMap: { [key: string]: string } = {
     "3rd Quarter": "Last Quarter",
-    "Dark Moon": "New Moon"
+    "Dark Moon": "New Moon",
+    "1st Quarter": "First Quarter",
 };
 
 const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCalendar']['phases'] } = {
@@ -254,7 +256,8 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1));
     };
 
-    const locale = settings.language === 'es' ? 'es' : 'en-US';
+    const locale = settings.language === 'es' ? es : undefined;
+    const localeString = settings.language === 'es' ? 'es-ES' : 'en-US';
     const isLoading = loadingYears[month.getFullYear()] || false;
     const currentYearData = moonDataByYear[month.getFullYear()] || {};
 
@@ -283,7 +286,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
             <Card>
                 <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                     <CardTitle>
-                        {new Date(month).toLocaleDateString(locale, {
+                        {new Date(month).toLocaleDateString(localeString, {
                             month: 'long',
                             year: 'numeric'
                         })}
@@ -308,6 +311,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                         </Alert>
                     ) : (
                         <DayPicker
+                            locale={locale}
                             month={month}
                             onMonthChange={setMonth}
                             mode="single"
