@@ -108,7 +108,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         } else {
             setSchedule(sortSchedule([...schedule, newOrUpdatedItem]));
         }
-        form.reset(defaultFormValues);
+        form.reset({ ...defaultFormValues, task: '' });
         setIsDialogOpen(false);
     };
 
@@ -173,11 +173,11 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                 </div>
                 <Dialog open={isDialogOpen} onOpenChange={(open) => {
                     setIsDialogOpen(open);
-                    if (!open) form.reset(defaultFormValues);
+                    if (!open) form.reset({ ...defaultFormValues, task: '' });
                 }}>
                     <DialogTrigger asChild>
                         <Button onClick={() => {
-                            form.reset(defaultFormValues);
+                            form.reset({ ...defaultFormValues, task: '' });
                             setIsDialogOpen(true);
                         }}>
                             <PlusCircle className="mr-2 h-4 w-4" />
@@ -203,7 +203,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                         </FormItem>
                                     )}
                                 />
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <FormField
                                     control={form.control}
                                     name="category"
@@ -316,7 +316,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                             {groupedSchedule[date].map(item => {
                                 const Icon = ICONS[item.icon];
                                 return (
-                                    <Card key={item.id} className="ml-2">
+                                    <Card key={item.id} className="ml-0 sm:ml-2">
                                         <CardHeader>
                                             <div className="flex justify-between items-start">
                                                 <div>
@@ -329,14 +329,14 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                 </div>
                                             </div>
                                         </CardHeader>
-                                         <CardFooter className="flex justify-end gap-2">
-                                            <Button variant="outline" size="sm" onClick={() => handleEdit(item)}>
+                                         <CardFooter className="flex flex-col sm:flex-row sm:justify-end gap-2">
+                                            <Button variant="outline" size="sm" onClick={() => handleEdit(item)} className="w-full sm:w-auto">
                                                 <Edit className="mr-2 h-4 w-4" />
                                                 {t.schedule.editTask}
                                             </Button>
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>
-                                                    <Button variant="destructive" size="sm">
+                                                    <Button variant="destructive" size="sm" className="w-full sm:w-auto">
                                                         <Trash2 className="mr-2 h-4 w-4" />
                                                         {t.schedule.deleteTask}
                                                     </Button>

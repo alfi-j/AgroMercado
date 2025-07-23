@@ -74,6 +74,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
             "flex flex-col items-center justify-center",
             isToday && "bg-accent/50 text-accent-foreground border-accent-foreground/50 border-2",
             isOutside && "text-muted-foreground opacity-50",
+            "border border-border/50"
         )}>
             {data && (
                 <div className="absolute top-1 right-1">
@@ -117,7 +118,7 @@ function CalendarSkeleton() {
     return (
         <div className="grid grid-cols-7 gap-2">
             {Array.from({ length: 35 }).map((_, i) => (
-                <Skeleton key={i} className="h-20 w-full" />
+                <Skeleton key={i} className="h-16 sm:h-20 w-full" />
             ))}
         </div>
     )
@@ -289,7 +290,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                                 head_row: "flex",
                                 head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                                 row: "flex w-full mt-2",
-                                cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20 border",
+                                cell: "h-16 sm:h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
                                 day_today: "bg-accent/50 text-accent-foreground",
                                 day_hidden: "invisible",
                             }}
@@ -318,5 +319,3 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
-
-    

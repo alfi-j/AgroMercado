@@ -32,12 +32,12 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row items-center gap-4">
         <div className="p-3 rounded-lg bg-primary/10">
             {Icon && <Icon className="w-8 h-8 text-primary" />}
         </div>
-        <div>
-            <h1 className="text-4xl font-bold font-headline">{t.goods[good.id] || good.name}</h1>
+        <div className="text-center sm:text-left">
+            <h1 className="text-3xl sm:text-4xl font-bold font-headline">{t.goods[good.id] || good.name}</h1>
             <p className="text-muted-foreground">{t.descriptions[good.id] || good.description}</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
           <CardDescription>{t.product.thirtyDayTrendDesc}</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[300px] w-full">
+          <ChartContainer config={chartConfig} className="h-[250px] sm:h-[300px] w-full">
             <LineChart
               accessibilityLayer
               data={chartData}

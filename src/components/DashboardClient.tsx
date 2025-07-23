@@ -41,7 +41,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
           <h1 className="text-3xl font-bold font-headline text-foreground">{t.dashboard.title}</h1>
           <p className="text-muted-foreground">{t.dashboard.description}</p>
         </div>
-        <Button onClick={handleRefresh} disabled={isLoading}>
+        <Button onClick={handleRefresh} disabled={isLoading} className="w-full sm:w-auto">
           <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
           {isLoading ? t.dashboard.refreshing : t.dashboard.refresh}
         </Button>
@@ -75,11 +75,11 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
                         <div className="p-2 rounded-lg bg-primary/10">
                           {Icon && <Icon className="w-6 h-6 text-primary" />}
                         </div>
-                        <CardTitle className="text-xl font-headline">{t.goods[good.id] || good.name}</CardTitle>
+                        <CardTitle className="text-lg sm:text-xl font-headline">{t.goods[good.id] || good.name}</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-3xl font-bold text-foreground">
+                      <div className="text-2xl sm:text-3xl font-bold text-foreground">
                         {formatCurrency(good.currentPrice)}
                       </div>
                       <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
