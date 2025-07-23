@@ -1,62 +1,27 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Moon, AlertCircle } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-const MOON_CYCLE = 29.530588853;
-
-// More accurate reference date for a known new moon
-// January 6, 2000, 18:14 UTC
-const KNOWN_NEW_MOON = new Date('2000-01-06T18:14:00Z');
-
-function getJulianDate(date: Date): number {
-  return date.getTime() / 86400000 + 2440587.5;
-}
-
-function getMoonPhase(date: Date): number {
-  const julianDate = getJulianDate(date);
-  const knownNewMoonJulian = getJulianDate(KNOWN_NEW_MOON);
-  const daysSinceNewMoon = julianDate - knownNewMoonJulian;
-  const phase = (daysSinceNewMoon % MOON_CYCLE) / MOON_CYCLE;
-  return phase; // 0 = New Moon, 0.5 = Full Moon
-}
-
-function MoonPhaseIcon({ phase, className }: { phase: number, className?: string }) {
-    const size = className || "w-6 h-6";
-    // phase: 0=new, 0.25=first quarter, 0.5=full, 0.75=last quarter
-    const rotation = phase * 360;
-
-    return (
-        <div className={`${size} rounded-full overflow-hidden bg-gray-400 relative flex items-center justify-center`}>
-            <div className='absolute inset-0 bg-yellow-300' />
-            <div 
-                className="absolute inset-0 bg-gray-700"
-                style={{
-                    transform: `rotateY(${rotation}deg)`
-                }}
-            />
-        </div>
-    );
-}
-
-const phaseNames = (t: any) => [
-  t.moonCalendar.phases.newMoon,       // 0
-  t.moonCalendar.phases.waxingCrescent, // 1
-  t.moonCalendar.phases.firstQuarter,   // 2
-  t.moonCalendar.phases.waxingGibbous,  // 3
-  t.moonCalendar.phases.fullMoon,       // 4
-  t.moonCalendar.phases.waningGibbous,  // 5
-  t.moonCalendar.phases.lastQuarter,    // 6
-  t.moonCalendar.phases.waningCrescent  // 7
-];
-
-function getPhaseName(phase: number, t: any): string {
-    const phaseIndex = Math.floor(phase * 8 + 0.5) % 8;
-    return phaseNames(t)[phaseIndex];
+interface MoonPhaseData {
+  Error: number;
+  ErrorMsg: string;
+  TargetDate: string;
+  Moon: string[];
+  Index: number;
+  Age: number;
+  Phase: string;
+  Distance: number;
+  Illumination: number;
+  AngularDiameter: number;
+  DistanceToSun: number;
+  SunAngularDiameter: number;
 }
 
 const legendPhases = (t: any) => [
@@ -66,18 +31,56 @@ const legendPhases = (t: any) => [
     { name: t.moonCalendar.phases.lastQuarter, phase: 0.75 },
 ];
 
-function MoonDay(props: { date: Date }) {
-    const phase = getMoonPhase(props.date);
+
+function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
+    const size = className || "w-6 h-6";
+    // A simplified visual representation based on illumination
+    // For a more accurate icon, we'd need to map phase names to specific visuals
+    // or use the 'Age' property to calculate the exact rotation like before.
+    // This is a placeholder for simplicity.
+    const darkness = Math.round(illumination * 100);
+
+    return (
+        <div 
+            title={phase}
+            className={`${size} rounded-full overflow-hidden bg-gray-400 relative flex items-center justify-center border-2 border-slate-600`}
+            style={{ 
+                background: `linear-gradient(90deg, #1f2937 ${50 - darkness/2}%, #fde047 ${50 - darkness/2}%, #fde047 ${50 + darkness/2}%, #1f2937 ${50 + darkness/2}%)`
+             }}
+        >
+        </div>
+    );
+}
+
+function MoonDay(props: { date: Date, data?: MoonPhaseData }) {
     const { t } = useSettings();
+    if (!props.data) {
+        return (
+            <div className="flex flex-col items-center justify-center h-full w-full relative">
+                {props.date.getDate()}
+            </div>
+        )
+    }
+
     return (
         <div className="flex flex-col items-center justify-center h-full w-full relative group">
-            <div className="absolute top-0 right-0">
-                <MoonPhaseIcon phase={phase} className="w-4 h-4"/>
+            <div className="absolute top-1 right-1">
+                <MoonPhaseIcon illumination={props.data.Illumination} phase={props.data.Phase} className="w-4 h-4"/>
             </div>
             {props.date.getDate()}
-            <div className="absolute bottom-0 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                {getPhaseName(phase, t)}
+            <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
+                {props.data.Phase}
             </div>
+        </div>
+    )
+}
+
+function CalendarSkeleton() {
+    return (
+        <div className="grid grid-cols-7 gap-2">
+            {Array.from({ length: 35 }).map((_, i) => (
+                <Skeleton key={i} className="h-20 w-full" />
+            ))}
         </div>
     )
 }
@@ -85,6 +88,57 @@ function MoonDay(props: { date: Date }) {
 export function MoonCalendarClient() {
     const { t, settings } = useSettings();
     const [month, setMonth] = useState(new Date());
+    const [moonData, setMoonData] = useState<Record<string, MoonPhaseData>>({});
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    const fetchMoonData = useCallback(async (currentMonth: Date) => {
+        setIsLoading(true);
+        setError(null);
+
+        const year = currentMonth.getFullYear();
+        const month = currentMonth.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        const timestamps = Array.from({ length: daysInMonth }, (_, i) => {
+            const date = new Date(year, month, i + 1);
+            return Math.floor(date.getTime() / 1000);
+        });
+
+        const queryParams = timestamps.map(ts => `d[]=${ts}`).join('&');
+        const url = `https://api.farmsense.net/v1/moonphases/?${queryParams}`;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`API error: ${response.statusText}`);
+            }
+            const data: MoonPhaseData[] = await response.json();
+            
+            if (data?.[0]?.Error !== 0) {
+                 throw new Error(data?.[0]?.ErrorMsg || 'Unknown API error');
+            }
+
+            const dataMap = data.reduce((acc, phase) => {
+                 const date = new Date(parseInt(phase.TargetDate) * 1000);
+                 const key = date.toISOString().split('T')[0];
+                 acc[key] = phase;
+                 return acc;
+            }, {} as Record<string, MoonPhaseData>);
+
+            setMoonData(dataMap);
+
+        } catch (e: any) {
+            console.error("Failed to fetch moon phases:", e);
+            setError(e.message || "Could not retrieve moon data. Please try again later.");
+        } finally {
+            setIsLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        fetchMoonData(month);
+    }, [month, fetchMoonData]);
 
     const handlePrevMonth = () => {
         setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1));
@@ -103,7 +157,7 @@ export function MoonCalendarClient() {
                 <p className="text-muted-foreground">{t.moonCalendar.description}</p>
             </div>
             <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
+                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                     <CardTitle>
                         {new Date(month).toLocaleDateString(locale, {
                             month: 'long',
@@ -111,38 +165,48 @@ export function MoonCalendarClient() {
                         })}
                     </CardTitle>
                     <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" onClick={handlePrevMonth}>
+                        <Button variant="outline" size="icon" onClick={handlePrevMonth} disabled={isLoading}>
                             <ChevronLeft className="w-4 h-4" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={handleNextMonth}>
+                        <Button variant="outline" size="icon" onClick={handleNextMonth} disabled={isLoading}>
                             <ChevronRight className="w-4 h-4" />
                         </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <DayPicker
-                        month={month}
-                        onMonthChange={setMonth}
-                        mode="single"
-                        showOutsideDays
-                        fixedWeeks
-                        components={{
-                            Day: ({ date }) => <MoonDay date={date} />,
-                            IconLeft: () => null,
-                            IconRight: () => null,
-                        }}
-                        className="w-full"
-                        classNames={{
-                            table: "w-full border-collapse space-y-1",
-                            head_row: "flex",
-                            head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
-                            row: "flex w-full mt-2",
-                            cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                            day: "h-full w-full p-1",
-                            day_today: "bg-accent text-accent-foreground",
-                            day_outside: "text-muted-foreground opacity-50",
-                        }}
-                    />
+                    {isLoading ? (
+                        <CalendarSkeleton />
+                    ) : error ? (
+                         <Alert variant="destructive">
+                            <AlertCircle className="h-4 w-4" />
+                            <AlertTitle>Error</AlertTitle>
+                            <AlertDescription>{error}</AlertDescription>
+                        </Alert>
+                    ) : (
+                        <DayPicker
+                            month={month}
+                            onMonthChange={setMonth}
+                            mode="single"
+                            showOutsideDays
+                            fixedWeeks
+                            components={{
+                                Day: ({ date }) => <MoonDay date={date} data={moonData[date.toISOString().split('T')[0]]} />,
+                                IconLeft: () => null,
+                                IconRight: () => null,
+                            }}
+                            className="w-full"
+                            classNames={{
+                                table: "w-full border-collapse space-y-1",
+                                head_row: "flex",
+                                head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
+                                row: "flex w-full mt-2",
+                                cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                                day: "h-full w-full p-1 border border-transparent hover:border-primary/50 rounded-md transition-colors",
+                                day_today: "bg-accent/50 text-accent-foreground",
+                                day_outside: "text-muted-foreground opacity-50",
+                            }}
+                        />
+                    )}
                 </CardContent>
             </Card>
              <Card>
@@ -154,7 +218,9 @@ export function MoonCalendarClient() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {legendPhases(t).map(p => (
                             <div key={p.name} className="flex items-center gap-2">
-                                <MoonPhaseIcon phase={p.phase} className="w-8 h-8"/>
+                                <div className="p-1 rounded-full bg-gray-200 dark:bg-gray-700">
+                                   <Moon className="w-6 h-6"/>
+                                </div>
                                 <span className="text-sm font-medium">{p.name}</span>
                             </div>
                         ))}
