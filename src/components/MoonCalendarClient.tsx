@@ -63,7 +63,7 @@ const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCale
     "Waning Crescent": "waningCrescent",
 };
 
-const phaseInsightMap: { [key: string]: keyof typeof locales['en']['moonCalendar']['insights'] } = {
+const phaseInsightMap: { [key: string]: keyof typeof locales['en']['moonCalendar']['insights']['default'] } = {
     "New Moon": "newMoon",
     "Waxing Crescent": "waxingCrescent",
     "First Quarter": "firstQuarter",
@@ -98,9 +98,13 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
     
     const insight = useMemo(() => {
         if (!data || isOutside) return null;
+        
+        const countryInsights = t.moonCalendar.insights[settings.country.code as keyof typeof t.moonCalendar.insights] || t.moonCalendar.insights.default;
         const insightKey = phaseInsightMap[data.phase];
-        return insightKey ? t.moonCalendar.insights[insightKey] : null;
-    }, [data, isOutside, t]);
+
+        return insightKey ? countryInsights[insightKey] : null;
+
+    }, [data, isOutside, t, settings.country.code]);
 
 
     const dayContent = (
@@ -347,3 +351,5 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
+
+    
