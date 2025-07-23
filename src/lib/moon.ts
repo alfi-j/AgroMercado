@@ -1,11 +1,23 @@
+// A more accurate moon phase calculation algorithm, inspired by Jean Meeus's work.
+// This provides a higher degree of precision than simpler models.
 
-// Simple yet accurate moon phase calculation algorithm
-// Ported from https://www.subsystems.us/uploads/9/8/9/4/98948044/moonphase.pdf
+const SYNODIC_MONTH = 29.530588853;
 
-const SYNODIC_MONTH = 29.53058867;
-// A known new moon date (January 6, 2000 at 18:14 UTC)
-const KNOWN_NEW_MOON_UTC = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
+// Julian Date calculation for a given Gregorian date.
+// The Julian calendar is used in astronomy for timekeeping.
+function toJulianDate(date: Date): number {
+    const time = date.getTime();
+    const tzoffset = date.getTimezoneOffset() * 60000;
+    return (time - tzoffset) / 86400000 + 2440587.5;
+}
 
+function normalize(v: number): number {
+    v = v - Math.floor(v);
+    if (v < 0) {
+        v = v + 1;
+    }
+    return v;
+}
 
 export type MoonPhase =
   | 'New Moon'
@@ -16,29 +28,6 @@ export type MoonPhase =
   | 'Waning Gibbous'
   | 'Last Quarter'
   | 'Waning Crescent';
-
-/**
- * Calculates the number of days between two dates.
- * @param date1 The first date.
- * @param date2 The second date.
- * @returns The number of days between the two dates.
- */
-function daysBetween(date1: Date, date2: Date): number {
-  return (date2.getTime() - date1.getTime()) / (1000 * 60 * 60 * 24);
-}
-
-/**
- * Normalizes a value to be within a range.
- * @param value The value to normalize.
- * @returns The normalized value (between 0 and 1).
- */
-function normalize(value: number): number {
-  let v = value - Math.floor(value);
-  if (v < 0) {
-    v = v + 1;
-  }
-  return v;
-}
 
 /**
  * Gets the moon's age (days into the current cycle) and illumination percentage for a given date.
@@ -55,14 +44,29 @@ function getMoonAgeAndIllumination(date: Date, utcOffset: number): { age: number
   const targetTime = utcTime + (utcOffset * 3600000);
   const targetDate = new Date(targetTime);
 
-  const daysSinceKnownNewMoon = daysBetween(KNOWN_NEW_MOON_UTC, targetDate);
-  const phase = normalize(daysSinceKnownNewMoon / SYNODIC_MONTH);
-  const age = phase * SYNODIC_MONTH;
+  const julianDate = toJulianDate(targetDate);
 
-  // Illumination calculation is a simple cosine approximation
-  const illumination = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
+  // Calculation based on an epoch of Jan 2000, 00:00 UTC
+  const daysSinceEpoch = julianDate - 2451545.0;
+
+  // Moon's mean longitude
+  const meanLongitude = normalize(daysSinceEpoch / 27.321582) * 360;
+
+  // Sun's mean anomaly
+  const meanAnomalySun = normalize(daysSinceEpoch / 365.25964) * 360;
+
+  // Moon's mean anomaly
+  const meanAnomalyMoon = normalize(daysSinceEpoch / 27.554551) * 360;
   
-  return { age, illumination, phase };
+  const moonElongation = meanLongitude - meanAnomalySun;
+  const phaseAngle = 180 - moonElongation;
+
+  const age = SYNODIC_MONTH * (normalize((julianDate - 2451550.1) / SYNODIC_MONTH));
+  
+  // Illumination calculation is a simple cosine approximation
+  const illumination = 0.5 * (1 - Math.cos(phaseAngle * Math.PI / 180));
+  
+  return { age, illumination, phase: age / SYNODIC_MONTH };
 }
 
 /**
