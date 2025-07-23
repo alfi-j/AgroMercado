@@ -36,6 +36,13 @@ const scheduleSchema = z.object({
 
 type ScheduleFormValues = z.infer<typeof scheduleSchema>;
 
+const defaultFormValues = {
+    task: "",
+    category: "Maintenance" as const,
+    cropId: "maize",
+    date: new Date(),
+};
+
 export function ScheduleClient({ schedule: initialSchedule }: { schedule: ScheduleItem[] }) {
     const { t, settings } = useSettings();
     const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
@@ -44,12 +51,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
 
     const form = useForm<ScheduleFormValues>({
         resolver: zodResolver(scheduleSchema),
-        defaultValues: {
-            task: "",
-            category: "Maintenance",
-            cropId: "maize",
-            date: new Date(),
-        },
+        defaultValues: defaultFormValues,
     });
 
     useEffect(() => {
@@ -97,7 +99,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
             // Add new item
             setSchedule([...schedule, newOrUpdatedItem].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()));
         }
-        form.reset();
+        form.reset(defaultFormValues);
         setIsDialogOpen(false);
     };
 
@@ -141,11 +143,11 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                 </div>
                 <Dialog open={isDialogOpen} onOpenChange={(open) => {
                     setIsDialogOpen(open);
-                    if (!open) form.reset();
+                    if (!open) form.reset(defaultFormValues);
                 }}>
                     <DialogTrigger asChild>
                         <Button onClick={() => {
-                            form.reset({ date: new Date(), category: "Maintenance", cropId: "maize" });
+                            form.reset(defaultFormValues);
                             setIsDialogOpen(true);
                         }}>
                             <PlusCircle className="mr-2 h-4 w-4" />
