@@ -4,7 +4,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { DayPicker, type DayProps } from 'react-day-picker';
-import { isSameDay } from 'date-fns';
+import { isSameDay, getDaysInMonth } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, AlertCircle, CalendarCheck2 } from 'lucide-react';
@@ -200,36 +200,38 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         setLoadingYears(prev => ({...prev, [year]: true}));
         setError(null);
 
-        const timestamps = [];
-        const startDate = new Date(year, 0, 1);
-        const endDate = new Date(year, 11, 31);
-
-        for (let d = startDate; d <= endDate; d.setDate(d.getDate() + 1)) {
-             timestamps.push(Math.floor(new Date(d).getTime() / 1000));
-        }
-
-        const queryParams = timestamps.map(ts => `d[]=${ts}`).join('&');
-        const url = `https://api.farmsense.net/v1/moonphases/?${queryParams}`;
-
         try {
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error(`API error: ${response.statusText}`);
-            }
-            const data: MoonPhaseData[] = await response.json();
-            
-            if (data?.[0]?.Error !== 0) {
-                 throw new Error(data?.[0]?.ErrorMsg || 'Unknown API error');
-            }
+            const yearData: Record<string, MoonPhaseData> = {};
+            // Fetch month by month to avoid long URLs
+            for (let i = 0; i < 12; i++) {
+                const currentDate = new Date(year, i, 1);
+                const daysInMonth = getDaysInMonth(currentDate);
+                const timestamps = [];
+                for (let day = 1; day <= daysInMonth; day++) {
+                    timestamps.push(Math.floor(new Date(year, i, day).getTime() / 1000));
+                }
 
-            const dataMap = data.reduce((acc, phase) => {
-                 const date = new Date(parseInt(phase.TargetDate) * 1000);
-                 const key = date.toISOString().split('T')[0];
-                 acc[key] = phase;
-                 return acc;
-            }, {} as Record<string, MoonPhaseData>);
+                const queryParams = timestamps.map(ts => `d[]=${ts}`).join('&');
+                const url = `https://api.farmsense.net/v1/moonphases/?${queryParams}`;
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.statusText} for month ${i + 1}`);
+                }
+                const data: MoonPhaseData[] = await response.json();
+                
+                if (data?.[0]?.Error !== 0) {
+                     throw new Error(data?.[0]?.ErrorMsg || `Unknown API error for month ${i + 1}`);
+                }
+
+                data.forEach(phase => {
+                     const date = new Date(parseInt(phase.TargetDate) * 1000);
+                     const key = date.toISOString().split('T')[0];
+                     yearData[key] = phase;
+                });
+            }
             
-            setMoonDataByYear(prev => ({...prev, [year]: dataMap }));
+            setMoonDataByYear(prev => ({...prev, [year]: yearData }));
 
         } catch (e: any) {
             console.error("Failed to fetch moon phases:", e);
