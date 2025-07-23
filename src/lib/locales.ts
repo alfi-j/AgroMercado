@@ -5,6 +5,7 @@ const en = {
         dashboard: 'Dashboard',
         schedule: 'Schedule',
         settings: 'Settings',
+        moonCalendar: 'Moon Calendar',
     },
     dashboard: {
         title: 'Market Dashboard',
@@ -47,25 +48,6 @@ const en = {
             ngn: 'NGN (₦) - Nigerian Naira',
             brl: 'BRL (R$) - Brazilian Real',
         }
-    },
-    onboarding: {
-        step1: {
-            title: "Welcome to AgriValue!",
-            description: "Your personal guide to agricultural commodity prices. Let's take a quick tour.",
-        },
-        step2: {
-            title: "The Dashboard",
-            description: "Here you can see an overview of the latest prices for key goods. Click on any card to see more details.",
-        },
-        step3: {
-            title: "Detailed View & Trends",
-            description: "Dive deep into a specific commodity. View price history, averages, and trends on an interactive chart.",
-        },
-        step4: {
-            title: "Customize Your Experience",
-            description: "Go to the Settings page to change your preferred language and currency. Your preferences are saved automatically.",
-        },
-        getStarted: "Get Started",
     },
     goods: {
         cocoa: 'Cocoa',
@@ -133,7 +115,23 @@ const en = {
 4. Maintenance: Requires significant nitrogen, so fertilize accordingly. Ensure consistent watering, especially during tasseling and silking.
 5. Pest/Disease Control: Monitor for pests like the fall armyworm and diseases like maize streak virus.
 6. Harvest: Ready for harvest in 3-4 months when the silks have dried and kernels are firm. Can be harvested green (for eating) or left to dry on the stalk.`
-    }
+    },
+    moonCalendar: {
+        title: 'Moon Phase Calendar',
+        description: 'Track the lunar cycle to help with planting and harvesting.',
+        legendTitle: 'Moon Phase Legend',
+        legendDescription: 'The key phases of the moon for the month.',
+        phases: {
+            newMoon: 'New Moon',
+            waxingCrescent: 'Waxing Crescent',
+            firstQuarter: 'First Quarter',
+            waxingGibbous: 'Waxing Gibbous',
+            fullMoon: 'Full Moon',
+            waningGibbous: 'Waning Gibbous',
+            lastQuarter: 'Last Quarter',
+            waningCrescent: 'Waning Crescent',
+        },
+    },
 };
 
 const es: typeof en = {
@@ -141,6 +139,7 @@ const es: typeof en = {
         dashboard: 'Tablero',
         schedule: 'Agenda',
         settings: 'Ajustes',
+        moonCalendar: 'Calendario Lunar',
     },
     dashboard: {
         title: 'Tablero de Mercado',
@@ -183,25 +182,6 @@ const es: typeof en = {
             ngn: 'NGN (₦) - Naira nigeriana',
             brl: 'BRL (R$) - Real brasileño',
         }
-    },
-    onboarding: {
-        step1: {
-            title: "¡Bienvenido a AgriValue!",
-            description: "Tu guía personal de precios de productos agrícolas. Demos un recorrido rápido.",
-        },
-        step2: {
-            title: "El Tablero",
-            description: "Aquí puedes ver un resumen de los últimos precios de los productos clave. Haz clic en cualquier tarjeta para ver más detalles.",
-        },
-        step3: {
-            title: "Vista Detallada y Tendencias",
-            description: "Profundiza en un producto específico. Consulta el historial de precios, promedios y tendencias en un gráfico interactivo.",
-        },
-        step4: {
-            title: "Personaliza Tu Experiencia",
-            description: "Ve a la página de Ajustes para cambiar tu idioma y moneda preferidos. Tus preferencias se guardan automáticamente.",
-        },
-        getStarted: "Comenzar",
     },
     goods: {
         cocoa: 'Cacao',
@@ -269,7 +249,23 @@ const es: typeof en = {
 4. Mantenimiento: Requiere una cantidad significativa de nitrógeno, por lo que se debe fertilizar adecuadamente. Asegurar un riego constante, especialmente durante la floración.
 5. Control de Plagas/Enfermedades: Monitorear plagas como el gusano cogollero y enfermedades como el virus del rayado del maíz.
 6. Cosecha: Listo para cosechar en 3-4 meses cuando las sedas se han secado y los granos están firmes. Se puede cosechar verde (para comer) o dejar que se seque en la planta.`
-    }
+    },
+    moonCalendar: {
+        title: 'Calendario de Fases Lunares',
+        description: 'Sigue el ciclo lunar para ayudar en la siembra y la cosecha.',
+        legendTitle: 'Leyenda de Fases Lunares',
+        legendDescription: 'Las fases clave de la luna para el mes.',
+        phases: {
+            newMoon: 'Luna Nueva',
+            waxingCrescent: 'Creciente Iluminante',
+            firstQuarter: 'Cuarto Creciente',
+            waxingGibbous: 'Gibosa Iluminante',
+            fullMoon: 'Luna Llena',
+            waningGibbous: 'Gibosa Menguante',
+            lastQuarter: 'Cuarto Menguante',
+            waningCrescent: 'Menguante',
+        },
+    },
 };
 
 export const locales = { en, es };
