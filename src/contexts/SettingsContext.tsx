@@ -13,13 +13,34 @@ export interface Country {
 }
 
 export const countries: Country[] = [
+    // Non-Latin American countries
     { name: 'United States (PT)', code: 'US-PT', utcOffset: -7 },
-    { name: 'Mexico', code: 'MX', utcOffset: -6 },
-    { name: 'Brazil (Brasília)', code: 'BR', utcOffset: -3 },
     { name: 'Nigeria', code: 'NG', utcOffset: 1 },
     { name: 'Ghana', code: 'GH', utcOffset: 0 },
     { name: 'Spain', code: 'ES', utcOffset: 2 },
+    // Latin American countries
+    { name: 'Argentina', code: 'AR', utcOffset: -3 },
+    { name: 'Bolivia', code: 'BO', utcOffset: -4 },
+    { name: 'Brazil (Brasília)', code: 'BR', utcOffset: -3 },
+    { name: 'Chile', code: 'CL', utcOffset: -4 },
+    { name: 'Colombia', code: 'CO', utcOffset: -5 },
+    { name: 'Costa Rica', code: 'CR', utcOffset: -6 },
+    { name: 'Cuba', code: 'CU', utcOffset: -5 },
+    { name: 'Dominican Republic', code: 'DO', utcOffset: -4 },
+    { name: 'Ecuador', code: 'EC', utcOffset: -5 },
+    { name: 'El Salvador', code: 'SV', utcOffset: -6 },
+    { name: 'Guatemala', code: 'GT', utcOffset: -6 },
+    { name: 'Honduras', code: 'HN', utcOffset: -6 },
+    { name: 'Mexico', code: 'MX', utcOffset: -6 },
+    { name: 'Nicaragua', code: 'NI', utcOffset: -6 },
+    { name: 'Panama', code: 'PA', utcOffset: -5 },
+    { name: 'Paraguay', code: 'PY', utcOffset: -4 },
+    { name: 'Peru', code: 'PE', utcOffset: -5 },
+    { name: 'Puerto Rico', code: 'PR', utcOffset: -4 },
+    { name: 'Uruguay', code: 'UY', utcOffset: -3 },
+    { name: 'Venezuela', code: 'VE', utcOffset: -4 },
 ];
+
 
 interface Settings {
   currency: Currency;
@@ -55,7 +76,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettingsState] = useState<Settings>({
     currency: 'USD',
     language: 'es', // Default to Spanish
-    country: countries[1], // Default to Mexico
+    country: countries.find(c => c.code === 'MX') || countries[0], // Default to Mexico
   });
   const [isInitialized, setIsInitialized] = useState(false);
 
@@ -68,10 +89,10 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         if (parsedSettings.country && typeof parsedSettings.country === 'string') {
             const foundCountry = countries.find(c => c.code === parsedSettings.country);
             if(foundCountry) parsedSettings.country = foundCountry;
-            else parsedSettings.country = countries[1];
+            else parsedSettings.country = countries.find(c => c.code === 'MX') || countries[0];
         }
         if(!parsedSettings.country) {
-            parsedSettings.country = countries[1];
+            parsedSettings.country = countries.find(c => c.code === 'MX') || countries[0];
         }
         setSettingsState(parsedSettings);
       }
