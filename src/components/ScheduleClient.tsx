@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSettings } from "@/contexts/SettingsContext";
 import { type ScheduleItem, ICONS, getAgroGoods } from "@/lib/data";
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
@@ -17,10 +17,11 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CalendarIcon, Edit, Trash2, PlusCircle, Calendar as CalendarIconGroup } from "lucide-react";
+import { CalendarIcon, Edit, Trash2, PlusCircle, Calendar as CalendarIconGroup, Package, Briefcase } from "lucide-react";
 import { format } from "date-fns";
 import { es } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
+import { Textarea } from "./ui/textarea";
 
 const categoryColors: { [key: string]: string } = {
     Planting: "bg-green-100 text-green-800 border-green-200 dark:bg-green-900/50 dark:text-green-200 dark:border-green-700",
@@ -35,15 +36,19 @@ const scheduleSchema = z.object({
     category: z.enum(['Planting', 'Maintenance', 'Harvest', 'Planning']),
     cropId: z.string(),
     date: z.date(),
+    productsUsed: z.string().optional(),
+    workDays: z.coerce.number().optional(),
 });
 
 type ScheduleFormValues = z.infer<typeof scheduleSchema>;
 
-const defaultFormValues = {
+const defaultFormValues: ScheduleFormValues = {
     task: "",
     category: "Maintenance" as const,
     cropId: "maize",
     date: new Date(),
+    productsUsed: "",
+    workDays: undefined,
 };
 
 export function ScheduleClient({ schedule: initialSchedule }: { schedule: ScheduleItem[] }) {
@@ -101,6 +106,8 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
             cropId: data.cropId,
             icon: agroGood.icon,
             date: localDate.toISOString().split('T')[0],
+            productsUsed: data.productsUsed,
+            workDays: data.workDays,
         };
 
         if (data.id) {
@@ -108,7 +115,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         } else {
             setSchedule(sortSchedule([...schedule, newOrUpdatedItem]));
         }
-        form.reset({ ...defaultFormValues, task: '' });
+        form.reset({ ...defaultFormValues, task: '', workDays: undefined });
         setIsDialogOpen(false);
     };
 
@@ -123,6 +130,8 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
             category: item.category,
             cropId: item.cropId,
             date: localDate,
+            productsUsed: item.productsUsed,
+            workDays: item.workDays,
         });
         setIsDialogOpen(true);
     };
@@ -173,18 +182,18 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                 </div>
                 <Dialog open={isDialogOpen} onOpenChange={(open) => {
                     setIsDialogOpen(open);
-                    if (!open) form.reset({ ...defaultFormValues, task: '' });
+                    if (!open) form.reset({ ...defaultFormValues, task: '', workDays: undefined });
                 }}>
                     <DialogTrigger asChild>
                         <Button onClick={() => {
-                            form.reset({ ...defaultFormValues, task: '' });
+                            form.reset({ ...defaultFormValues, task: '', workDays: undefined });
                             setIsDialogOpen(true);
                         }}>
                             <PlusCircle className="mr-2 h-4 w-4" />
                             {t.schedule.addTask}
                         </Button>
                     </DialogTrigger>
-                    <DialogContent>
+                    <DialogContent className="sm:max-w-[425px]">
                         <DialogHeader>
                             <DialogTitle>{form.getValues('id') ? t.schedule.editTask : t.schedule.addTask}</DialogTitle>
                         </DialogHeader>
@@ -292,6 +301,32 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                         </FormItem>
                                     )}
                                 />
+                                <FormField
+                                    control={form.control}
+                                    name="productsUsed"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t.schedule.form.products.label}</FormLabel>
+                                            <FormControl>
+                                                <Textarea placeholder={t.schedule.form.products.placeholder} {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="workDays"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t.schedule.form.workDays.label}</FormLabel>
+                                            <FormControl>
+                                                <Input type="number" step="0.1" placeholder={t.schedule.form.workDays.placeholder} {...field} onChange={event => field.onChange(event.target.value === '' ? undefined : +event.target.value)} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
                                 <DialogFooter>
                                     <DialogClose asChild>
                                         <Button type="button" variant="ghost">{t.schedule.form.cancel}</Button>
@@ -329,6 +364,28 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                 </div>
                                             </div>
                                         </CardHeader>
+                                        <CardContent>
+                                            <div className="space-y-3">
+                                                {item.productsUsed && (
+                                                    <div className="flex items-start gap-3">
+                                                        <Package className="w-5 h-5 mt-1 text-muted-foreground" />
+                                                        <div>
+                                                            <p className="text-sm font-semibold">{t.schedule.taskDetails.productsUsed}</p>
+                                                            <p className="text-sm text-muted-foreground">{item.productsUsed}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                {item.workDays !== undefined && (
+                                                     <div className="flex items-start gap-3">
+                                                        <Briefcase className="w-5 h-5 mt-1 text-muted-foreground" />
+                                                        <div>
+                                                            <p className="text-sm font-semibold">{t.schedule.taskDetails.workDays}</p>
+                                                            <p className="text-sm text-muted-foreground">{item.workDays}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </CardContent>
                                          <CardFooter className="flex flex-col sm:flex-row sm:justify-end gap-2">
                                             <Button variant="outline" size="sm" onClick={() => handleEdit(item)} className="w-full sm:w-auto">
                                                 <Edit className="mr-2 h-4 w-4" />

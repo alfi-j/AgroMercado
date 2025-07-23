@@ -29,6 +29,8 @@ export interface ScheduleItem {
   category: 'Planting' | 'Maintenance' | 'Harvest' | 'Planning';
   cropId: string;
   icon: keyof typeof ICONS;
+  productsUsed?: string;
+  workDays?: number;
 }
 
 const generatePriceHistory = (basePrice: number, days = 30): PriceData[] => {
@@ -86,11 +88,11 @@ const agroGoods: AgroGood[] = [
 ];
 
 const schedule: ScheduleItem[] = [
-    { id: '1', date: '2024-08-01', task: 'Prepare soil for planting', category: 'Planting', cropId: 'maize', icon: 'Wheat' },
-    { id: '2', date: '2024-08-05', task: 'Plant maize seeds', category: 'Planting', cropId: 'maize', icon: 'Wheat' },
-    { id: '3', date: '2024-08-15', task: 'Fertilize young coffee plants', category: 'Maintenance', cropId: 'coffee', icon: 'Coffee' },
-    { id: '4', date: '2024-09-01', task: 'Begin cocoa pod harvesting', category: 'Harvest', cropId: 'cocoa', icon: 'Coffee' },
-    { id: '5', date: '2024-09-10', task: 'Review Q3 yield and plan Q4', category: 'Planning', cropId: 'maize', icon: 'Calendar' },
+    { id: '1', date: '2024-08-01', task: 'Prepare soil for planting', category: 'Planting', cropId: 'maize', icon: 'Wheat', workDays: 2 },
+    { id: '2', date: '2024-08-05', task: 'Plant maize seeds', category: 'Planting', cropId: 'maize', icon: 'Wheat', workDays: 1.5 },
+    { id: '3', date: '2024-08-15', task: 'Fertilize young coffee plants', category: 'Maintenance', cropId: 'coffee', icon: 'Coffee', productsUsed: 'NPK 15-15-15 Fertilizer', workDays: 1 },
+    { id: '4', date: '2024-09-01', task: 'Begin cocoa pod harvesting', category: 'Harvest', cropId: 'cocoa', icon: 'Coffee', workDays: 5 },
+    { id: '5', date: '2024-09-10', task: 'Review Q3 yield and plan Q4', category: 'Planning', cropId: 'maize', icon: 'Calendar', workDays: 0.5 },
 ];
 
 export const getSchedule = (): ScheduleItem[] => {
