@@ -131,8 +131,8 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         </CardHeader>
         <CardContent>
             {guide && (
-                <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
-                {guide}
+                <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
+                    <div dangerouslySetInnerHTML={{ __html: guide.replace(/\n/g, '<br />') }} />
                 </div>
             )}
         </CardContent>
