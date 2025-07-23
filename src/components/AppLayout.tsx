@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Settings, Leaf } from 'lucide-react';
+import { Home, Settings, Leaf, CalendarDays } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -40,6 +40,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <Link href="/">
                   <Home />
                   <span>{t.sidebar.dashboard}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/schedule')}
+                tooltip={t.sidebar.schedule}
+              >
+                <Link href="/schedule">
+                  <CalendarDays />
+                  <span>{t.sidebar.schedule}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

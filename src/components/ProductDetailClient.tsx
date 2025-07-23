@@ -1,16 +1,21 @@
 "use client";
 
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet } from 'lucide-react';
+import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet, BookOpen } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 import { Line, LineChart, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
 import { type AgroGood, getAveragePrice, getPriceChangePercentage, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
+import { generateGuide } from '@/ai/flows/generate-guide-flow';
+import { Button } from './ui/button';
+import { Skeleton } from './ui/skeleton';
 
 export function ProductDetailClient({ good }: { good: AgroGood }) {
   const { formatCurrency, settings, t } = useSettings();
+  const [guide, setGuide] = useState<string | null>(null);
+  const [isLoadingGuide, setIsLoadingGuide] = useState(false);
 
   const chartData = useMemo(() => good.priceHistory.map(p => ({
     date: p.date,
@@ -28,6 +33,21 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
   const isPositive = percentageChange >= 0;
   const averagePrice = getAveragePrice(good.priceHistory);
   const Icon = ICONS[good.icon];
+
+  const handleGenerateGuide = async () => {
+    setIsLoadingGuide(true);
+    setGuide(null);
+    try {
+      const result = await generateGuide({ cropName: good.name });
+      setGuide(result.guide);
+    } catch (error) {
+      console.error("Failed to generate guide:", error);
+      setGuide(t.product.guideError);
+    } finally {
+      setIsLoadingGuide(false);
+    }
+  };
+
 
   return (
     <div className="space-y-6">
@@ -117,6 +137,35 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
               />
             </LineChart>
           </ChartContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BookOpen className="w-5 h-5" />
+            {t.product.growingGuide}
+          </CardTitle>
+          <CardDescription>{t.product.growingGuideDesc}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {!guide && !isLoadingGuide && (
+             <Button onClick={handleGenerateGuide}>
+                {t.product.generateGuide}
+             </Button>
+          )}
+          {isLoadingGuide && (
+            <div className="space-y-2">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-1/2" />
+            </div>
+          )}
+          {guide && (
+            <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
+              {guide}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

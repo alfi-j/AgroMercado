@@ -1,9 +1,10 @@
-import { type LucideIcon, Coffee, Wheat, Leaf } from 'lucide-react';
+import { type LucideIcon, Coffee, Wheat, Leaf, Calendar } from 'lucide-react';
 
 export const ICONS: Record<string, LucideIcon> = {
   Coffee: Coffee,
   Wheat: Wheat,
   Leaf: Leaf,
+  Calendar: Calendar,
 };
 
 export interface PriceData {
@@ -19,6 +20,15 @@ export interface AgroGood {
   lastPrice: number;
   priceHistory: PriceData[];
   description: string;
+}
+
+export interface ScheduleItem {
+  id: string;
+  date: string;
+  task: string;
+  category: 'Planting' | 'Maintenance' | 'Harvest' | 'Planning';
+  cropId: string;
+  icon: keyof typeof ICONS;
 }
 
 const generatePriceHistory = (basePrice: number, days = 30): PriceData[] => {
@@ -75,14 +85,27 @@ const agroGoods: AgroGood[] = [
   },
 ];
 
+const schedule: ScheduleItem[] = [
+    { id: '1', date: '2024-08-01', task: 'Prepare soil for planting', category: 'Planting', cropId: 'maize', icon: 'Wheat' },
+    { id: '2', date: '2024-08-05', task: 'Plant maize seeds', category: 'Planting', cropId: 'maize', icon: 'Wheat' },
+    { id: '3', date: '2024-08-15', task: 'Fertilize young coffee plants', category: 'Maintenance', cropId: 'coffee', icon: 'Coffee' },
+    { id: '4', date: '2024-09-01', task: 'Begin cocoa pod harvesting', category: 'Harvest', cropId: 'cocoa', icon: 'Coffee' },
+    { id: '5', date: '2024-09-10', task: 'Review Q3 yield and plan Q4', category: 'Planning', cropId: 'maize', icon: 'Calendar' },
+];
+
+export const getSchedule = (): ScheduleItem[] => {
+    return schedule;
+};
+
+
 export const getAgroGoods = (): AgroGood[] => {
-  return agroGoods.map(good => ({ ...good, name: '', description: '' }));
+  return agroGoods.map(good => ({ ...good, name: t.goods[good.id as keyof typeof t.goods], description: t.descriptions[good.id as keyof typeof t.descriptions]}));
 };
 
 export const getAgroGoodById = (id: string): AgroGood | undefined => {
   const good = agroGoods.find((good) => good.id === id);
   if (good) {
-    return { ...good, name: '', description: '' };
+    return { ...good, name: t.goods[good.id as keyof typeof t.goods], description: t.descriptions[good.id as keyof typeof t.descriptions] };
   }
   return undefined;
 };
@@ -97,4 +120,18 @@ export const getPriceChangePercentage = (current: number, last: number): number 
     if (last === 0) return 0;
     const percentage = ((current - last) / last) * 100;
     return parseFloat(percentage.toFixed(2));
+}
+
+// Dummy translation function for server-side
+const t = {
+    goods: {
+        cocoa: 'Cocoa',
+        coffee: 'Coffee',
+        maize: 'Maize (Corn)',
+    },
+    descriptions: {
+        cocoa: 'A key ingredient for chocolate...',
+        coffee: 'One of the world\'s most popular beverages...',
+        maize: 'A staple food crop...',
+    }
 }

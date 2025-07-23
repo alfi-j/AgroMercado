@@ -3,6 +3,7 @@ export type Locale = 'en' | 'es';
 const en = {
     sidebar: {
         dashboard: 'Dashboard',
+        schedule: 'Schedule',
         settings: 'Settings',
     },
     dashboard: {
@@ -20,6 +21,10 @@ const en = {
         thirtyDayTrend: '30-Day Price Trend',
         thirtyDayTrendDesc: 'Price fluctuation over the last 30 days. All prices are in USD and converted to your local currency.',
         price: 'Price',
+        growingGuide: 'Growing Guide',
+        growingGuideDesc: 'Get AI-powered tips on how to cultivate this crop.',
+        generateGuide: 'Generate Guide',
+        guideError: 'Could not generate the guide. Please try again.',
     },
     settings: {
         title: 'Settings',
@@ -71,12 +76,23 @@ const en = {
         cocoa: 'A key ingredient for chocolate, grown primarily in tropical regions. Prices are volatile due to weather and global demand.',
         coffee: 'One of the world\'s most popular beverages. Arabica and Robusta are the two main varieties, with prices varying based on quality and origin.',
         maize: 'A staple food crop and a major source of animal feed and biofuel. Its market is influenced by energy prices and agricultural policies.',
+    },
+    schedule: {
+        title: 'Crop Schedule',
+        description: 'Your upcoming farming activities and reminders.',
+        categories: {
+            planting: 'Planting',
+            maintenance: 'Maintenance',
+            harvest: 'Harvest',
+            planning: 'Planning',
+        }
     }
 };
 
 const es: typeof en = {
     sidebar: {
         dashboard: 'Tablero',
+        schedule: 'Agenda',
         settings: 'Ajustes',
     },
     dashboard: {
@@ -94,6 +110,10 @@ const es: typeof en = {
         thirtyDayTrend: 'Tendencia de Precios de 30 Días',
         thirtyDayTrendDesc: 'Fluctuación de precios en los últimos 30 días. Todos los precios están en USD y se convierten a su moneda local.',
         price: 'Precio',
+        growingGuide: 'Guía de Cultivo',
+        growingGuideDesc: 'Obtén consejos de IA sobre cómo cultivar este producto.',
+        generateGuide: 'Generar Guía',
+        guideError: 'No se pudo generar la guía. Por favor, inténtalo de nuevo.',
     },
     settings: {
         title: 'Ajustes',
@@ -145,6 +165,16 @@ const es: typeof en = {
         cocoa: 'Un ingrediente clave para el chocolate, cultivado principalmente en regiones tropicales. Los precios son volátiles debido al clima y la demanda mundial.',
         coffee: 'Una de las bebidas más populares del mundo. Arábica y Robusta son las dos variedades principales, con precios que varían según la calidad y el origen.',
         maize: 'Un cultivo alimenticio básico y una fuente importante de alimento para animales y biocombustible. Su mercado está influenciado por los precios de la energía y las políticas agrícolas.',
+    },
+    schedule: {
+        title: 'Agenda de Cultivo',
+        description: 'Tus próximas actividades agrícolas y recordatorios.',
+        categories: {
+            planting: 'Siembra',
+            maintenance: 'Mantenimiento',
+            harvest: 'Cosecha',
+            planning: 'Planificación',
+        }
     }
 };
 
