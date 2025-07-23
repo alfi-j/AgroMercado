@@ -1,3 +1,4 @@
+
 export type Locale = 'en' | 'es';
 
 const en = {
@@ -94,6 +95,12 @@ const en = {
         noTasks: {
             title: "No tasks scheduled",
             description: "Click 'Add Task' to plan your farming activities.",
+        },
+        deleteConfirmation: {
+            title: "Are you sure?",
+            description: "This action cannot be undone. This will permanently delete this scheduled task.",
+            cancel: "Cancel",
+            confirm: "Yes, delete",
         }
     },
     guides: {
@@ -228,6 +235,12 @@ const es: typeof en = {
         noTasks: {
             title: "No hay tareas programadas",
             description: "Haz clic en 'Añadir Tarea' para planificar tus actividades agrícolas.",
+        },
+        deleteConfirmation: {
+            title: "¿Estás seguro?",
+            description: "Esta acción no se puede deshacer. Esto eliminará permanentemente esta tarea programada.",
+            cancel: "Cancelar",
+            confirm: "Sí, eliminar",
         }
     },
     guides: {

@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,20 +11,22 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CalendarIcon, Edit, Trash2, PlusCircle } from "lucide-react";
+import { CalendarIcon, Edit, Trash2, PlusCircle, Calendar as CalendarIconGroup } from "lucide-react";
 import { format } from "date-fns";
+import { es } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
 
 const categoryColors: { [key: string]: string } = {
-    Planting: "bg-green-100 text-green-800 border-green-200",
-    Maintenance: "bg-blue-100 text-blue-800 border-blue-200",
-    Harvest: "bg-yellow-100 text-yellow-800 border-yellow-200",
-    Planning: "bg-purple-100 text-purple-800 border-purple-200",
+    Planting: "bg-green-100 text-green-800 border-green-200 dark:bg-green-900/50 dark:text-green-200 dark:border-green-700",
+    Maintenance: "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/50 dark:text-blue-200 dark:border-blue-700",
+    Harvest: "bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/50 dark:text-yellow-200 dark:border-yellow-700",
+    Planning: "bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/50 dark:text-purple-200 dark:border-purple-700",
 };
 
 const scheduleSchema = z.object({
@@ -54,18 +57,22 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         defaultValues: defaultFormValues,
     });
 
+    const sortSchedule = (items: ScheduleItem[]) => {
+        return items.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    }
+
     useEffect(() => {
         setIsMounted(true);
         try {
             const storedSchedule = localStorage.getItem('agriValueSchedule');
             if (storedSchedule) {
-                setSchedule(JSON.parse(storedSchedule));
+                setSchedule(sortSchedule(JSON.parse(storedSchedule)));
             } else {
-                setSchedule(initialSchedule);
+                setSchedule(sortSchedule(initialSchedule));
             }
         } catch (error) {
             console.error("Could not load schedule from localStorage", error);
-            setSchedule(initialSchedule);
+            setSchedule(sortSchedule(initialSchedule));
         }
     }, [initialSchedule]);
 
@@ -93,11 +100,9 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         };
 
         if (data.id) {
-            // Update existing item
-            setSchedule(schedule.map(item => item.id === data.id ? newOrUpdatedItem : item));
+            setSchedule(sortSchedule(schedule.map(item => item.id === data.id ? newOrUpdatedItem : item)));
         } else {
-            // Add new item
-            setSchedule([...schedule, newOrUpdatedItem].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()));
+            setSchedule(sortSchedule([...schedule, newOrUpdatedItem]));
         }
         form.reset(defaultFormValues);
         setIsDialogOpen(false);
@@ -118,8 +123,25 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         setSchedule(schedule.filter(item => item.id !== id));
     };
 
+    const groupedSchedule = useMemo(() => {
+        return schedule.reduce((acc, item) => {
+            const date = item.date;
+            if (!acc[date]) {
+                acc[date] = [];
+            }
+            acc[date].push(item);
+            return acc;
+        }, {} as Record<string, ScheduleItem[]>);
+    }, [schedule]);
+
     const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString(settings.language, {
+        const date = new Date(dateString);
+        // Ensure date is treated as local time by adjusting for timezone offset
+        const userTimezoneOffset = date.getTimezoneOffset() * 60000;
+        const localDate = new Date(date.getTime() + userTimezoneOffset);
+
+        return localDate.toLocaleDateString(settings.language === 'es' ? 'es-ES' : 'en-US', {
+            weekday: 'long',
             year: 'numeric',
             month: 'long',
             day: 'numeric',
@@ -240,7 +262,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                             )}
                                                         >
                                                             {field.value ? (
-                                                                format(field.value, "PPP")
+                                                                format(field.value, "PPP", { locale: settings.language === 'es' ? es : undefined })
                                                             ) : (
                                                                 <span>{t.schedule.form.date.placeholder}</span>
                                                             )}
@@ -254,6 +276,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                         selected={field.value}
                                                         onSelect={field.onChange}
                                                         initialFocus
+                                                        locale={settings.language === 'es' ? es : undefined}
                                                     />
                                                 </PopoverContent>
                                             </Popover>
@@ -272,44 +295,72 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                     </DialogContent>
                 </Dialog>
             </div>
-            <div className="space-y-4">
-                 {schedule.length > 0 ? schedule.map((item) => {
-                    const Icon = ICONS[item.icon];
-                    return (
-                        <Card key={item.id}>
-                            <CardHeader>
-                                <div className="flex justify-between items-start">
-                                    <div>
-                                        <Badge className={`${categoryColors[item.category] || 'bg-gray-100 text-gray-800'}`}>{t.schedule.categories[item.category.toLowerCase() as keyof typeof t.schedule.categories] || item.category}</Badge>
-                                        <CardTitle className="mt-2 text-lg">{item.task}</CardTitle>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                        {Icon && <Icon className="w-5 h-5" />}
-                                        <span>{t.goods[item.cropId as keyof typeof t.goods]}</span>
-                                    </div>
-                                </div>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-sm font-medium text-muted-foreground">{formatDate(item.date)}</p>
+            <div className="space-y-8">
+                 {schedule.length > 0 ? Object.keys(groupedSchedule).map(date => (
+                     <div key={date} className="relative">
+                        <div className="sticky top-16 md:top-0 z-10 bg-background py-2">
+                             <h2 className="text-lg font-semibold text-primary font-headline tracking-tight">
+                                {formatDate(date)}
+                             </h2>
+                             <hr className="my-2 border-border" />
+                        </div>
+                        <div className="space-y-4">
+                            {groupedSchedule[date].map(item => {
+                                const Icon = ICONS[item.icon];
+                                return (
+                                    <Card key={item.id} className="ml-2">
+                                        <CardHeader>
+                                            <div className="flex justify-between items-start">
+                                                <div>
+                                                    <Badge className={cn(categoryColors[item.category] || 'bg-gray-100 text-gray-800')}>{t.schedule.categories[item.category.toLowerCase() as keyof typeof t.schedule.categories] || item.category}</Badge>
+                                                    <CardTitle className="mt-2 text-lg">{item.task}</CardTitle>
+                                                </div>
+                                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                    {Icon && <Icon className="w-5 h-5" />}
+                                                    <span>{t.goods[item.cropId as keyof typeof t.goods]}</span>
+                                                </div>
+                                            </div>
+                                        </CardHeader>
+                                         <CardFooter className="flex justify-end gap-2">
+                                            <Button variant="outline" size="sm" onClick={() => handleEdit(item)}>
+                                                <Edit className="mr-2 h-4 w-4" />
+                                                {t.schedule.editTask}
+                                            </Button>
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="destructive" size="sm">
+                                                        <Trash2 className="mr-2 h-4 w-4" />
+                                                        {t.schedule.deleteTask}
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle>{t.schedule.deleteConfirmation.title}</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            {t.schedule.deleteConfirmation.description}
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>{t.schedule.deleteConfirmation.cancel}</AlertDialogCancel>
+                                                        <AlertDialogAction onClick={() => handleDelete(item.id)}>{t.schedule.deleteConfirmation.confirm}</AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
+                                        </CardFooter>
+                                    </Card>>
+                                )
+                            })}
+                        </div>
+                     </div>
+                 )) : (
+                     <Card className="text-center p-8 border-dashed">
+                         <div className="flex flex-col items-center gap-4">
+                            <CalendarIconGroup className="w-16 h-16 text-muted-foreground" />
+                            <CardTitle>{t.schedule.noTasks.title}</CardTitle>
+                            <CardContent className="pt-0">
+                               <p>{t.schedule.noTasks.description}</p>
                             </CardContent>
-                             <CardFooter className="flex justify-end gap-2">
-                                <Button variant="outline" size="sm" onClick={() => handleEdit(item)}>
-                                    <Edit className="mr-2 h-4 w-4" />
-                                    {t.schedule.editTask}
-                                </Button>
-                                <Button variant="destructive" size="sm" onClick={() => handleDelete(item.id)}>
-                                    <Trash2 className="mr-2 h-4 w-4" />
-                                    {t.schedule.deleteTask}
-                                </Button>
-                            </CardFooter>
-                        </Card>
-                    )
-                }) : (
-                     <Card className="text-center p-8">
-                        <CardTitle>{t.schedule.noTasks.title}</CardTitle>
-                        <CardContent className="pt-4">
-                           <p>{t.schedule.noTasks.description}</p>
-                        </CardContent>
+                         </div>
                     </Card>
                 )}
             </div>
