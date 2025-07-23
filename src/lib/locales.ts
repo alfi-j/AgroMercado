@@ -97,24 +97,24 @@ const en = {
         }
     },
     guides: {
-        cocoa: `1. Climate: Requires high temperatures (21-32°C), high humidity, and ample rainfall (1,500-2,500 mm annually).
-2. Soil: Needs deep, well-drained, and nutrient-rich loamy soil with a pH between 6.0 and 7.5.
-3. Planting: Propagate from seeds or cuttings. Plant during the rainy season in shaded areas.
-4. Maintenance: Regularly weed, prune to shape the tree and remove dead branches, and apply fertilizer (NPK).
-5. Pest/Disease Control: Watch for black pod disease and capsid bugs. Use approved fungicides and insecticides.
-6. Harvest: Pods are ready in 5-6 months. Harvest mature pods using a sharp knife, then ferment and dry the beans.`,
-        coffee: `1. Climate: Arabica prefers high altitudes (600-2000m) and temperatures of 15-24°C. Robusta tolerates warmer climates.
-2. Soil: Requires deep, fertile, well-drained loamy soil with a pH of 6.0-6.5.
-3. Planting: Best propagated from seeds (beans). Plant seedlings at the start of the rainy season.
-4. Maintenance: Prune annually to encourage new growth. Apply mulch and balanced fertilizers.
-5. Pest/Disease Control: Combat coffee leaf rust and coffee berry borer. Integrated pest management is key.
-6. Harvest: Berries ripen about 7-9 months after flowering. Selectively pick only the ripe, red cherries. Process (wet or dry) and dry the beans.`,
-        maize: `1. Climate: Grows in a wide range of climates but thrives in warm, sunny conditions (20-30°C).
-2. Soil: Prefers well-drained, fertile loam or sandy loam soils with a pH between 5.8 and 6.8.
-3. Planting: Sow seeds 2.5-5 cm deep. Spacing depends on the variety but is typically 20-30 cm apart in rows.
-4. Maintenance: Requires significant nitrogen, so fertilize accordingly. Ensure consistent watering, especially during tasseling and silking.
-5. Pest/Disease Control: Monitor for pests like the fall armyworm and diseases like maize streak virus.
-6. Harvest: Ready for harvest in 3-4 months when the silks have dried and kernels are firm. Can be harvested green (for eating) or left to dry on the stalk.`
+        cocoa: `**1. Optimal Climate & Environment:** Cocoa thrives in humid, tropical regions within 20 degrees of the equator. It requires consistent high temperatures (21-32°C / 70-90°F), high humidity (70-80%), and ample, well-distributed rainfall (1,500-2,500 mm annually). It is traditionally grown under the shade of taller forest trees, which protects it from wind and direct sun.
+**2. Soil Requirements:** The ideal soil is deep, well-drained, and nutrient-rich. Loamy soils with a good mix of sand, silt, and clay are preferred. The soil should have a slightly acidic to neutral pH (6.0 to 7.5) and be high in organic matter.
+**3. Propagation & Planting:** Cocoa can be propagated from seeds or through vegetative methods like cuttings or budding. Plant during the rainy season to ensure adequate moisture. Spacing is typically 3x3 meters to 4x4 meters.
+**4. Maintenance & Fertilization:** Regularly remove weeds and prune trees to shape the canopy, improve air circulation, and remove dead or diseased branches. Apply a balanced fertilizer (e.g., NPK) tailored to the soil's nutrient profile, especially during early growth and pod development stages.
+**5. Pest & Disease Control:** Common threats include black pod disease (fungal) and capsid bugs. Integrated pest management, including regular monitoring, proper sanitation, and the use of approved fungicides and insecticides, is crucial for a healthy crop.
+**6. Harvesting & Post-Harvest:** Pods are ready for harvest 5-6 months after flowering, when they turn a specific color (yellow, orange, or red depending on the variety). Harvest mature pods using a sharp knife, taking care not to damage the tree. The beans are then fermented for several days and dried to develop their characteristic flavor.`,
+        coffee: `**1. Climate & Altitude:** Arabica coffee, the most common type, prefers high altitudes (600-2000 meters) with temperatures between 15-24°C (60-75°F). Robusta coffee can tolerate warmer climates and lower altitudes. Consistent rainfall followed by a dry season is ideal for flowering and bean development.
+**2. Soil Characteristics:** Coffee requires deep, fertile, and well-drained loamy soil. A slightly acidic pH (6.0-6.5) is optimal. The soil should be rich in organic matter to support healthy root development and nutrient uptake.
+**3. Planting & Spacing:** Coffee is best propagated from selected seeds (beans). Plant seedlings at the beginning of the rainy season to ensure they establish well. Spacing varies by variety and pruning system but is generally around 2.5 x 2.5 meters.
+**4. Pruning & Maintenance:** Annual pruning is essential to encourage new, fruit-bearing growth and maintain a manageable tree size. Applying mulch helps conserve soil moisture and suppress weeds. Use balanced fertilizers to replenish nutrients removed during harvest.
+**5. Pest & Disease Management:** Key threats include coffee leaf rust and the coffee berry borer. An integrated approach combining resistant varieties, biological controls, and judicious use of pesticides is the most effective strategy.
+**6. Harvest & Processing:** Berries (cherries) ripen about 7-9 months after flowering. For highest quality, selectively hand-pick only the ripe, red cherries. The beans must then be processed (using either the wet or dry method) and dried to the correct moisture level before storage or sale.`,
+        maize: `**1. Climate & Conditions:** Maize (corn) is highly adaptable but grows best in warm, sunny conditions with daytime temperatures between 20-30°C (68-86°F). It requires adequate moisture throughout its growing cycle, especially during the critical tasseling and silking (flowering) stages.
+**2. Soil Preparation:** Maize prefers well-drained, fertile loam or sandy loam soils. A pH between 5.8 and 6.8 is ideal. The soil should be tilled to create a fine seedbed, ensuring good root penetration and drainage.
+**3. Planting Method:** Sow seeds directly into the soil at a depth of 2.5-5 cm (1-2 inches). Spacing depends on the variety and intended use, but a typical configuration is 20-30 cm between plants in rows that are 75-90 cm apart.
+**4. Nutrient & Water Management:** Maize is a heavy feeder and requires significant nitrogen for optimal growth. Apply fertilizer based on soil tests, often in split applications (at planting and again when plants are knee-high). Consistent watering is crucial; drought stress during pollination can severely reduce yield.
+**5. Weed & Pest Control:** Effective weed control is vital, especially in the first few weeks after planting, to prevent competition for nutrients and light. Monitor for common pests like the fall armyworm and diseases such as maize streak virus. Use appropriate control measures as needed.
+**6. Harvesting:** Maize is ready for harvest approximately 3-4 months after planting. For fresh consumption (sweet corn), harvest when the silks have dried and turned brown, and kernels are plump and milky. For grain, allow the plant and ears to dry completely in the field before harvesting.`
     },
     moonCalendar: {
         title: 'Moon Phase Calendar',
@@ -231,24 +231,24 @@ const es: typeof en = {
         }
     },
     guides: {
-        cocoa: `1. Clima: Requiere altas temperaturas (21-32°C), alta humedad y abundantes lluvias (1,500-2,500 mm anuales).
-2. Suelo: Necesita un suelo franco, profundo, bien drenado y rico en nutrientes con un pH entre 6.0 y 7.5.
-3. Siembra: Propagar a partir de semillas o esquejes. Plantar durante la temporada de lluvias en áreas sombreadas.
-4. Mantenimiento: Desmalezar regularmente, podar para dar forma al árbol y eliminar ramas muertas, y aplicar fertilizante (NPK).
-5. Control de Plagas/Enfermedades: Vigilar la enfermedad de la mazorca negra y los insectos cápsidos. Usar fungicidas e insecticidas aprobados.
-6. Cosecha: Las mazorcas están listas en 5-6 meses. Cosechar las mazorcas maduras con un cuchillo afilado, luego fermentar y secar los granos.`,
-        coffee: `1. Clima: Arábica prefiere altitudes elevadas (600-2000m) y temperaturas de 15-24°C. Robusta tolera climas más cálidos.
-2. Suelo: Requiere un suelo franco, profundo, fértil y bien drenado con un pH de 6.0-6.5.
-3. Siembra: Se propaga mejor a partir de semillas (granos). Plantar las plántulas al inicio de la temporada de lluvias.
-4. Mantenimiento: Podar anualmente para fomentar nuevo crecimiento. Aplicar mantillo y fertilizantes balanceados.
-5. Control de Plagas/Enfermedades: Combatir la roya de la hoja del café y el barrenador del grano de café. El manejo integrado de plagas es clave.
-6. Cosecha: Las cerezas maduran unos 7-9 meses después de la floración. Recoger selectivamente solo las cerezas rojas y maduras. Procesar (vía húmeda o seca) y secar los granos.`,
-        maize: `1. Clima: Crece en una amplia gama de climas pero prospera en condiciones cálidas y soleadas (20-30°C).
-2. Suelo: Prefiere suelos francos o franco-arenosos, bien drenados y fértiles con un pH entre 5.8 y 6.8.
-3. Siembra: Sembrar las semillas a una profundidad de 2.5-5 cm. El espaciado depende de la variedad, pero típicamente es de 20-30 cm entre plantas en hileras.
-4. Mantenimiento: Requiere una cantidad significativa de nitrógeno, por lo que se debe fertilizar adecuadamente. Asegurar un riego constante, especialmente durante la floración.
-5. Control de Plagas/Enfermedades: Monitorear plagas como el gusano cogollero y enfermedades como el virus del rayado del maíz.
-6. Cosecha: Listo para cosechar en 3-4 meses cuando las sedas se han secado y los granos están firmes. Se puede cosechar verde (para comer) o dejar que se seque en la planta.`
+        cocoa: `**1. Clima y Ambiente Óptimos:** El cacao prospera en regiones tropicales húmedas dentro de los 20 grados del ecuador. Requiere altas temperaturas constantes (21-32°C / 70-90°F), alta humedad (70-80%) y lluvias abundantes y bien distribuidas (1,500-2,500 mm anuales). Tradicionalmente se cultiva bajo la sombra de árboles forestales más altos, lo que lo protege del viento y el sol directo.
+**2. Requisitos del Suelo:** El suelo ideal es profundo, bien drenado y rico en nutrientes. Se prefieren los suelos francos con una buena mezcla de arena, limo y arcilla. El suelo debe tener un pH ligeramente ácido a neutro (6.0 a 7.5) y un alto contenido de materia orgánica.
+**3. Propagación y Siembra:** El cacao se puede propagar a partir de semillas o mediante métodos vegetativos como esquejes o injertos. Plante durante la temporada de lluvias para asegurar una humedad adecuada. El espaciado suele ser de 3x3 a 4x4 metros.
+**4. Mantenimiento y Fertilización:** Elimine regularmente las malas hierbas y pode los árboles para dar forma a la copa, mejorar la circulación del aire y eliminar ramas muertas o enfermas. Aplique un fertilizante balanceado (por ejemplo, NPK) adaptado al perfil de nutrientes del suelo, especialmente durante las etapas iniciales de crecimiento y desarrollo de las mazorcas.
+**5. Control de Plagas y Enfermedades:** Las amenazas comunes incluyen la enfermedad de la mazorca negra (fúngica) y los insectos cápsidos. Un manejo integrado de plagas, que incluye monitoreo regular, saneamiento adecuado y el uso de fungicidas e insecticidas aprobados, es crucial para un cultivo saludable.
+**6. Cosecha y Post-Cosecha:** Las mazorcas están listas para la cosecha de 5 a 6 meses después de la floración, cuando adquieren un color específico (amarillo, naranja o rojo según la variedad). Coseche las mazorcas maduras con un cuchillo afilado, teniendo cuidado de no dañar el árbol. Luego, los granos se fermentan durante varios días y se secan para desarrollar su sabor característico.`,
+        coffee: `**1. Clima y Altitud:** El café Arábica, el tipo más común, prefiere altitudes elevadas (600-2000 metros) con temperaturas entre 15-24°C (60-75°F). El café Robusta puede tolerar climas más cálidos y altitudes más bajas. Una lluvia constante seguida de una estación seca es ideal para la floración y el desarrollo del grano.
+**2. Características del Suelo:** El café requiere un suelo franco, profundo, fértil y bien drenado. Un pH ligeramente ácido (6.0-6.5) es óptimo. El suelo debe ser rico en materia orgánica para favorecer un desarrollo radicular saludable y la absorción de nutrientes.
+**3. Siembra y Espaciado:** El café se propaga mejor a partir de semillas (granos) seleccionadas. Plante las plántulas al comienzo de la temporada de lluvias para asegurar que se establezcan bien. El espaciado varía según la variedad y el sistema de poda, pero generalmente es de alrededor de 2.5 x 2.5 metros.
+**4. Poda y Mantenimiento:** La poda anual es esencial para fomentar un nuevo crecimiento fructífero y mantener un tamaño de árbol manejable. La aplicación de mantillo ayuda a conservar la humedad del suelo y a suprimir las malas hierbas. Use fertilizantes balanceados para reponer los nutrientes eliminados durante la cosecha.
+**5. Manejo de Plagas y Enfermedades:** Las principales amenazas incluyen la roya de la hoja del café y el barrenador del grano de café. Un enfoque integrado que combine variedades resistentes, controles biológicos y el uso juicioso de pesticidas es la estrategia más efectiva.
+**6. Cosecha y Procesamiento:** Las bayas (cerezas) maduran entre 7 y 9 meses después de la floración. Para obtener la más alta calidad, recolecte a mano solo las cerezas rojas y maduras. Luego, los granos deben procesarse (usando el método húmedo o seco) y secarse hasta el nivel de humedad correcto antes de su almacenamiento o venta.`,
+        maize: `**1. Clima y Condiciones:** El maíz es muy adaptable pero crece mejor en condiciones cálidas y soleadas con temperaturas diurnas entre 20-30°C (68-86°F). Requiere una humedad adecuada durante todo su ciclo de crecimiento, especialmente durante las etapas críticas de la floración (aparición de la espiga y la seda).
+**2. Preparación del Suelo:** El maíz prefiere suelos francos o franco-arenosos, fértiles y bien drenados. Un pH entre 5.8 y 6.8 es ideal. El suelo debe labrarse para crear un semillero fino, asegurando una buena penetración de las raíces y drenaje.
+**3. Método de Siembra:** Siembre las semillas directamente en el suelo a una profundidad de 2.5-5 cm (1-2 pulgadas). El espaciado depende de la variedad y el uso previsto, pero una configuración típica es de 20-30 cm entre plantas en hileras separadas por 75-90 cm.
+**4. Manejo de Nutrientes y Agua:** El maíz es un gran consumidor de nutrientes y requiere una cantidad significativa de nitrógeno para un crecimiento óptimo. Aplique fertilizante según los análisis del suelo, a menudo en aplicaciones divididas (en la siembra y nuevamente cuando las plantas llegan a la altura de la rodilla). El riego constante es crucial; el estrés por sequía durante la polinización puede reducir gravemente el rendimiento.
+**5. Control de Malezas y Plagas:** Un control eficaz de las malezas es vital, especialmente en las primeras semanas después de la siembra, para evitar la competencia por nutrientes y luz. Monitoree plagas comunes como el gusano cogollero y enfermedades como el virus del rayado del maíz. Use las medidas de control apropiadas según sea necesario.
+**6. Cosecha:** El maíz está listo para la cosecha aproximadamente 3-4 meses después de la siembra. Para consumo fresco (maíz dulce), coseche cuando las sedas se hayan secado y vuelto marrones, y los granos estén regordetes y lechosos. Para grano, deje que la planta y las mazorcas se sequen por completo en el campo antes de cosechar.`
     },
     moonCalendar: {
         title: 'Calendario de Fases Lunares',
