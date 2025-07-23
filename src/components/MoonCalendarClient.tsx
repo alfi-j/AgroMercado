@@ -2,7 +2,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { DayPicker, type DayProps } from 'react-day-picker';
 import { isSameDay, getDaysInMonth, startOfMonth } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -16,6 +16,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { locales } from '@/lib/locales';
 import { es } from 'date-fns/locale';
 import { getMoonPhase, type MoonPhase } from '@/lib/moon';
+import { getMoonInsight } from '@/ai/flows/get-moon-insight-flow';
 
 interface MoonData {
     day: number;
@@ -33,15 +34,10 @@ const legendPhases = (t: any) => [
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
     const size = className || "w-6 h-6";
     
-    // Waning phases need to have the gradient direction flipped
     const isWaning = phase.toLowerCase().includes('waning');
     
-    // Calculate the percentage of the moon that is dark
-    // For waxing, darkness recedes from left to right.
-    // For waning, darkness grows from left to right.
     const darkPercentage = isWaning ? (1 - illumination) * 100 : illumination * 100;
     
-    // We create a gradient that goes from light (illuminated) to dark
     const gradient = `linear-gradient(90deg, #1f2937 0%, #1f2937 ${50 - darkPercentage/2}%, #fde047 ${50 - darkPercentage/2}%, #fde047 ${50 + darkPercentage/2}%, #1f2937 ${50 + darkPercentage/2}%, #1f2937 100%)`;
     const waningGradient = `linear-gradient(90deg, #fde047 0%, #fde047 ${50 - darkPercentage/2}%, #1f2937 ${50 - darkPercentage/2}%, #1f2937 ${50 + darkPercentage/2}%, #fde047 ${50 + darkPercentage/2}%, #fde047 100%)`;
 
@@ -68,9 +64,9 @@ const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCale
     "Waning Crescent": "waningCrescent",
 };
 
-function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData, scheduledTasks: ScheduleItem[] }) {
+function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData, scheduledTasks: ScheduleItem[], insight?: string }) {
     const { t, settings } = useSettings();
-    const { data, scheduledTasks } = props;
+    const { data, scheduledTasks, insight } = props;
     const isToday = isSameDay(date, new Date());
     const isOutside = date.getMonth() !== displayMonth.getMonth();
     
@@ -109,24 +105,49 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
                 </div>
             )}
             {date.getDate()}
-            {data && (
+            {data && !isOutside && (
                 <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
                     {translatedPhase(data.phase)}
                 </div>
             )}
         </div>
     );
+    
+    const tooltipContent = useMemo(() => {
+        const content = [];
+        if (tasksForDay.length > 0) {
+            content.push(
+                <div key="tasks">
+                    <p className="font-bold">{t.schedule.title}</p>
+                    <ul className="list-disc pl-4">
+                        {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
+                    </ul>
+                </div>
+            );
+        }
+        if (insight && !isOutside) {
+            if (content.length > 0) {
+                 content.push(<hr key="divider" className="my-2" />);
+            }
+            content.push(
+                <div key="insight">
+                    <p className="font-bold">{t.moonCalendar.growingInsight}</p>
+                    <p>{insight}</p>
+                </div>
+            )
+        }
+        return content.length > 0 ? content : null;
 
-    if (tasksForDay.length > 0) {
+    }, [tasksForDay, insight, isOutside, t]);
+
+
+    if (tooltipContent) {
         return (
             <TooltipProvider>
                 <Tooltip>
                     <TooltipTrigger className="h-full w-full">{dayContent}</TooltipTrigger>
                     <TooltipContent>
-                        <p className="font-bold">{t.schedule.title}</p>
-                        <ul className="list-disc pl-4">
-                            {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
-                        </ul>
+                        {tooltipContent}
                     </TooltipContent>
                 </Tooltip>
             </TooltipProvider>
@@ -142,6 +163,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
     const [month, setMonth] = useState(startOfMonth(new Date()));
     const [moonDataForMonth, setMoonDataForMonth] = useState<MoonData[]>([]);
     const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
+    const [insights, setInsights] = useState<Record<string, string>>({});
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
@@ -193,6 +215,34 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         setMoonDataForMonth(monthData);
 
     }, [month, settings.country.utcOffset]);
+    
+    const fetchInsights = useCallback(async (phases: string[], language: string) => {
+        const newInsights: Record<string, string> = {};
+        const phasesToFetch = phases.filter(phase => !insights[phase]);
+
+        if (phasesToFetch.length > 0) {
+            try {
+                 const insightPromises = phasesToFetch.map(phase => getMoonInsight({ phase, language }));
+                 const results = await Promise.all(insightPromises);
+                 phasesToFetch.forEach((phase, index) => {
+                     newInsights[phase] = results[index].insight;
+                 });
+
+                setInsights(prev => ({ ...prev, ...newInsights }));
+            } catch(e) {
+                console.error("Failed to fetch moon insights", e);
+            }
+        }
+    }, [insights]);
+
+
+    useEffect(() => {
+        if(moonDataForMonth.length > 0) {
+            const uniquePhases = [...new Set(moonDataForMonth.map(d => d.phase))];
+            fetchInsights(uniquePhases, settings.language);
+        }
+    }, [moonDataForMonth, settings.language, fetchInsights]);
+
 
     const handlePrevMonth = () => {
         setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1));
@@ -264,11 +314,14 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                         components={{
                             Day: (props) => {
                                 const dateKey = props.date.toISOString().split('T')[0];
+                                const dayData = moonDataByDate[dateKey];
+                                const insight = dayData ? insights[dayData.phase] : undefined;
                                 return (
                                     <MoonDay 
                                         {...props} 
-                                        data={moonDataByDate[dateKey]}
+                                        data={dayData}
                                         scheduledTasks={scheduledTasksPerDay[dateKey] || []} 
+                                        insight={insight}
                                     />
                                 );
                             },
