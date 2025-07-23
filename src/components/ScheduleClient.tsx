@@ -306,7 +306,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
             <div className="space-y-8">
                  {schedule.length > 0 ? Object.keys(groupedSchedule).map(date => (
                      <div key={date} className="relative">
-                        <div className="sticky top-16 md:top-0 z-10 bg-background py-2">
+                        <div className="sticky top-16 z-10 bg-background py-2">
                              <h2 className="text-lg font-semibold text-primary font-headline tracking-tight">
                                 {formatDate(date)}
                              </h2>
