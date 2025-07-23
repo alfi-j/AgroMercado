@@ -239,6 +239,16 @@ Maize is ready for harvest approximately 3-4 months after planting. For fresh co
             lastQuarter: 'Last Quarter',
             waningCrescent: 'Waning Crescent',
         },
+        insights: {
+            newMoon: 'Good for planting above-ground leafy crops like lettuce, spinach, and celery.',
+            waxingCrescent: 'Excellent for planting beans, melons, peas, peppers, and tomatoes.',
+            firstQuarter: 'Strong growth for above-ground plants. A good time to plant and transplant.',
+            waxingGibbous: 'Less ideal for planting, but good for mowing and pruning to encourage growth.',
+            fullMoon: 'Best time for planting root crops like potatoes, carrots, and onions. High soil moisture.',
+            waningGibbous: 'Good for pruning, harvesting for storage, and planting root vegetables.',
+            lastQuarter: 'Ideal for cultivation, weeding, and pest control. A resting period for planting.',
+            waningCrescent: 'Focus on clearing beds, composting, and general clean-up. Avoid planting.',
+        },
         errors: {
             title: 'Error',
             apiError: 'API error',
@@ -484,6 +494,16 @@ El maíz está listo para la cosecha aproximadamente 3-4 meses después de la si
             waningGibbous: 'Gibosa Menguante',
             lastQuarter: 'Cuarto Menguante',
             waningCrescent: 'Luna Menguante',
+        },
+        insights: {
+            newMoon: 'Ideal para sembrar cultivos de hoja como lechuga, espinaca y apio.',
+            waxingCrescent: 'Excelente para sembrar frijoles, melones, guisantes, pimientos y tomates.',
+            firstQuarter: 'Fuerte crecimiento para plantas aéreas. Buen momento para sembrar y trasplantar.',
+            waxingGibbous: 'Menos ideal para sembrar, pero bueno para podar y segar para fomentar el crecimiento.',
+            fullMoon: 'El mejor momento para plantar cultivos de raíz como papas, zanahorias y cebollas. Alta humedad en el suelo.',
+            waningGibbous: 'Bueno para podar, cosechar para almacenar y plantar hortalizas de raíz.',
+            lastQuarter: 'Ideal para el cultivo, deshierbe y control de plagas. Un período de descanso para la siembra.',
+            waningCrescent: 'Enfóquese en limpiar bancales, hacer compost y limpieza general. Evite sembrar.',
         },
         errors: {
             title: 'Error',
