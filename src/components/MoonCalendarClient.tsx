@@ -58,11 +58,30 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
     );
 }
 
+const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCalendar']['phases'] } = {
+    "New Moon": "newMoon",
+    "Waxing Crescent": "waxingCrescent",
+    "First Quarter": "firstQuarter",
+    "Waxing Gibbous": "waxingGibbous",
+    "Full Moon": "fullMoon",
+    "Waning Gibbous": "waningGibbous",
+    "Last Quarter": "lastQuarter",
+    "Waning Crescent": "waningCrescent",
+};
+
 function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhaseData, scheduledTasks: ScheduleItem[] }) {
-    const { t } = useSettings();
+    const { t, settings } = useSettings();
     const { data, scheduledTasks } = props;
     const isToday = isSameDay(date, new Date());
     const isOutside = date.getMonth() !== displayMonth.getMonth();
+    
+    const translatedPhase = (phase: string) => {
+        if (settings.language === 'es') {
+            const key = phaseTranslationMap[phase];
+            return key ? t.moonCalendar.phases[key] : phase;
+        }
+        return phase;
+    };
 
     const tasksForDay = scheduledTasks.filter(task => {
         const taskDate = new Date(task.date);
@@ -93,7 +112,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
             {date.getDate()}
             {data && (
                 <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
-                    {data.Phase}
+                    {translatedPhase(data.Phase)}
                 </div>
             )}
         </div>
@@ -334,3 +353,4 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
+

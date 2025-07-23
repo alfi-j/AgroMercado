@@ -270,13 +270,13 @@ const es: typeof en = {
         legendDescription: 'Las fases clave de la luna para el mes.',
         phases: {
             newMoon: 'Luna Nueva',
-            waxingCrescent: 'Creciente Iluminante',
+            waxingCrescent: 'Luna Creciente',
             firstQuarter: 'Cuarto Creciente',
-            waxingGibbous: 'Gibosa Iluminante',
+            waxingGibbous: 'Gibosa Creciente',
             fullMoon: 'Luna Llena',
             waningGibbous: 'Gibosa Menguante',
             lastQuarter: 'Cuarto Menguante',
-            waningCrescent: 'Menguante',
+            waningCrescent: 'Luna Menguante',
         },
     },
 };
@@ -284,3 +284,4 @@ const es: typeof en = {
 export const locales = { en, es };
 
 export type Translations = typeof en;
+
