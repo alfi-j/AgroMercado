@@ -1,16 +1,19 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { DayPicker, type DayProps } from 'react-day-picker';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { DayPicker, type DayProps, isSameDay } from 'react-day-picker';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Moon, AlertCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Moon, AlertCircle, CalendarCheck2 } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
+import { type ScheduleItem } from '@/lib/data';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
 
 interface MoonPhaseData {
   Error: number;
@@ -37,10 +40,6 @@ const legendPhases = (t: any) => [
 
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
     const size = className || "w-6 h-6";
-    // A simplified visual representation based on illumination
-    // For a more accurate icon, we'd need to map phase names to specific visuals
-    // or use the 'Age' property to calculate the exact rotation like before.
-    // This is a placeholder for simplicity.
     const darkness = Math.round(illumination * 100);
 
     return (
@@ -55,20 +54,30 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
     );
 }
 
-function MoonDay(props: DayProps & { data?: MoonPhaseData }) {
+function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhaseData, scheduledTasks: ScheduleItem[] }) {
     const { t } = useSettings();
-    const { date, data } = props;
+    const { data, scheduledTasks } = props;
+    const isToday = isSameDay(date, new Date());
+    const isOutside = date.getMonth() !== displayMonth.getMonth();
 
-    return (
-        <div className={cn(
-            props.className,
+    const tasksForDay = scheduledTasks.filter(task => isSameDay(new Date(task.date), date));
+
+    const dayContent = (
+         <div className={cn(
             buttonVariants({ variant: 'ghost' }),
             "h-full w-full p-1 border border-transparent hover:border-primary/50 rounded-md transition-colors relative group",
-            "flex flex-col items-center justify-center"
+            "flex flex-col items-center justify-center",
+            isToday && "bg-accent/50 text-accent-foreground",
+            isOutside && "text-muted-foreground opacity-50",
         )}>
             {data && (
                 <div className="absolute top-1 right-1">
                     <MoonPhaseIcon illumination={data.Illumination} phase={data.Phase} className="w-4 h-4"/>
+                </div>
+            )}
+             {tasksForDay.length > 0 && (
+                <div className="absolute top-1 left-1 text-primary">
+                    <CalendarCheck2 className="w-4 h-4" />
                 </div>
             )}
             {date.getDate()}
@@ -79,6 +88,24 @@ function MoonDay(props: DayProps & { data?: MoonPhaseData }) {
             )}
         </div>
     );
+
+    if (tasksForDay.length > 0) {
+        return (
+            <TooltipProvider>
+                <Tooltip>
+                    <TooltipTrigger className="h-full w-full">{dayContent}</TooltipTrigger>
+                    <TooltipContent>
+                        <p className="font-bold">{t.schedule.title}</p>
+                        <ul className="list-disc pl-4">
+                            {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
+                        </ul>
+                    </TooltipContent>
+                </Tooltip>
+            </TooltipProvider>
+        )
+    }
+
+    return dayContent;
 }
 
 function CalendarSkeleton() {
@@ -95,19 +122,35 @@ export function MoonCalendarClient() {
     const { t, settings } = useSettings();
     const [month, setMonth] = useState(new Date());
     const [moonData, setMoonData] = useState<Record<string, MoonPhaseData>>({});
+    const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+     useEffect(() => {
+        try {
+            const storedSchedule = localStorage.getItem('agriValueSchedule');
+            if (storedSchedule) {
+                const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
+                    ...item,
+                    date: new Date(item.date).toISOString().split('T')[0] + 'T00:00:00.000Z' // Normalize date
+                }));
+                setSchedule(parsed);
+            }
+        } catch (error) {
+            console.error("Could not load schedule from localStorage", error);
+        }
+    }, []);
 
     const fetchMoonData = useCallback(async (currentMonth: Date) => {
         setIsLoading(true);
         setError(null);
 
         const year = currentMonth.getFullYear();
-        const month = currentMonth.getMonth();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const monthIdx = currentMonth.getMonth();
+        const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
         
         const timestamps = Array.from({ length: daysInMonth }, (_, i) => {
-            const date = new Date(year, month, i + 1);
+            const date = new Date(year, monthIdx, i + 1);
             return Math.floor(date.getTime() / 1000);
         });
 
@@ -156,6 +199,19 @@ export function MoonCalendarClient() {
 
     const locale = settings.language === 'es' ? 'es' : 'en-US';
 
+    const scheduledTasksPerDay = useMemo(() => {
+        return schedule.reduce((acc, task) => {
+            const taskDate = new Date(task.date);
+            const key = taskDate.toISOString().split('T')[0];
+            if (!acc[key]) {
+                acc[key] = [];
+            }
+            acc[key].push(task);
+            return acc;
+        }, {} as Record<string, ScheduleItem[]>);
+    }, [schedule]);
+
+
     return (
         <div className="space-y-6">
             <div>
@@ -184,7 +240,7 @@ export function MoonCalendarClient() {
                         <CalendarSkeleton />
                     ) : error ? (
                          <Alert variant="destructive">
-                            <AlertCircle className="h-4 w-4" />
+                            <AlertCircle className="h-4 h-4" />
                             <AlertTitle>Error</AlertTitle>
                             <AlertDescription>{error}</AlertDescription>
                         </Alert>
@@ -196,7 +252,13 @@ export function MoonCalendarClient() {
                             showOutsideDays
                             fixedWeeks
                             components={{
-                                Day: (props) => <MoonDay {...props} data={moonData[props.date.toISOString().split('T')[0]]} />,
+                                Day: (props) => (
+                                    <MoonDay 
+                                        {...props} 
+                                        data={moonData[props.date.toISOString().split('T')[0]]}
+                                        scheduledTasks={scheduledTasksPerDay[props.date.toISOString().split('T')[0]] || []} 
+                                    />
+                                ),
                                 IconLeft: () => null,
                                 IconRight: () => null,
                             }}
@@ -207,10 +269,7 @@ export function MoonCalendarClient() {
                                 head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                                 row: "flex w-full mt-2",
                                 cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                                day: "h-full w-full p-1", // Simplified, base styles are in MoonDay now
                                 day_today: "bg-accent/50 text-accent-foreground",
-                                day_outside: "text-muted-foreground opacity-50",
-                                day_disabled: "text-muted-foreground opacity-50",
                                 day_hidden: "invisible",
                             }}
                         />
@@ -238,3 +297,6 @@ export function MoonCalendarClient() {
         </div>
     )
 }
+
+
+    
