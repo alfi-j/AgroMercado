@@ -90,13 +90,17 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
         const agroGood = getAgroGoods().find(g => g.id === data.cropId);
         if (!agroGood) return;
 
+        const date = new Date(data.date);
+        const userTimezoneOffset = date.getTimezoneOffset() * 60000;
+        const localDate = new Date(date.getTime() - userTimezoneOffset);
+
         const newOrUpdatedItem: ScheduleItem = {
             id: data.id || new Date().toISOString(),
             task: data.task,
             category: data.category,
             cropId: data.cropId,
             icon: agroGood.icon,
-            date: format(data.date, 'yyyy-MM-dd'),
+            date: localDate.toISOString().split('T')[0],
         };
 
         if (data.id) {
@@ -109,12 +113,16 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
     };
 
     const handleEdit = (item: ScheduleItem) => {
+        const date = new Date(item.date);
+        const userTimezoneOffset = date.getTimezoneOffset() * 60000;
+        const localDate = new Date(date.getTime() + userTimezoneOffset);
+
         form.reset({
             id: item.id,
             task: item.task,
             category: item.category,
             cropId: item.cropId,
-            date: new Date(item.date),
+            date: localDate,
         });
         setIsDialogOpen(true);
     };

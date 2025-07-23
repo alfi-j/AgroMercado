@@ -60,14 +60,19 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
     const isToday = isSameDay(date, new Date());
     const isOutside = date.getMonth() !== displayMonth.getMonth();
 
-    const tasksForDay = scheduledTasks.filter(task => isSameDay(new Date(task.date), date));
+    const tasksForDay = scheduledTasks.filter(task => {
+        const taskDate = new Date(task.date);
+        const userTimezoneOffset = taskDate.getTimezoneOffset() * 60000;
+        const localDate = new Date(taskDate.getTime() + userTimezoneOffset);
+        return isSameDay(localDate, date);
+    });
 
     const dayContent = (
          <div className={cn(
             buttonVariants({ variant: 'ghost' }),
-            "h-full w-full p-1 border border-transparent hover:border-primary/50 rounded-md transition-colors relative group",
+            "h-full w-full p-1 hover:border-primary/50 rounded-md transition-colors relative group",
             "flex flex-col items-center justify-center",
-            isToday && "bg-accent/50 text-accent-foreground",
+            isToday && "bg-accent/50 text-accent-foreground border-accent-foreground/50 border-2",
             isOutside && "text-muted-foreground opacity-50",
         )}>
             {data && (
@@ -138,7 +143,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                 if (storedSchedule) {
                      const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
                         ...item,
-                        date: new Date(item.date).toISOString().split('T')[0] + 'T00:00:00.000Z' // Normalize date
+                        date: new Date(item.date).toISOString().split('T')[0]
                     }));
                     setSchedule(parsed);
                 }
@@ -212,8 +217,10 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
     const scheduledTasksPerDay = useMemo(() => {
         return schedule.reduce((acc, task) => {
             const taskDate = new Date(task.date);
-            // Ensure we are using UTC date to avoid timezone issues with keys
-            const key = new Date(Date.UTC(taskDate.getFullYear(), taskDate.getMonth(), taskDate.getDate())).toISOString().split('T')[0];
+            const userTimezoneOffset = taskDate.getTimezoneOffset() * 60000;
+            const localDate = new Date(taskDate.getTime() + userTimezoneOffset);
+            const key = localDate.toISOString().split('T')[0];
+
             if (!acc[key]) {
                 acc[key] = [];
             }
@@ -264,11 +271,11 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                             fixedWeeks
                             components={{
                                 Day: (props) => {
-                                    const dateKey = new Date(Date.UTC(props.date.getFullYear(), props.date.getMonth(), props.date.getDate())).toISOString().split('T')[0];
+                                    const dateKey = props.date.toISOString().split('T')[0];
                                     return (
                                         <MoonDay 
                                             {...props} 
-                                            data={moonData[props.date.toISOString().split('T')[0]]}
+                                            data={moonData[dateKey]}
                                             scheduledTasks={scheduledTasksPerDay[dateKey] || []} 
                                         />
                                     );
@@ -282,7 +289,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                                 head_row: "flex",
                                 head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                                 row: "flex w-full mt-2",
-                                cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                                cell: "h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20 border",
                                 day_today: "bg-accent/50 text-accent-foreground",
                                 day_hidden: "invisible",
                             }}
