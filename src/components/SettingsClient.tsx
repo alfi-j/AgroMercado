@@ -1,12 +1,20 @@
+
 "use client";
 
-import { useSettings } from "@/contexts/SettingsContext";
+import { useSettings, type Country } from "@/contexts/SettingsContext";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export function SettingsClient() {
-    const { settings, setSettings, t } = useSettings();
+    const { settings, setSettings, t, countries } = useSettings();
+
+    const handleCountryChange = (countryCode: string) => {
+        const country = countries.find(c => c.code === countryCode);
+        if (country) {
+            setSettings({ country });
+        }
+    };
 
     return (
         <Card className="max-w-md">
@@ -44,6 +52,24 @@ export function SettingsClient() {
                             <SelectItem value="GHS">{t.settings.currency.ghs}</SelectItem>
                             <SelectItem value="NGN">{t.settings.currency.ngn}</SelectItem>
                             <SelectItem value="BRL">{t.settings.currency.brl}</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="country-select">{t.settings.country.label}</Label>
+                    <Select
+                        value={settings.country.code}
+                        onValueChange={handleCountryChange}
+                    >
+                        <SelectTrigger id="country-select" className="w-full">
+                            <SelectValue placeholder={t.settings.country.placeholder} />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {countries.map(country => (
+                                <SelectItem key={country.code} value={country.code}>
+                                    {t.settings.country.countries[country.code as keyof typeof t.settings.country.countries] || country.name} (UTC{country.utcOffset >= 0 ? '+' : ''}{country.utcOffset})
+                                </SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                 </div>

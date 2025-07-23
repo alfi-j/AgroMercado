@@ -183,7 +183,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
 
         for (let day = 1; day <= daysInMonthCount; day++) {
             const date = new Date(year, monthIndex, day);
-            const phaseInfo = getMoonPhase(date);
+            const phaseInfo = getMoonPhase(date, settings.country.utcOffset);
             monthData.push({
                 day: day,
                 phase: phaseInfo.phase,
@@ -192,7 +192,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         }
         setMoonDataForMonth(monthData);
 
-    }, [month]);
+    }, [month, settings.country.utcOffset]);
 
     const handlePrevMonth = () => {
         setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1));

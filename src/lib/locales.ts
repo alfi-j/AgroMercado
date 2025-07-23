@@ -34,7 +34,7 @@ const en = {
         description: 'Customize your app experience.',
         preferences: {
             title: 'Preferences',
-            description: 'Adjust language and currency settings.',
+            description: 'Adjust language, currency, and location settings.',
         },
         language: {
             label: 'Language',
@@ -49,6 +49,18 @@ const en = {
             ghs: 'GHS (₵) - Ghanaian Cedi',
             ngn: 'NGN (₦) - Nigerian Naira',
             brl: 'BRL (R$) - Brazilian Real',
+        },
+        country: {
+            label: 'Country / Timezone',
+            placeholder: 'Select country',
+            countries: {
+                'US-PT': 'United States (PT)',
+                'MX': 'Mexico',
+                'BR': 'Brazil (Brasília)',
+                'NG': 'Nigeria',
+                'GH': 'Ghana',
+                'ES': 'Spain',
+            }
         }
     },
     goods: {
@@ -231,7 +243,7 @@ const es: typeof en = {
         description: 'Personaliza la experiencia de tu aplicación.',
         preferences: {
             title: 'Preferencias',
-            description: 'Ajusta la configuración de idioma y moneda.',
+            description: 'Ajusta la configuración de idioma, moneda y ubicación.',
         },
         language: {
             label: 'Idioma',
@@ -246,6 +258,18 @@ const es: typeof en = {
             ghs: 'GHS (₵) - Cedi ghanés',
             ngn: 'NGN (₦) - Naira nigeriana',
             brl: 'BRL (R$) - Real brasileño',
+        },
+        country: {
+            label: 'País / Zona Horaria',
+            placeholder: 'Seleccionar país',
+            countries: {
+                'US-PT': 'Estados Unidos (PT)',
+                'MX': 'México',
+                'BR': 'Brasil (Brasilia)',
+                'NG': 'Nigeria',
+                'GH': 'Ghana',
+                'ES': 'España',
+            }
         }
     },
     goods: {

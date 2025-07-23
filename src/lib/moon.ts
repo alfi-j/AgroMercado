@@ -1,9 +1,11 @@
+
 // Simple yet accurate moon phase calculation algorithm
 // Ported from https://www.subsystems.us/uploads/9/8/9/4/98948044/moonphase.pdf
 
 const SYNODIC_MONTH = 29.53058867;
-// A known new moon date (January 6, 2000)
-const KNOWN_NEW_MOON = new Date(2000, 0, 6);
+// A known new moon date (January 6, 2000 at 18:14 UTC)
+const KNOWN_NEW_MOON_UTC = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
+
 
 export type MoonPhase =
   | 'New Moon'
@@ -22,9 +24,7 @@ export type MoonPhase =
  * @returns The number of days between the two dates.
  */
 function daysBetween(date1: Date, date2: Date): number {
-  const UTC1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
-  const UTC2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
-  return (UTC2 - UTC1) / (1000 * 60 * 60 * 24);
+  return (date2.getTime() - date1.getTime()) / (1000 * 60 * 60 * 24);
 }
 
 /**
@@ -43,17 +43,26 @@ function normalize(value: number): number {
 /**
  * Gets the moon's age (days into the current cycle) and illumination percentage for a given date.
  * @param date The date to get the moon phase for.
+ * @param utcOffset The UTC offset in hours for the desired location.
  * @returns An object containing the moon's age and illumination.
  */
-function getMoonAgeAndIllumination(date: Date): { age: number; illumination: number } {
-  const daysSinceKnownNewMoon = daysBetween(KNOWN_NEW_MOON, date);
+function getMoonAgeAndIllumination(date: Date, utcOffset: number): { age: number; illumination: number, phase: number } {
+  // Create a date that is adjusted for the user's timezone offset
+  const localDate = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0);
+  const localTime = localDate.getTime();
+  const localOffset = localDate.getTimezoneOffset() * 60000;
+  const utcTime = localTime + localOffset;
+  const targetTime = utcTime + (utcOffset * 3600000);
+  const targetDate = new Date(targetTime);
+
+  const daysSinceKnownNewMoon = daysBetween(KNOWN_NEW_MOON_UTC, targetDate);
   const phase = normalize(daysSinceKnownNewMoon / SYNODIC_MONTH);
   const age = phase * SYNODIC_MONTH;
 
   // Illumination calculation is a simple cosine approximation
   const illumination = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
   
-  return { age, illumination };
+  return { age, illumination, phase };
 }
 
 /**
@@ -76,10 +85,11 @@ function getPhaseName(age: number): MoonPhase {
 /**
  * Gets the moon phase information for a given date.
  * @param date The date to get the moon phase information for.
+ * @param utcOffset The user's UTC offset in hours.
  * @returns An object with the phase name and illumination percentage.
  */
-export function getMoonPhase(date: Date): { phase: MoonPhase; illumination: number } {
-  const { age, illumination } = getMoonAgeAndIllumination(date);
+export function getMoonPhase(date: Date, utcOffset: number = 0): { phase: MoonPhase; illumination: number } {
+  const { age, illumination } = getMoonAgeAndIllumination(date, utcOffset);
   const phase = getPhaseName(age);
 
   return { phase, illumination };
