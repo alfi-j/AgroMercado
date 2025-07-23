@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -13,8 +14,19 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarInset,
+  useSidebar
 } from '@/components/ui/sidebar';
 import { useSettings } from '@/contexts/SettingsContext';
+
+function AppLogo() {
+    const { state } = useSidebar();
+    return (
+         <div className="flex items-center gap-2 p-2">
+            <Leaf className="w-8 h-8 text-primary" />
+            {state === 'expanded' && <h1 className="text-xl font-bold text-primary font-headline">AgriValue</h1>}
+        </div>
+    )
+}
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,12 +34,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar collapsible="icon">
         <SidebarHeader>
-          <div className="flex items-center gap-2 p-2">
-            <Leaf className="w-8 h-8 text-primary" />
-            <h1 className="text-xl font-bold text-primary font-headline">AgriValue</h1>
-          </div>
+          <AppLogo />
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
