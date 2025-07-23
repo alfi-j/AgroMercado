@@ -1,4 +1,5 @@
 
+
 export type Locale = 'en' | 'es';
 
 const en = {
@@ -189,6 +190,12 @@ Maize is ready for harvest approximately 3-4 months after planting. For fresh co
             lastQuarter: 'Last Quarter',
             waningCrescent: 'Waning Crescent',
         },
+        errors: {
+            title: 'Error',
+            apiError: 'API error',
+            unknownApiError: 'Unknown API error',
+            generic: 'Could not retrieve moon data. Please try again later.'
+        }
     },
 };
 
@@ -380,6 +387,12 @@ El maíz está listo para la cosecha aproximadamente 3-4 meses después de la si
             lastQuarter: 'Cuarto Menguante',
             waningCrescent: 'Luna Menguante',
         },
+        errors: {
+            title: 'Error',
+            apiError: 'Error de API',
+            unknownApiError: 'Error de API desconocido',
+            generic: 'No se pudieron recuperar los datos de la luna. Por favor, inténtelo de nuevo más tarde.'
+        }
     },
 };
 

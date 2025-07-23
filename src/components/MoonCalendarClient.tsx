@@ -216,12 +216,12 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                 
                 const response = await fetch(url);
                 if (!response.ok) {
-                    throw new Error(`API error: ${response.statusText} for month ${i + 1}`);
+                    throw new Error(`${t.moonCalendar.errors.apiError}: ${response.statusText} (${response.status})`);
                 }
                 const data: MoonPhaseData[] = await response.json();
                 
                 if (data?.[0]?.Error !== 0) {
-                     throw new Error(data?.[0]?.ErrorMsg || `Unknown API error for month ${i + 1}`);
+                     throw new Error(data?.[0]?.ErrorMsg || t.moonCalendar.errors.unknownApiError);
                 }
 
                 data.forEach(phase => {
@@ -235,11 +235,11 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
 
         } catch (e: any) {
             console.error("Failed to fetch moon phases:", e);
-            setError(e.message || "Could not retrieve moon data. Please try again later.");
+            setError(e.message || t.moonCalendar.errors.generic);
         } finally {
             setLoadingYears(prev => ({...prev, [year]: false}));
         }
-    }, []);
+    }, [t.moonCalendar.errors]);
 
     useEffect(() => {
         if (isMounted) {
@@ -308,7 +308,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                     ) : error ? (
                          <Alert variant="destructive">
                             <AlertCircle className="h-4 w-4" />
-                            <AlertTitle>Error</AlertTitle>
+                            <AlertTitle>{t.moonCalendar.errors.title}</AlertTitle>
                             <AlertDescription>{error}</AlertDescription>
                         </Alert>
                     ) : (
