@@ -80,11 +80,38 @@ const en = {
     schedule: {
         title: 'Crop Schedule',
         description: 'Your upcoming farming activities and reminders.',
+        addTask: 'Add Task',
+        editTask: 'Edit Task',
+        deleteTask: 'Delete',
         categories: {
             planting: 'Planting',
             maintenance: 'Maintenance',
             harvest: 'Harvest',
             planning: 'Planning',
+        },
+        form: {
+            task: {
+                label: 'Task',
+                placeholder: 'e.g., Water the fields',
+            },
+            category: {
+                label: 'Category',
+                placeholder: 'Select a category',
+            },
+            crop: {
+                label: 'Crop',
+                placeholder: 'Select a crop',
+            },
+            date: {
+                label: 'Date',
+                placeholder: 'Pick a date',
+            },
+            save: 'Save Task',
+            cancel: 'Cancel',
+        },
+        noTasks: {
+            title: "No tasks scheduled",
+            description: "Click 'Add Task' to plan your farming activities.",
         }
     },
     guides: {
@@ -189,11 +216,38 @@ const es: typeof en = {
     schedule: {
         title: 'Agenda de Cultivo',
         description: 'Tus próximas actividades agrícolas y recordatorios.',
+        addTask: 'Añadir Tarea',
+        editTask: 'Editar Tarea',
+        deleteTask: 'Eliminar',
         categories: {
             planting: 'Siembra',
             maintenance: 'Mantenimiento',
             harvest: 'Cosecha',
             planning: 'Planificación',
+        },
+        form: {
+            task: {
+                label: 'Tarea',
+                placeholder: 'Ej: Regar los campos',
+            },
+            category: {
+                label: 'Categoría',
+                placeholder: 'Seleccionar una categoría',
+            },
+            crop: {
+                label: 'Cultivo',
+                placeholder: 'Seleccionar un cultivo',
+            },
+            date: {
+                label: 'Fecha',
+                placeholder: 'Elegir una fecha',
+            },
+            save: 'Guardar Tarea',
+            cancel: 'Cancelar',
+        },
+        noTasks: {
+            title: "No hay tareas programadas",
+            description: "Haz clic en 'Añadir Tarea' para planificar tus actividades agrícolas.",
         }
     },
     guides: {
