@@ -1,0 +1,44 @@
+
+"use client";
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Home, Settings, CalendarDays, Moon } from 'lucide-react';
+import { useSettings } from '@/contexts/SettingsContext';
+import { cn } from '@/lib/utils';
+
+export function TabNavigation() {
+    const pathname = usePathname();
+    const { t } = useSettings();
+
+    const navItems = [
+        { href: '/', label: t.sidebar.dashboard, icon: Home, isActive: pathname === '/' },
+        { href: '/schedule', label: t.sidebar.schedule, icon: CalendarDays, isActive: pathname.startsWith('/schedule') },
+        { href: '/moon-calendar', label: t.sidebar.moonCalendar, icon: Moon, isActive: pathname.startsWith('/moon-calendar') },
+        { href: '/settings', label: t.sidebar.settings, icon: Settings, isActive: pathname.startsWith('/settings') },
+    ];
+
+    return (
+        <nav className="flex items-center justify-around w-full gap-2 md:justify-center">
+            {navItems.map(item => {
+                const Icon = item.icon;
+                return (
+                    <Link
+                        key={item.href}
+                        href={item.href}
+                        className={cn(
+                            "flex flex-col items-center justify-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-md md:flex-row md:py-2 md:px-4",
+                            item.isActive
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                        )}
+                        aria-current={item.isActive ? 'page' : undefined}
+                    >
+                        <Icon className="w-5 h-5" />
+                        <span className="text-xs md:text-sm">{item.label}</span>
+                    </Link>
+                );
+            })}
+        </nav>
+    );
+}
