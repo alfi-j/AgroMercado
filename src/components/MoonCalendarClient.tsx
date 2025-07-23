@@ -31,23 +31,27 @@ interface MoonPhaseData {
 }
 
 const legendPhases = (t: any) => [
-    { name: t.moonCalendar.phases.newMoon, phase: 0 },
-    { name: t.moonCalendar.phases.firstQuarter, phase: 0.25 },
-    { name: t.moonCalendar.phases.fullMoon, phase: 0.5 },
-    { name: t.moonCalendar.phases.lastQuarter, phase: 0.75 },
+    { name: t.moonCalendar.phases.newMoon, illumination: 0.01, phaseName: 'New Moon' },
+    { name: t.moonCalendar.phases.firstQuarter, illumination: 0.5, phaseName: 'First Quarter' },
+    { name: t.moonCalendar.phases.fullMoon, illumination: 1, phaseName: 'Full Moon' },
+    { name: t.moonCalendar.phases.lastQuarter, illumination: 0.5, phaseName: 'Last Quarter' },
 ];
-
 
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
     const size = className || "w-6 h-6";
-    const darkness = Math.round(illumination * 100);
+    let darkness = Math.round(illumination * 100);
+
+    // Waning phases need to be inverted for the gradient
+    if (phase.toLowerCase().includes('waning')) {
+        darkness = -darkness;
+    }
 
     return (
         <div 
             title={phase}
             className={`${size} rounded-full overflow-hidden bg-gray-400 relative flex items-center justify-center border-2 border-slate-600`}
             style={{ 
-                background: `linear-gradient(90deg, #1f2937 ${50 - darkness/2}%, #fde047 ${50 - darkness/2}%, #fde047 ${50 + darkness/2}%, #fde047 ${50 + darkness/2}%)`
+                background: `linear-gradient(90deg, #1f2937 0%, #1f2937 ${50 - darkness/2}%, #fde047 ${50 - darkness/2}%, #fde047 ${50 + darkness/2}%, #1f2937 ${50 + darkness/2}%, #1f2937 100%)`
              }}
         >
         </div>
@@ -71,7 +75,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
          <div className={cn(
             buttonVariants({ variant: 'ghost' }),
             "h-full w-full p-1 hover:border-primary/50 rounded-md transition-colors relative group",
-            "flex flex-col items-center justify-center",
+            "flex flex-col items-center justify-center text-base sm:text-sm",
             isToday && "bg-accent/50 text-accent-foreground border-accent-foreground/50 border-2",
             isOutside && "text-muted-foreground opacity-50",
             "border border-border/50"
@@ -118,7 +122,7 @@ function CalendarSkeleton() {
     return (
         <div className="grid grid-cols-7 gap-2">
             {Array.from({ length: 35 }).map((_, i) => (
-                <Skeleton key={i} className="h-16 sm:h-20 w-full" />
+                <Skeleton key={i} className="h-20 sm:h-24 md:h-28 w-full" />
             ))}
         </div>
     )
@@ -127,9 +131,9 @@ function CalendarSkeleton() {
 export function MoonCalendarClient({ initialSchedule }: { initialSchedule: ScheduleItem[] }) {
     const { t, settings } = useSettings();
     const [month, setMonth] = useState(new Date());
-    const [moonData, setMoonData] = useState<Record<string, MoonPhaseData>>({});
-    const [schedule, setSchedule] = useState<ScheduleItem[]>(initialSchedule);
-    const [isLoading, setIsLoading] = useState(true);
+    const [moonDataByYear, setMoonDataByYear] = useState<Record<number, Record<string, MoonPhaseData>>>({});
+    const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
+    const [loadingYears, setLoadingYears] = useState<Record<number, boolean>>({});
     const [error, setError] = useState<string | null>(null);
     const [isMounted, setIsMounted] = useState(false);
 
@@ -141,32 +145,40 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         if (isMounted) {
             try {
                 const storedSchedule = localStorage.getItem('agriValueSchedule');
-                if (storedSchedule) {
-                     const parsed = JSON.parse(storedSchedule).map((item: ScheduleItem) => ({
-                        ...item,
-                        date: new Date(item.date).toISOString().split('T')[0]
-                    }));
-                    setSchedule(parsed);
+                const parsedSchedule = storedSchedule ? JSON.parse(storedSchedule) : [];
+                 const combinedSchedule = [...initialSchedule];
+                const initialIds = new Set(initialSchedule.map(item => item.id));
+
+                for (const storedItem of parsedSchedule) {
+                    if (!initialIds.has(storedItem.id)) {
+                        combinedSchedule.push(storedItem);
+                    }
                 }
-            } catch (error) {
-                console.error("Could not load schedule from localStorage", error);
-                // Fallback to initial schedule is already handled by useState
+                
+                const finalSchedule = combinedSchedule.map((item: ScheduleItem) => ({
+                    ...item,
+                    date: new Date(item.date).toISOString().split('T')[0]
+                }));
+                setSchedule(finalSchedule);
+
+            } catch (err) {
+                console.error("Could not load schedule from localStorage", err);
+                setSchedule(initialSchedule);
             }
         }
-    }, [isMounted]);
+    }, [isMounted, initialSchedule]);
 
-    const fetchMoonData = useCallback(async (currentMonth: Date) => {
-        setIsLoading(true);
+    const fetchMoonDataForYear = useCallback(async (year: number) => {
+        setLoadingYears(prev => ({...prev, [year]: true}));
         setError(null);
 
-        const year = currentMonth.getFullYear();
-        const monthIdx = currentMonth.getMonth();
-        const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-        
-        const timestamps = Array.from({ length: daysInMonth }, (_, i) => {
-            const date = new Date(year, monthIdx, i + 1);
-            return Math.floor(date.getTime() / 1000);
-        });
+        const timestamps = [];
+        const startDate = new Date(year, 0, 1);
+        const endDate = new Date(year, 11, 31);
+
+        for (let d = startDate; d <= endDate; d.setDate(d.getDate() + 1)) {
+             timestamps.push(Math.floor(new Date(d).getTime() / 1000));
+        }
 
         const queryParams = timestamps.map(ts => `d[]=${ts}`).join('&');
         const url = `https://api.farmsense.net/v1/moonphases/?${queryParams}`;
@@ -188,22 +200,25 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                  acc[key] = phase;
                  return acc;
             }, {} as Record<string, MoonPhaseData>);
-
-            setMoonData(dataMap);
+            
+            setMoonDataByYear(prev => ({...prev, [year]: dataMap }));
 
         } catch (e: any) {
             console.error("Failed to fetch moon phases:", e);
             setError(e.message || "Could not retrieve moon data. Please try again later.");
         } finally {
-            setIsLoading(false);
+            setLoadingYears(prev => ({...prev, [year]: false}));
         }
     }, []);
 
     useEffect(() => {
         if (isMounted) {
-            fetchMoonData(month);
+            const year = month.getFullYear();
+            if (!moonDataByYear[year] && !loadingYears[year]) {
+                fetchMoonDataForYear(year);
+            }
         }
-    }, [month, fetchMoonData, isMounted]);
+    }, [month, fetchMoonDataForYear, isMounted, moonDataByYear, loadingYears]);
 
     const handlePrevMonth = () => {
         setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1));
@@ -214,6 +229,8 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
     };
 
     const locale = settings.language === 'es' ? 'es' : 'en-US';
+    const isLoading = loadingYears[month.getFullYear()] || false;
+    const currentYearData = moonDataByYear[month.getFullYear()] || {};
 
     const scheduledTasksPerDay = useMemo(() => {
         return schedule.reduce((acc, task) => {
@@ -255,7 +272,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                     </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? (
+                    {isLoading && Object.keys(currentYearData).length === 0 ? (
                         <CalendarSkeleton />
                     ) : error ? (
                          <Alert variant="destructive">
@@ -276,7 +293,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                                     return (
                                         <MoonDay 
                                             {...props} 
-                                            data={moonData[dateKey]}
+                                            data={currentYearData[dateKey]}
                                             scheduledTasks={scheduledTasksPerDay[dateKey] || []} 
                                         />
                                     );
@@ -290,8 +307,8 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                                 head_row: "flex",
                                 head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                                 row: "flex w-full mt-2",
-                                cell: "h-16 sm:h-20 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                                day_today: "bg-accent/50 text-accent-foreground",
+                                cell: "h-20 sm:h-24 md:h-28 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                                day_today: "bg-accent text-accent-foreground",
                                 day_hidden: "invisible",
                             }}
                         />
@@ -306,10 +323,8 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                 <CardContent>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {legendPhases(t).map(p => (
-                            <div key={p.name} className="flex items-center gap-2">
-                                <div className="p-1 rounded-full bg-gray-200 dark:bg-gray-700">
-                                   <Moon className="w-6 h-6"/>
-                                </div>
+                            <div key={p.name} className="flex items-center gap-3">
+                                <MoonPhaseIcon illumination={p.illumination} phase={p.phaseName} className="w-8 h-8"/>
                                 <span className="text-sm font-medium">{p.name}</span>
                             </div>
                         ))}
