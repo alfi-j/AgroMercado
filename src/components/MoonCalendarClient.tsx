@@ -59,6 +59,11 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
     );
 }
 
+const phaseApiMap: { [key: string]: string } = {
+    "3rd Quarter": "Last Quarter",
+    "Dark Moon": "New Moon"
+};
+
 const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCalendar']['phases'] } = {
     "New Moon": "newMoon",
     "Waxing Crescent": "waxingCrescent",
@@ -77,11 +82,12 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonPhase
     const isOutside = date.getMonth() !== displayMonth.getMonth();
     
     const translatedPhase = (phase: string) => {
+        const standardPhase = phaseApiMap[phase] || phase;
         if (settings.language === 'es') {
-            const key = phaseTranslationMap[phase];
-            return key ? t.moonCalendar.phases[key] : phase;
+            const key = phaseTranslationMap[standardPhase];
+            return key ? t.moonCalendar.phases[key] : standardPhase;
         }
-        return phase;
+        return standardPhase;
     };
 
     const tasksForDay = scheduledTasks.filter(task => {
@@ -354,4 +360,3 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
-
