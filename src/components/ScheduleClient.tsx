@@ -347,7 +347,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                 </AlertDialogContent>
                                             </AlertDialog>
                                         </CardFooter>
-                                    </Card>>
+                                    </Card>
                                 )
                             })}
                         </div>
