@@ -89,7 +89,7 @@ const en = {
         soybean: 'Soybeans',
         sugar: 'Sugar',
         cotton: 'Cotton',
-        'orange-juice': 'Orange Juice',
+        'orange-juice': 'Orange',
         'live-cattle': 'Live Cattle',
         'palm-oil': 'Palm Oil',
     },
@@ -101,7 +101,7 @@ const en = {
         soybean: 'A species of legume native to East Asia, widely grown for its edible bean, which has numerous uses.',
         sugar: 'The generic name for sweet-tasting, soluble carbohydrates, many of which are used in food.',
         cotton: 'A soft, fluffy staple fiber that grows in a boll, or protective case, around the seeds of the cotton plants.',
-        'orange-juice': 'A liquid extract of the orange tree fruit, produced by squeezing or reaming oranges.',
+        'orange-juice': 'The fruit of the orange tree. Prices are for fresh oranges, not processed juice.',
         'live-cattle': 'Refers to cattle that are sold for slaughter. Prices are a key indicator for the beef industry.',
         'palm-oil': 'An edible vegetable oil derived from the mesocarp of the fruit of the oil palms.',
     },
@@ -548,7 +548,7 @@ const es: typeof en = {
         soybean: 'Soya',
         sugar: 'Azúcar',
         cotton: 'Algodón',
-        'orange-juice': 'Jugo de Cítricos',
+        'orange-juice': 'Naranja',
         'live-cattle': 'Ganado en Pie',
         'palm-oil': 'Aceite de Palma',
     },
@@ -560,7 +560,7 @@ const es: typeof en = {
         soybean: 'Una especie de leguminosa nativa del este de Asia, ampliamente cultivada por su frijol comestible, que tiene numerosos usos.',
         sugar: 'El nombre genérico para los carbohidratos solubles de sabor dulce, muchos de los cuales se utilizan en la alimentación.',
         cotton: 'Una fibra suave y esponjosa que crece en una cápsula protectora alrededor de las semillas de las plantas de algodón.',
-        'orange-juice': 'Un extracto líquido del fruto del naranjo, producido al exprimir o estrujar naranjas.',
+        'orange-juice': 'El fruto del naranjo. Los precios son para naranjas frescas, no para jugo procesado.',
         'live-cattle': 'Se refiere al ganado que se vende para el sacrificio. Los precios son un indicador clave para la industria de la carne de res.',
         'palm-oil': 'Un aceite vegetal comestible derivado del mesocarpio del fruto de las palmas de aceite.',
     },
@@ -924,4 +924,5 @@ export const locales = { en, es };
 
 export type Translations = typeof en;
 
+    
     
