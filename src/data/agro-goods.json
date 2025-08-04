@@ -239,5 +239,25 @@
         { "date": "2024-07-28", "price": 1.82 }, { "date": "2024-07-29", "price": 1.86 }, { "date": "2024-07-30", "price": 1.85 }
     ],
     "description": "Refers to cattle that are sold for slaughter. Prices are a key indicator for the beef industry."
+  },
+  {
+    "id": "palm-oil",
+    "name": "Palm Oil",
+    "icon": "Palm",
+    "currentPrice": 920.5,
+    "lastPrice": 915.0,
+    "priceHistory": [
+      { "date": "2024-07-01", "price": 900.0 }, { "date": "2024-07-02", "price": 905.5 }, { "date": "2024-07-03", "price": 903.0 },
+      { "date": "2024-07-04", "price": 908.0 }, { "date": "2024-07-05", "price": 910.0 }, { "date": "2024-07-06", "price": 912.5 },
+      { "date": "2024-07-07", "price": 911.0 }, { "date": "2024-07-08", "price": 914.0 }, { "date": "2024-07-09", "price": 916.5 },
+      { "date": "2024-07-10", "price": 918.0 }, { "date": "2024-07-11", "price": 915.0 }, { "date": "2024-07-12", "price": 917.5 },
+      { "date": "2024-07-13", "price": 919.0 }, { "date": "2024-07-14", "price": 920.0 }, { "date": "2024-07-15", "price": 921.5 },
+      { "date": "2024-07-16", "price": 918.5 }, { "date": "2024-07-17", "price": 916.0 }, { "date": "2024-07-18", "price": 917.0 },
+      { "date": "2024-07-19", "price": 919.5 }, { "date": "2024-07-20", "price": 922.0 }, { "date": "2024-07-21", "price": 920.5 },
+      { "date": "2024-07-22", "price": 919.0 }, { "date": "2024-07-23", "price": 918.0 }, { "date": "2024-07-24", "price": 916.5 },
+      { "date": "2024-07-25", "price": 914.0 }, { "date": "2024-07-26", "price": 915.5 }, { "date": "2024-07-27", "price": 916.0 },
+      { "date": "2024-07-28", "price": 917.5 }, { "date": "2024-07-29", "price": 915.0 }, { "date": "2024-07-30", "price": 920.5 }
+    ],
+    "description": "An edible vegetable oil derived from the mesocarp of the fruit of the oil palms."
   }
 ]

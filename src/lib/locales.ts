@@ -91,6 +91,7 @@ const en = {
         cotton: 'Cotton',
         'orange-juice': 'Orange Juice',
         'live-cattle': 'Live Cattle',
+        'palm-oil': 'Palm Oil',
     },
     descriptions: {
         cocoa: 'A key ingredient for chocolate, grown primarily in tropical regions. Prices are volatile due to weather and global demand.',
@@ -102,6 +103,7 @@ const en = {
         cotton: 'A soft, fluffy staple fiber that grows in a boll, or protective case, around the seeds of the cotton plants.',
         'orange-juice': 'A liquid extract of the orange tree fruit, produced by squeezing or reaming oranges.',
         'live-cattle': 'Refers to cattle that are sold for slaughter. Prices are a key indicator for the beef industry.',
+        'palm-oil': 'An edible vegetable oil derived from the mesocarp of the fruit of the oil palms.',
     },
     schedule: {
         title: 'Crop Schedule',
@@ -402,6 +404,7 @@ const es: typeof en = {
         cotton: 'Algodón',
         'orange-juice': 'Jugo de Naranja',
         'live-cattle': 'Ganado en Pie',
+        'palm-oil': 'Aceite de Palma',
     },
     descriptions: {
         cocoa: 'Un ingrediente clave para el chocolate, cultivado principalmente en regiones tropicales. Los precios son volátiles debido al clima y la demanda mundial.',
@@ -413,6 +416,7 @@ const es: typeof en = {
         cotton: 'Una fibra suave y esponjosa que crece en una cápsula protectora alrededor de las semillas de las plantas de algodón.',
         'orange-juice': 'Un extracto líquido del fruto del naranjo, producido al exprimir o estrujar naranjas.',
         'live-cattle': 'Se refiere al ganado que se vende para el sacrificio. Los precios son un indicador clave para la industria de la carne de res.',
+        'palm-oil': 'Un aceite vegetal comestible derivado del mesocarpio del fruto de las palmas de aceite.',
     },
     schedule: {
         title: 'Agenda de Cultivo',
