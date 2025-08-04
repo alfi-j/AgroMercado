@@ -1,4 +1,4 @@
-import { type LucideIcon, Coffee, Wheat, Leaf, Calendar } from 'lucide-react';
+import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Cube } from 'lucide-react';
 import agroGoods from '@/data/agro-goods.json';
 import schedule from '@/data/schedule.json';
 
@@ -7,6 +7,11 @@ export const ICONS: Record<string, LucideIcon> = {
   Wheat: Wheat,
   Leaf: Leaf,
   Calendar: Calendar,
+  Bean: Bean,
+  Cloud: Cloud,
+  Citrus: Citrus,
+  Beef: Beef,
+  Cube: Cube
 };
 
 export interface PriceData {
