@@ -1,4 +1,12 @@
-import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Component } from 'lucide-react';
+import type { IconType } from 'react-icons';
+import { FaCarrot, FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaCube, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog } from 'react-icons/fa';
+import { GiChocolateBar, GiCoffeeBeans, GiCorn, GiCottonFlower, GiGrain, GiMeat, GiPalmTree, GiSugarCane, GiWheat } from 'react-icons/gi';
+import { IoIosWater, IoMdResize, IoIosTrendingUp, IoIosTrendingDown, IoMdListBox, IoMdChatboxes } from 'react-icons/io';
+import { BsGraphUp, BsBook, BsWallet2, BsCalendarDate, BsFillPersonFill } from 'react-icons/bs';
+import { MdOutlineLocationOn, MdCategory, MdPriceChange, MdAccessTime, MdUpdate } from 'react-icons/md';
+import { CgSpinner } from 'react-icons/cg';
+
+
 import agroGoodsData from '@/data/agro-goods.json';
 import scheduleData from '@/data/schedule.json';
 import usersData from '@/data/users.json';
@@ -7,16 +15,26 @@ import ordersData from '@/data/orders.json';
 import messagesData from '@/data/messages.json';
 import reviewsData from '@/data/reviews.json';
 
-export const ICONS: Record<string, LucideIcon> = {
-  Coffee: Coffee,
-  Wheat: Wheat,
-  Leaf: Leaf,
-  Calendar: Calendar,
-  Bean: Bean,
-  Cloud: Cloud,
-  Citrus: Citrus,
-  Beef: Beef,
-  Component: Component,
+export const ICONS: Record<string, IconType> = {
+  Cocoa: GiChocolateBar,
+  Coffee: GiCoffeeBeans,
+  Maize: GiCorn,
+  Wheat: GiWheat,
+  Rice: GiGrain,
+  Soybean: FaSeedling,
+  Sugar: GiSugarCane,
+  Cotton: GiCottonFlower,
+  Orange: FaCarrot, // Using carrot as a stand-in for citrus fruit
+  "Live-Cattle": GiMeat,
+  "Palm-Oil": FaPalmTree,
+  Calendar: FaRegCalendarAlt,
+  Leaf: FaLeaf,
+  Bean: FaSeedling,
+  Cloud: FaCloud,
+  Citrus: FaCarrot,
+  Beef: GiMeat,
+  Component: FaCube,
+  Palm: FaPalmTree,
 };
 
 // Pricing Dashboard Types

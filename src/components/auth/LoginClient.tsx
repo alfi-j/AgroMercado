@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { CgSpinner } from 'react-icons/cg';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -85,7 +85,7 @@ export function LoginClient() {
               )}
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isLoading && <CgSpinner className="mr-2 h-4 w-4 animate-spin" />}
               {t.auth.login}
             </Button>
           </form>

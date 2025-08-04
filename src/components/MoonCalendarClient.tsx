@@ -7,7 +7,7 @@ import { DayPicker, type DayProps } from 'react-day-picker';
 import { isSameDay, getDaysInMonth, startOfMonth } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, CalendarCheck2, Percent } from 'lucide-react';
+import { FaChevronLeft, FaChevronRight, FaRegCalendarCheck, FaPercentage } from 'react-icons/fa';
 import { useSettings } from '@/contexts/SettingsContext';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
@@ -99,7 +99,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
              <div className="flex justify-between w-full items-start h-8">
                  {tasksForDay.length > 0 ? (
                     <div className="text-primary">
-                        <CalendarCheck2 className="w-4 h-4" />
+                        <FaRegCalendarCheck className="w-4 h-4" />
                     </div>
                  ) : <div></div>}
                 {data && (
@@ -124,7 +124,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
                  <div>
                     <p className="font-bold">{translatedPhase(data.phase)}</p>
                     <p className="text-sm flex items-center gap-1 text-muted-foreground">
-                        <Percent className="w-3 h-3" />
+                        <FaPercentage className="w-3 h-3" />
                         {illuminationPercent}% {t.moonCalendar.illumination}
                     </p>
                  </div>
@@ -288,10 +288,10 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                     </CardTitle>
                     <div className="flex items-center gap-2">
                         <Button variant="outline" size="icon" onClick={handlePrevMonth}>
-                            <ChevronLeft className="w-4 h-4" />
+                            <FaChevronLeft className="w-4 h-4" />
                         </Button>
                         <Button variant="outline" size="icon" onClick={handleNextMonth}>
-                            <ChevronRight className="w-4 h-4" />
+                            <FaChevronRight className="w-4 h-4" />
                         </Button>
                     </div>
                 </CardHeader>

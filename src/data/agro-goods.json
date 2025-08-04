@@ -3,7 +3,7 @@
   {
     "id": "cocoa",
     "name": "Cocoa",
-    "icon": "Coffee",
+    "icon": "Cocoa",
     "currentPrice": 8521.5,
     "lastPrice": 8490.2,
     "priceHistory": [
@@ -83,7 +83,7 @@
   {
     "id": "maize",
     "name": "Maize (Corn)",
-    "icon": "Wheat",
+    "icon": "Maize",
     "currentPrice": 4.55,
     "lastPrice": 4.52,
     "priceHistory": [
@@ -123,7 +123,7 @@
   {
     "id": "rice",
     "name": "Rice",
-    "icon": "Wheat",
+    "icon": "Rice",
     "currentPrice": 16.8,
     "lastPrice": 16.9,
     "priceHistory": [
@@ -143,7 +143,7 @@
   {
     "id": "soybean",
     "name": "Soybeans",
-    "icon": "Bean",
+    "icon": "Soybean",
     "currentPrice": 13.5,
     "lastPrice": 13.4,
     "priceHistory": [
@@ -163,7 +163,7 @@
   {
     "id": "sugar",
     "name": "Sugar",
-    "icon": "Component",
+    "icon": "Sugar",
     "currentPrice": 0.19,
     "lastPrice": 0.18,
     "priceHistory": [
@@ -183,7 +183,7 @@
   {
     "id": "cotton",
     "name": "Cotton",
-    "icon": "Cloud",
+    "icon": "Cotton",
     "currentPrice": 73.5,
     "lastPrice": 74.0,
     "priceHistory": [
@@ -203,7 +203,7 @@
   {
     "id": "orange-juice",
     "name": "Orange Juice",
-    "icon": "Citrus",
+    "icon": "Orange",
     "currentPrice": 2.5,
     "lastPrice": 2.4,
     "priceHistory": [
@@ -223,7 +223,7 @@
   {
     "id": "live-cattle",
     "name": "Live Cattle",
-    "icon": "Beef",
+    "icon": "Live-Cattle",
     "currentPrice": 1.85,
     "lastPrice": 1.86,
     "priceHistory": [
@@ -243,7 +243,7 @@
   {
     "id": "palm-oil",
     "name": "Palm Oil",
-    "icon": "Palm",
+    "icon": "Palm-Oil",
     "currentPrice": 920.5,
     "lastPrice": 915.0,
     "priceHistory": [

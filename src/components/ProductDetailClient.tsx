@@ -1,10 +1,12 @@
+
 "use client";
 
 import { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowUp, ArrowDown, LineChart as LineChartIcon, CalendarDays, Wallet, BookOpen } from 'lucide-react';
+import { FaArrowUp, FaArrowDown } from 'react-icons/fa';
+import { BsGraphUp, BsCalendarDate, BsWallet2, BsBook } from 'react-icons/bs';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 import { Line, LineChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { type AgroGood, getAveragePrice, getPriceChangePercentage, ICONS } from '@/lib/data';
@@ -47,13 +49,13 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t.product.currentPrice}</CardTitle>
-            <Wallet className="w-4 h-4 text-muted-foreground" />
+            <BsWallet2 className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{formatCurrency(good.currentPrice)}</div>
             <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
                 <Badge variant={isPositive ? 'default' : 'destructive'} className="flex items-center">
-                    {isPositive ? <ArrowUp className="w-3 h-3 mr-0.5"/> : <ArrowDown className="w-3 h-3 mr-0.5" />}
+                    {isPositive ? <FaArrowUp className="w-3 h-3 mr-0.5"/> : <FaArrowDown className="w-3 h-3 mr-0.5" />}
                     {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
                 </Badge>
                 <span>{t.product.fromLastPrice}</span>
@@ -63,7 +65,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t.product.thirtyDayAverage}</CardTitle>
-            <CalendarDays className="w-4 h-4 text-muted-foreground" />
+            <BsCalendarDate className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{formatCurrency(averagePrice)}</div>
@@ -75,7 +77,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <LineChartIcon className="w-5 h-5" />
+            <BsGraphUp className="w-5 h-5" />
             {t.product.thirtyDayTrend}
           </CardTitle>
           <CardDescription>{t.product.thirtyDayTrendDesc}</CardDescription>
@@ -126,7 +128,7 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5" />
+                <BsBook className="w-5 h-5" />
                 {t.product.growingGuide}
               </CardTitle>
               <CardDescription>{t.product.growingGuideDesc}</CardDescription>

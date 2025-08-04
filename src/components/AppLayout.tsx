@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Leaf, LogIn, LogOut, User as UserIcon } from 'lucide-react';
+import { FaLeaf, FaSignInAlt, FaSignOutAlt, FaRegUserCircle } from 'react-icons/fa';
 import { TabNavigation } from '@/components/TabNavigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from './ui/button';
@@ -26,7 +26,7 @@ function UserNav() {
         return (
             <Button asChild>
                 <Link href="/login">
-                    <LogIn className="mr-2" />
+                    <FaSignInAlt className="mr-2" />
                     {t.auth.login}
                 </Link>
             </Button>
@@ -51,7 +51,7 @@ function UserNav() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={logout}>
-                    <LogOut className="mr-2 h-4 w-4" />
+                    <FaSignOutAlt className="mr-2 h-4 w-4" />
                     <span>{t.auth.logout}</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
@@ -62,7 +62,7 @@ function UserNav() {
 function AppLogo() {
     return (
          <div className="flex items-center gap-2 p-2">
-            <Leaf className="w-8 h-8 text-primary" />
+            <FaLeaf className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold text-primary font-headline">AgriValue</h1>
         </div>
     )

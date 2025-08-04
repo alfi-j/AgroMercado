@@ -12,7 +12,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from './ui/skeleton';
 import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { MapPin } from 'lucide-react';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 
 function ProductSkeleton() {
     return (
@@ -133,7 +133,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                           <p className="mt-1 text-sm text-muted-foreground">per {product.unit}</p>
                           
                            <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
-                            <MapPin className="w-4 h-4" />
+                            <FaMapMarkerAlt className="w-4 h-4" />
                             <span>{product.location}</span>
                           </div>
                         </CardContent>

@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSettings } from "@/contexts/SettingsContext";
-import { type ScheduleItem, ICONS, getAgroGoods } from "@/lib/data";
+import { type ScheduleItem, ICONS } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CalendarIcon, Edit, Trash2, PlusCircle, Calendar as CalendarIconGroup, Package, Briefcase } from "lucide-react";
+import { FaPen, FaTrash, FaPlusCircle, FaRegCalendarAlt, FaBox, FaBriefcase } from "react-icons/fa";
 import { format } from "date-fns";
 import { es } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
@@ -189,7 +189,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                             form.reset({ ...defaultFormValues, task: '', workDays: undefined });
                             setIsDialogOpen(true);
                         }}>
-                            <PlusCircle className="mr-2 h-4 w-4" />
+                            <FaPlusCircle className="mr-2 h-4 w-4" />
                             {t.schedule.addTask}
                         </Button>
                     </DialogTrigger>
@@ -283,7 +283,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                             ) : (
                                                                 <span>{t.schedule.form.date.placeholder}</span>
                                                             )}
-                                                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                                            <FaRegCalendarAlt className="ml-auto h-4 w-4 opacity-50" />
                                                         </Button>
                                                     </FormControl>
                                                 </PopoverTrigger>
@@ -368,7 +368,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                             <div className="space-y-3">
                                                 {item.productsUsed && (
                                                     <div className="flex items-start gap-3">
-                                                        <Package className="w-5 h-5 mt-1 text-muted-foreground" />
+                                                        <FaBox className="w-5 h-5 mt-1 text-muted-foreground" />
                                                         <div>
                                                             <p className="text-sm font-semibold">{t.schedule.taskDetails.productsUsed}</p>
                                                             <p className="text-sm text-muted-foreground">{item.productsUsed}</p>
@@ -377,7 +377,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                                 )}
                                                 {item.workDays !== undefined && (
                                                      <div className="flex items-start gap-3">
-                                                        <Briefcase className="w-5 h-5 mt-1 text-muted-foreground" />
+                                                        <FaBriefcase className="w-5 h-5 mt-1 text-muted-foreground" />
                                                         <div>
                                                             <p className="text-sm font-semibold">{t.schedule.taskDetails.workDays}</p>
                                                             <p className="text-sm text-muted-foreground">{item.workDays}</p>
@@ -388,13 +388,13 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                                         </CardContent>
                                          <CardFooter className="flex flex-col sm:flex-row sm:justify-end gap-2">
                                             <Button variant="outline" size="sm" onClick={() => handleEdit(item)} className="w-full sm:w-auto">
-                                                <Edit className="mr-2 h-4 w-4" />
+                                                <FaPen className="mr-2 h-4 w-4" />
                                                 {t.schedule.editTask}
                                             </Button>
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>
                                                     <Button variant="destructive" size="sm" className="w-full sm:w-auto">
-                                                        <Trash2 className="mr-2 h-4 w-4" />
+                                                        <FaTrash className="mr-2 h-4 w-4" />
                                                         {t.schedule.deleteTask}
                                                     </Button>
                                                 </AlertDialogTrigger>
@@ -420,7 +420,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
                  )) : (
                      <Card className="text-center p-8 border-dashed">
                          <div className="flex flex-col items-center gap-4">
-                            <CalendarIconGroup className="w-16 h-16 text-muted-foreground" />
+                            <FaRegCalendarAlt className="w-16 h-16 text-muted-foreground" />
                             <CardTitle>{t.schedule.noTasks.title}</CardTitle>
                             <CardContent className="pt-0">
                                <p>{t.schedule.noTasks.description}</p>

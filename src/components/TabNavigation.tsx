@@ -3,7 +3,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Settings, CalendarDays, Moon, ShoppingCart, LayoutList, MessageSquare, LineChart } from 'lucide-react';
+import { FaCog, FaMoon, FaShoppingCart, FaRegListAlt, FaRegComments } from 'react-icons/fa';
+import { BsGraphUp, BsCalendarDate, BsHouseDoor } from 'react-icons/bs';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
@@ -14,14 +15,14 @@ export function TabNavigation() {
     const { user } = useAuth();
 
     const navItems = [
-        { href: '/', label: t.sidebar.dashboard, icon: LineChart, isActive: pathname === '/' },
-        { href: '/marketplace', label: t.sidebar.marketplace, icon: ShoppingCart, isActive: pathname.startsWith('/marketplace') },
-        { href: '/schedule', label: t.sidebar.schedule, icon: CalendarDays, isActive: pathname.startsWith('/schedule') },
-        { href: '/moon-calendar', label: t.sidebar.moonCalendar, icon: Moon, isActive: pathname.startsWith('/moon-calendar') },
-        ...(user?.role === 'farmer' ? [{ href: '/my-listings', label: t.sidebar.myListings, icon: LayoutList, isActive: pathname.startsWith('/my-listings') }] : []),
-        ...(user ? [{ href: '/orders', label: t.sidebar.orders, icon: Home, isActive: pathname.startsWith('/orders') }] : []),
-        ...(user ? [{ href: '/messages', label: t.sidebar.messages, icon: MessageSquare, isActive: pathname.startsWith('/messages') }] : []),
-        { href: '/settings', label: t.sidebar.settings, icon: Settings, isActive: pathname.startsWith('/settings') },
+        { href: '/', label: t.sidebar.dashboard, icon: BsGraphUp, isActive: pathname === '/' },
+        { href: '/marketplace', label: t.sidebar.marketplace, icon: FaShoppingCart, isActive: pathname.startsWith('/marketplace') },
+        { href: '/schedule', label: t.sidebar.schedule, icon: BsCalendarDate, isActive: pathname.startsWith('/schedule') },
+        { href: '/moon-calendar', label: t.sidebar.moonCalendar, icon: FaMoon, isActive: pathname.startsWith('/moon-calendar') },
+        ...(user?.role === 'farmer' ? [{ href: '/my-listings', label: t.sidebar.myListings, icon: FaRegListAlt, isActive: pathname.startsWith('/my-listings') }] : []),
+        ...(user ? [{ href: '/orders', label: t.sidebar.orders, icon: BsHouseDoor, isActive: pathname.startsWith('/orders') }] : []),
+        ...(user ? [{ href: '/messages', label: t.sidebar.messages, icon: FaRegComments, isActive: pathname.startsWith('/messages') }] : []),
+        { href: '/settings', label: t.sidebar.settings, icon: FaCog, isActive: pathname.startsWith('/settings') },
     ];
 
     return (

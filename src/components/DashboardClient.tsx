@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -6,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { RefreshCw, ArrowUp, ArrowDown } from 'lucide-react';
+import { FaSync, FaArrowUp, FaArrowDown } from 'react-icons/fa';
 import { type AgroGood, getPriceChangePercentage, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from './ui/skeleton';
@@ -48,6 +49,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
   useEffect(() => {
     const fetchCommodities = async () => {
         if (initialGoods && initialGoods.length > 0) {
+            setGoods(initialGoods);
             setIsLoading(false);
             return;
         }
@@ -81,7 +83,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
           <p className="text-muted-foreground">{t.dashboard.description}</p>
         </div>
         <Button onClick={handleRefresh} disabled={isRefreshing || isLoading} className="w-full sm:w-auto">
-          <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+          <FaSync className={`mr-2 h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
           {isRefreshing ? t.dashboard.refreshing : t.dashboard.refresh}
         </Button>
       </div>
@@ -128,7 +130,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
                           </div>
                           <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
                             <Badge variant={isPositive ? 'default' : 'destructive'} className="flex items-center">
-                               {isPositive ? <ArrowUp className="w-4 h-4 mr-1"/> : <ArrowDown className="w-4 h-4 mr-1" />}
+                               {isPositive ? <FaArrowUp className="w-4 h-4 mr-1"/> : <FaArrowDown className="w-4 h-4 mr-1" />}
                                {percentageChange > 0 ? '+' : ''}{percentageChange.toFixed(2)}%
                             </Badge>
                             <span>{t.dashboard.vsLastPrice}</span>
