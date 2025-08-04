@@ -235,6 +235,152 @@ Effective weed control is vital, especially in the first few weeks after plantin
 **6. Harvesting:**
 
 Maize is ready for harvest approximately 3-4 months after planting. For fresh consumption (sweet corn), harvest when the silks have dried and turned brown, and kernels are plump and milky. For grain, allow the plant and ears to dry completely in the field before harvesting.
+`,
+        rice: `
+**1. Climate & Soil:**
+
+Rice thrives in hot, humid climates. It is traditionally grown in flooded paddies, which require level land and a reliable water source. The ideal soil is a heavy clay or loam that can hold water. A pH between 5.5 and 6.5 is optimal.
+
+**2. Planting:**
+
+Rice can be directly seeded or transplanted from a nursery. Transplanting is more common, where seedlings are grown for 25-30 days before being planted in the main paddy field.
+
+**3. Water Management:**
+
+Water levels are critical. After transplanting, maintain a shallow flood (2-5 cm). As the plants grow, the water level can be increased. Drain the field 1-2 weeks before harvesting to allow it to dry.
+
+**4. Nutrient Management:**
+
+Rice requires significant nitrogen, phosphorus, and potassium. Fertilizers are typically applied in split doses to match the crop's nutrient uptake stages for maximum efficiency.
+
+**5. Pest & Disease Control:**
+
+Common issues include the rice blast fungus and stem borer insects. Integrated pest management, including resistant varieties and judicious use of pesticides, is essential.
+
+**6. Harvesting:**
+
+Harvesting occurs when the grains are yellow and hard, typically 110-130 days after planting. The harvested paddy is then threshed, cleaned, and dried before milling.
+`,
+        soybean: `
+**1. Climate & Soil:**
+
+Soybeans grow best in warm conditions with adequate moisture. They are sensitive to frost. They prefer well-drained, loamy soils with a pH between 6.0 and 6.8.
+
+**2. Planting:**
+
+Plant seeds 2.5-4 cm deep in rows spaced 40-75 cm apart. Soybeans are legumes and can fix their own nitrogen from the atmosphere with the help of Bradyrhizobium bacteria; inoculating seeds with this bacteria is crucial in fields where soybeans haven't been grown before.
+
+**3. Water Management:**
+
+Consistent moisture is important, especially during the flowering and pod-filling stages. Soybeans are relatively drought-tolerant but yield will be significantly reduced without adequate water during these key periods.
+
+**4. Weed Control:**
+
+Aggressive weed control is critical during the first 4-6 weeks of growth to prevent competition that can severely impact yield.
+
+**5. Pest & Disease Control:**
+
+Monitor for pests like aphids and soybean cyst nematode. Crop rotation is a key strategy for managing diseases and pests.
+
+**6. Harvesting:**
+
+Harvest when the plants have dropped their leaves and the pods are dry and yellow-brown. The beans should be hard and have a moisture content of around 13-15% for safe storage.
+`,
+        sugar: `
+**1. Climate & Soil:**
+
+Sugarcane is a tropical and subtropical crop that requires high temperatures, high humidity, and high rainfall. It grows best in well-drained, deep, loamy soils rich in organic matter. A pH between 6.0 and 7.5 is ideal.
+
+**2. Planting:**
+
+Sugarcane is propagated vegetatively from cuttings of the stalk, called "setts". The setts are planted in furrows and covered with soil. Planting is typically done at the beginning of the rainy season.
+
+**3. Nutrient Management:**
+
+Sugarcane is a long-duration crop and a heavy feeder. It requires large amounts of nitrogen, phosphorus, and potassium, which should be applied based on soil analysis.
+
+**4. Irrigation:**
+
+While it requires a lot of water, sugarcane is sensitive to waterlogging. Proper irrigation is needed during dry periods, especially during the formative growth phase.
+
+**5. Weed and Pest Control:**
+
+Weed control is crucial in the early stages. The sugarcane borer is a major pest. Integrated pest management strategies are recommended.
+
+**6. Harvesting:**
+
+Sugarcane is ready for harvest 12-18 months after planting. The stalks are cut at ground level, and the tops and leaves are removed. The harvested cane should be processed as quickly as possible to prevent sugar loss.
+`,
+        cotton: `
+**1. Climate & Soil:**
+
+Cotton requires a long, frost-free period, lots of sunshine, and moderate rainfall. It grows best in deep, well-drained, sandy loam soils with a good water-holding capacity. Soil pH should be between 6.0 and 8.0.
+
+**2. Planting:**
+
+Plant high-quality seeds in well-prepared soil after the last frost. Planting depth should be 2-5 cm. Spacing varies depending on the variety and local conditions.
+
+**3. Irrigation & Fertilization:**
+
+Water is critical during the flowering and boll development stages. Cotton is a heavy feeder, requiring significant nitrogen and phosphorus. Fertilization should be based on soil tests.
+
+**4. Pest Management:**
+
+The boll weevil and cotton bollworm are major pests. An integrated pest management (IPM) program that includes monitoring, biological controls, and targeted pesticide use is essential for a successful crop.
+
+**5. Defoliation & Harvesting:**
+
+Before mechanical harvesting, a defoliant is often applied to make the plants drop their leaves, which improves the quality of the harvested cotton lint. Harvesting is done when the bolls have opened and the cotton is dry.
+`,
+        'orange-juice': `
+**1. Climate & Soil:**
+
+Orange trees thrive in subtropical climates with moderate temperatures and no severe frost. They require well-drained, sandy loam soils with a pH between 6.0 and 7.5.
+
+**2. Planting:**
+
+Plant young, grafted trees from a reputable nursery. Dig a hole twice as wide as the root ball and just as deep. Space standard-sized trees 4-6 meters apart.
+
+**3. Watering:**
+
+Young trees need regular watering to establish their root systems. Mature trees are more drought-tolerant but require deep watering during dry periods, especially during fruit development, to ensure juicy fruit.
+
+**4. Fertilization:**
+
+Feed orange trees with a balanced citrus fertilizer during the growing season (spring and summer). Follow package directions, as over-fertilizing can harm the tree and fruit.
+
+**5. Pruning & Pest Control:**
+
+Prune to remove dead, damaged, or crossing branches to improve air circulation and sunlight penetration. Monitor for common pests like aphids, scale, and citrus leafminers. Use horticultural oils or insecticidal soaps for control.
+
+**6. Harvesting:**
+
+Oranges do not ripen further after being picked, so harvest them when they are fully colored and have reached their characteristic size and flavor. This is typically in the fall or winter.
+`,
+        'palm-oil': `
+**1. Climate & Soil:**
+
+Oil palms grow best in humid tropical lowlands within 10 degrees of the equator. They require consistent high temperatures, high humidity, and abundant rainfall. They need deep, well-drained, fertile soils.
+
+**2. Planting:**
+
+Oil palm is grown from high-yielding seeds (Dura x Pisifera hybrids). Seedlings are raised in a nursery for about a year before being transplanted to the field at the start of the rainy season.
+
+**3. Maintenance:**
+
+Regular weeding is crucial, especially for young palms. Pruning of old fronds is done to improve air circulation and facilitate harvesting. Ablation, the removal of early flower bunches, is practiced for the first 2-3 years to encourage vegetative growth.
+
+**4. Nutrient Management:**
+
+Oil palms are heavy feeders and require a balanced fertilization program, particularly with potassium, to sustain high yields.
+
+**5. Harvesting:**
+
+The palms start bearing fruit about 3-4 years after planting. Fruit bunches are harvested when they are ripe, indicated by a change in color and some detached fruits at the base of the bunch. Harvesting is typically done every 10-14 days.
+
+**6. Processing:**
+
+The harvested fruit bunches must be transported to a mill and processed within 24 hours to prevent the buildup of free fatty acids, which lowers the quality of the crude palm oil.
 `
     },
     moonCalendar: {
@@ -548,6 +694,152 @@ Un control eficaz de las malezas es vital, especialmente en las primeras semanas
 **6. Cosecha:**
 
 El maíz está listo para la cosecha aproximadamente 3-4 meses después de la siembra. Para consumo fresco (elote), coseche cuando los "pelos" se hayan secado y vuelto marrones, y los granos estén regordetes y lechosos. Para grano, deje que la planta y las mazorcas se sequen por completo en el campo antes de cosechar.
+`,
+        rice: `
+**1. Clima y Suelo:**
+
+El arroz prospera en climas cálidos y húmedos. Tradicionalmente se cultiva en arrozales inundados, que requieren un terreno nivelado y una fuente de agua confiable. El suelo ideal es una arcilla pesada o franco que pueda retener agua. Un pH entre 5.5 y 6.5 es óptimo.
+
+**2. Siembra:**
+
+El arroz puede sembrarse directamente o trasplantarse desde un semillero. El trasplante es más común, donde las plántulas crecen durante 25-30 días antes de plantarse en el campo principal.
+
+**3. Manejo del Agua:**
+
+Los niveles de agua son críticos. Después del trasplante, mantenga una inundación poco profunda (2-5 cm). A medida que las plantas crecen, se puede aumentar el nivel del agua. Drene el campo 1-2 semanas antes de la cosecha para permitir que se seque.
+
+**4. Manejo de Nutrientes:**
+
+El arroz requiere cantidades significativas de nitrógeno, fósforo y potasio. Los fertilizantes se aplican generalmente en dosis divididas para que coincidan con las etapas de absorción de nutrientes del cultivo para una máxima eficiencia.
+
+**5. Control de Plagas y Enfermedades:**
+
+Los problemas comunes incluyen el hongo del tizón del arroz y los insectos barrenadores del tallo. El manejo integrado de plagas, incluidas las variedades resistentes y el uso juicioso de pesticidas, es esencial.
+
+**6. Cosecha:**
+
+La cosecha se realiza cuando los granos están amarillos y duros, generalmente de 110 a 130 días después de la siembra. El arroz cosechado luego se trilla, se limpia y se seca antes de la molienda.
+`,
+        soybean: `
+**1. Clima y Suelo:**
+
+La soja crece mejor en condiciones cálidas con humedad adecuada. Es sensible a las heladas. Prefiere suelos francos bien drenados con un pH entre 6.0 y 6.8.
+
+**2. Siembra:**
+
+Plante las semillas a una profundidad de 2.5-4 cm en hileras espaciadas de 40 a 75 cm. La soja es una leguminosa y puede fijar su propio nitrógeno de la atmósfera con la ayuda de la bacteria Bradyrhizobium; la inoculación de las semillas con esta bacteria es crucial en campos donde no se ha cultivado soja anteriormente.
+
+**3. Manejo del Agua:**
+
+La humedad constante es importante, especialmente durante las etapas de floración y llenado de vainas. La soja es relativamente tolerante a la sequía, pero el rendimiento se reducirá significativamente sin agua adecuada durante estos períodos clave.
+
+**4. Control de Malezas:**
+
+El control agresivo de malezas es crítico durante las primeras 4-6 semanas de crecimiento para prevenir la competencia que puede afectar gravemente el rendimiento.
+
+**5. Control de Plagas y Enfermedades:**
+
+Monitoree plagas como los áfidos y el nematodo del quiste de la soja. La rotación de cultivos es una estrategia clave para el manejo de enfermedades y plagas.
+
+**6. Cosecha:**
+
+Coseche cuando las plantas hayan perdido sus hojas y las vainas estén secas y de color marrón amarillento. Los granos deben estar duros y tener un contenido de humedad de alrededor del 13-15% para un almacenamiento seguro.
+`,
+        sugar: `
+**1. Clima y Suelo:**
+
+La caña de azúcar es un cultivo tropical y subtropical que requiere altas temperaturas, alta humedad y altas precipitaciones. Crece mejor en suelos francos, profundos, bien drenados y ricos en materia orgánica. Un pH entre 6.0 y 7.5 es ideal.
+
+**2. Siembra:**
+
+La caña de azúcar se propaga vegetativamente a partir de esquejes del tallo, llamados "trozos de caña". Los trozos se plantan en surcos y se cubren con tierra. La siembra se realiza generalmente al comienzo de la temporada de lluvias.
+
+**3. Manejo de Nutrientes:**
+
+La caña de azúcar es un cultivo de larga duración y un gran consumidor de nutrientes. Requiere grandes cantidades de nitrógeno, fósforo y potasio, que deben aplicarse según el análisis del suelo.
+
+**4. Riego:**
+
+Aunque requiere mucha agua, la caña de azúcar es sensible al anegamiento. Se necesita un riego adecuado durante los períodos secos, especialmente durante la fase de crecimiento formativo.
+
+**5. Control de Malezas y Plagas:**
+
+El control de malezas es crucial en las primeras etapas. El barrenador de la caña de azúcar es una plaga importante. Se recomiendan estrategias de manejo integrado de plagas.
+
+**6. Cosecha:**
+
+La caña de azúcar está lista para la cosecha de 12 a 18 meses después de la siembra. Los tallos se cortan a ras de suelo y se quitan las puntas y las hojas. La caña cosechada debe procesarse lo más rápido posible para evitar la pérdida de azúcar.
+`,
+        cotton: `
+**1. Clima y Suelo:**
+
+El algodón requiere un período largo y libre de heladas, mucho sol y lluvias moderadas. Crece mejor en suelos franco-arenosos, profundos y bien drenados con una buena capacidad de retención de agua. El pH del suelo debe estar entre 6.0 y 8.0.
+
+**2. Siembra:**
+
+Plante semillas de alta calidad en un suelo bien preparado después de la última helada. La profundidad de siembra debe ser de 2-5 cm. El espaciado varía según la variedad y las condiciones locales.
+
+**3. Riego y Fertilización:**
+
+El agua es crítica durante las etapas de floración y desarrollo de las cápsulas. El algodón es un gran consumidor de nutrientes, que requiere cantidades significativas de nitrógeno y fósforo. La fertilización debe basarse en análisis de suelo.
+
+**4. Manejo de Plagas:**
+
+El picudo del algodonero y el gusano de la cápsula del algodón son plagas importantes. Un programa de manejo integrado de plagas (MIP) que incluye monitoreo, controles biológicos y uso selectivo de pesticidas es esencial para un cultivo exitoso.
+
+**5. Defoliación y Cosecha:**
+
+Antes de la cosecha mecánica, a menudo se aplica un defoliante para que las plantas dejen caer sus hojas, lo que mejora la calidad de la fibra de algodón cosechada. La cosecha se realiza cuando las cápsulas se han abierto y el algodón está seco.
+`,
+        'orange-juice': `
+**1. Clima y Suelo:**
+
+Los naranjos prosperan en climas subtropicales con temperaturas moderadas y sin heladas severas. Requieren suelos franco-arenosos, bien drenados, con un pH entre 6.0 y 7.5.
+
+**2. Siembra:**
+
+Plante árboles jóvenes e injertados de un vivero de confianza. Cave un hoyo el doble de ancho que el cepellón y con la misma profundidad. Separe los árboles de tamaño estándar de 4 a 6 metros.
+
+**3. Riego:**
+
+Los árboles jóvenes necesitan riego regular para establecer sus sistemas de raíces. Los árboles maduros son más tolerantes a la sequía, pero requieren un riego profundo durante los períodos secos, especialmente durante el desarrollo del fruto, para asegurar frutos jugosos.
+
+**4. Fertilización:**
+
+Alimente los naranjos con un fertilizante balanceado para cítricos durante la temporada de crecimiento (primavera y verano). Siga las instrucciones del paquete, ya que una fertilización excesiva puede dañar el árbol y la fruta.
+
+**5. Poda y Control de Plagas:**
+
+Pode para eliminar ramas muertas, dañadas o que se cruzan para mejorar la circulación del aire y la penetración de la luz solar. Monitoree plagas comunes como áfidos, cochinillas y minadores de hojas de cítricos. Use aceites hortícolas o jabones insecticidas para el control.
+
+**6. Cosecha:**
+
+Las naranjas no maduran más después de ser recolectadas, así que cóselas cuando estén completamente coloreadas y hayan alcanzado su tamaño y sabor característicos. Esto suele ser en otoño o invierno.
+`,
+        'palm-oil': `
+**1. Clima y Suelo:**
+
+Las palmas de aceite crecen mejor en las tierras bajas tropicales húmedas a 10 grados del ecuador. Requieren altas temperaturas constantes, alta humedad y abundantes lluvias. Necesitan suelos fértiles, profundos y bien drenados.
+
+**2. Siembra:**
+
+La palma de aceite se cultiva a partir de semillas de alto rendimiento (híbridos Dura x Pisifera). Las plántulas se crían en un vivero durante aproximadamente un año antes de ser trasplantadas al campo al comienzo de la temporada de lluvias.
+
+**3. Mantenimiento:**
+
+El deshierbe regular es crucial, especialmente para las palmas jóvenes. La poda de frondas viejas se realiza para mejorar la circulación del aire y facilitar la cosecha. La ablación, la eliminación de los primeros racimos de flores, se practica durante los primeros 2-3 años para fomentar el crecimiento vegetativo.
+
+**4. Manejo de Nutrientes:**
+
+Las palmas de aceite son grandes consumidoras de nutrientes y requieren un programa de fertilización equilibrado, particularmente con potasio, para mantener altos rendimientos.
+
+**5. Cosecha:**
+
+Las palmas comienzan a dar frutos entre 3 y 4 años después de la siembra. Los racimos de frutos se cosechan cuando están maduros, lo que se indica por un cambio de color y algunos frutos desprendidos en la base del racimo. La cosecha se realiza generalmente cada 10-14 días.
+
+**6. Procesamiento:**
+
+Los racimos de frutos cosechados deben ser transportados a un molino y procesados dentro de las 24 horas para evitar la acumulación de ácidos grasos libres, lo que reduce la calidad del aceite de palma crudo.
 `
     },
     moonCalendar: {
