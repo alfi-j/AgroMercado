@@ -32,52 +32,62 @@ const legendPhases = (t: any) => [
 
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
     const size = className ? parseInt(className.match(/w-(\d+)/)?.[1] || '6', 10) * 4 : 24; // convert tailwind width to pixels
-    const isWaning = phase === 'Waning Crescent' || phase === 'Last Quarter' || phase === 'Waning Gibbous';
+    const r = size / 2 - 1; // radius
+    
+    // Determine which side is lit based on the phase
+    const isWaning = phase.includes('Waning') || phase === 'Last Quarter';
     const isFullOrNew = phase === 'Full Moon' || phase === 'New Moon';
 
-    // Calculate the horizontal radius of the shadow ellipse (the terminator)
-    const terminatorRx = useMemo(() => {
-        if (isFullOrNew) return size / 2;
-        
-        // This maps the illumination (0 to 1) to a value from 1 to 0 and back to 1
-        // It represents the horizontal radius of the shadow ellipse.
-        // At quarter phases (illumination ~0.25 or ~0.75), rx should be near 0.
-        // At new/full phases, rx should be near size/2.
-        const phaseValue = (ageInCycle: number) => Math.cos(ageInCycle * Math.PI * 2);
-        const age = isWaning ? 1 - (illumination / 2) : illumination / 2;
+    // Simplified illumination calculation for visualization
+    // illumination: 0 -> New, 0.25 -> First Q, 0.5 -> Full, 0.75 -> Last Q
+    // We map this to a value from -1 to 1 for our ellipse calculation
+    let phaseValue = (illumination - 0.5) * 2;
+    if (phase === 'First Quarter' || phase === 'Last Quarter') {
+        phaseValue = 0;
+    }
+     if (phase === 'New Moon') {
+        phaseValue = -1;
+    }
+     if (phase === 'Full Moon') {
+        phaseValue = 1;
+    }
 
-        // Use absolute value because the ellipse radius cannot be negative
-        return Math.abs(phaseValue(age)) * (size / 2 - 2);
+    const rx = Math.abs(phaseValue * r);
 
-    }, [illumination, isWaning, isFullOrNew, size]);
+    const litSideColor = '#fde047'; // yellow-400
+    const darkSideColor = '#4b5563'; // gray-600
 
-
-    // Determine which side is lit based on the phase
-    const litSideColor = '#fde047'; // yellow
-    const darkSideColor = '#1f2937'; // dark gray
-
-    // New moon is fully dark, Full moon is fully lit
-    const baseCircleColor = phase === 'New Moon' ? darkSideColor : litSideColor;
-    
-    // For waning phases, the dark side is on the left. For waxing, it's on the right.
-    const shadowCircleColor = isWaning ? litSideColor : darkSideColor;
-    
     return (
-        <div title={phase} className={cn("relative rounded-full border-2 border-slate-600", className)} style={{ width: size, height: size }}>
-            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rounded-full">
-                {/* Base circle */}
-                <circle cx={size/2} cy={size/2} r={size/2 - 2} fill={baseCircleColor} />
-                
-                {/* Terminator shadow ellipse */}
-                {!isFullOrNew && (
-                    <ellipse 
-                        cx={size/2} 
-                        cy={size/2} 
-                        rx={terminatorRx} 
-                        ry={size/2 - 2} 
-                        fill={shadowCircleColor}
+        <div title={phase} className={cn("relative rounded-full", className)} style={{ width: size, height: size }}>
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rounded-full bg-transparent">
+                 <defs>
+                    <clipPath id="moon-clip">
+                        <circle cx={size/2} cy={size/2} r={r} />
+                    </clipPath>
+                </defs>
+                <g clipPath="url(#moon-clip)">
+                    {/* Dark side of the moon */}
+                    <circle cx={size/2} cy={size/2} r={r} fill={darkSideColor} />
+
+                    {/* Lit side of the moon */}
+                    <ellipse
+                        cx={size/2}
+                        cy={size/2}
+                        rx={r}
+                        ry={r}
+                        fill={litSideColor}
+                        transform={`rotate(${isWaning ? 180 : 0} ${size/2} ${size/2})`}
                     />
-                )}
+                    <ellipse
+                        cx={size/2}
+                        cy={size/2}
+                        rx={rx}
+                        ry={r}
+                        fill={isWaning ? litSideColor : darkSideColor}
+                         transform={`rotate(${isWaning ? 180 : 0} ${size/2} ${size/2})`}
+                    />
+                </g>
+                <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="hsl(var(--muted-foreground))" strokeWidth="1" />
             </svg>
         </div>
     );
@@ -142,27 +152,24 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
          <div className={cn(
             buttonVariants({ variant: 'ghost' }),
             "h-full w-full p-1 rounded-md transition-colors relative group",
-            "flex flex-col items-center justify-center text-base sm:text-sm",
+            "flex flex-col items-center justify-start text-base sm:text-sm",
             isToday && "bg-accent/50 text-accent-foreground border-accent-foreground/50 border-2",
             isOutside && "text-muted-foreground opacity-50",
             "border border-border/50"
         )}>
-            {data && (
-                <div className="absolute top-1 right-1">
+             <div className="flex justify-between w-full items-start">
+                 {tasksForDay.length > 0 ? (
+                    <div className="text-primary">
+                        <CalendarCheck2 className="w-4 h-4" />
+                    </div>
+                 ) : <div></div>}
+                {data && (
                     <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-6 h-6"/>
-                </div>
-            )}
-             {tasksForDay.length > 0 && (
-                <div className="absolute top-1 left-1 text-primary">
-                    <CalendarCheck2 className="w-4 h-4" />
-                </div>
-            )}
-            {date.getDate()}
-            {data && !isOutside && (
-                <div className="absolute bottom-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-center px-1">
-                    {translatedPhase(data.phase)}
-                </div>
-            )}
+                )}
+            </div>
+            <div className="flex-grow flex items-center justify-center pb-2">
+                {date.getDate()}
+            </div>
         </div>
     );
     
@@ -170,32 +177,24 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
         if (!data) return null;
 
         const content = [];
-        if (tasksForDay.length > 0) {
-            content.push(
-                <div key="tasks">
-                    <p className="font-bold">{t.schedule.title}</p>
-                    <ul className="list-disc pl-4 text-sm">
-                        {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
-                    </ul>
-                </div>
-            );
-        }
 
         const illuminationPercent = (data.illumination * 100).toFixed(1);
         content.push(
-             <div key="illumination" className="flex items-center gap-2 mt-2">
-                <Percent className="w-4 h-4 text-muted-foreground" />
-                <div>
-                    <p className="font-bold">{t.moonCalendar.illumination}</p>
-                    <p className="text-sm">{illuminationPercent}%</p>
-                </div>
+             <div key="phase-info" className="flex items-center gap-3">
+                 <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-10 h-10"/>
+                 <div>
+                    <p className="font-bold">{translatedPhase(data.phase)}</p>
+                    <p className="text-sm flex items-center gap-1 text-muted-foreground">
+                        <Percent className="w-3 h-3" />
+                        {illuminationPercent}% {t.moonCalendar.illumination}
+                    </p>
+                 </div>
             </div>
         );
 
+
         if (insight) {
-            if (content.length > 0) {
-                 content.push(<hr key="divider-insight" className="my-2" />);
-            }
+             content.push(<hr key="divider-insight" className="my-2" />);
             content.push(
                 <div key="insight">
                     <p className="font-bold">{t.moonCalendar.growingInsight}</p>
@@ -203,12 +202,26 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
                 </div>
             )
         }
+
+        if (tasksForDay.length > 0) {
+            content.push(<hr key="divider-tasks" className="my-2" />);
+            content.push(
+                <div key="tasks">
+                    <p className="font-bold">{t.schedule.title}</p>
+                    <ul className="list-disc pl-4 text-sm mt-1 space-y-1">
+                        {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
+                    </ul>
+                </div>
+            );
+        }
+
+        
         return content.length > 0 ? content : null;
 
-    }, [data, tasksForDay, insight, t]);
+    }, [data, tasksForDay, insight, t, settings.language]);
 
 
-    if (popoverContent) {
+    if (popoverContent && !isOutside) {
         return (
             <Popover>
                 <PopoverTrigger asChild>
@@ -372,7 +385,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                             head_row: "flex",
                             head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                             row: "flex w-full mt-2",
-                            cell: "h-20 sm:h-24 md:h-28 w-full text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                            cell: "h-24 sm:h-28 md:h-32 w-full text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
                             day_today: "bg-accent text-accent-foreground",
                             day_hidden: "invisible",
                         }}
