@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,16 +32,35 @@ function ProductSkeleton() {
 }
 
 export function MarketplaceClient({ initialProducts }: { initialProducts: Product[] }) {
-  const [products, setProducts] = useState<Product[]>(initialProducts || []);
-  const [isLoading, setIsLoading] = useState(initialProducts.length === 0);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const { formatCurrency, t } = useSettings();
+  const [isMounted, setIsMounted] = useState(false);
 
-  // TODO: Add search and filter logic
+  // Search and filter state
   const [searchTerm, setSearchTerm] = useState('');
   const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
+  
+  useEffect(() => {
+    setIsMounted(true);
+    try {
+      const storedProducts = localStorage.getItem('agriValueProducts');
+      if (storedProducts) {
+        setProducts(JSON.parse(storedProducts));
+      } else {
+        setProducts(initialProducts);
+      }
+    } catch (error) {
+      console.error("Could not load products from localStorage", error);
+      setProducts(initialProducts);
+    } finally {
+        setIsLoading(false);
+    }
+  }, [initialProducts]);
 
   const filteredProducts = products
+    .filter(p => p.status === 'available')
     .filter(product => product.title.toLowerCase().includes(searchTerm.toLowerCase()))
     .filter(product => category === 'all' || product.category === category)
     .sort((a, b) => {
@@ -76,6 +95,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                 <SelectItem value="fruit">Fruits</SelectItem>
                 <SelectItem value="vegetable">Vegetables</SelectItem>
                 <SelectItem value="livestock">Livestock</SelectItem>
+                 <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
             <Select value={sortBy} onValueChange={setSortBy}>
@@ -91,7 +111,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
           </div>
       </div>
 
-       {isLoading ? (
+       {isLoading && !isMounted ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {[...Array(8)].map((_, i) => <ProductSkeleton key={i} />)}
             </div>
@@ -116,7 +136,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                       <Card className="h-full overflow-hidden transition-all duration-300 border-2 border-transparent group-hover:shadow-lg group-hover:border-primary/50">
                         <div className="relative w-full h-48">
                             <Image 
-                                src={`https://placehold.co/600x400.png?text=${encodeURIComponent(product.title)}`}
+                                src={product.images[0] || `https://placehold.co/600x400.png?text=${encodeURIComponent(product.title)}`}
                                 alt={product.title}
                                 fill
                                 style={{ objectFit: 'cover' }}
