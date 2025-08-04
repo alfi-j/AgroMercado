@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -48,6 +47,10 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
 
   useEffect(() => {
     const fetchCommodities = async () => {
+        if (initialGoods.length > 0) {
+            setIsLoading(false);
+            return;
+        }
         setIsLoading(true);
         try {
             const response = await fetch('/api/commodities');
@@ -60,7 +63,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
         }
     };
     fetchCommodities();
-  }, []);
+  }, [initialGoods]);
 
   const handleRefresh = () => {
     setIsRefreshing(true);

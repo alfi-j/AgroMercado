@@ -1,0 +1,155 @@
+
+"use client";
+
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { type Product } from '@/lib/data';
+import { useSettings } from '@/contexts/SettingsContext';
+import { Skeleton } from './ui/skeleton';
+import { Input } from './ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { MapPin } from 'lucide-react';
+
+function ProductSkeleton() {
+    return (
+        <Card>
+            <Skeleton className="w-full h-48 rounded-t-lg" />
+            <CardContent className="p-4">
+                <Skeleton className="w-3/4 h-6 mb-2" />
+                <Skeleton className="w-1/2 h-8 mb-4" />
+                <Skeleton className="w-1/4 h-5 mb-4" />
+                <div className="flex items-center gap-2">
+                    <Skeleton className="w-5 h-5" />
+                    <Skeleton className="w-1/3 h-4" />
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
+
+export function MarketplaceClient({ initialProducts }: { initialProducts: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts || []);
+  const [isLoading, setIsLoading] = useState(initialProducts.length === 0);
+  const { formatCurrency, t } = useSettings();
+
+  // TODO: Add search and filter logic
+  const [searchTerm, setSearchTerm] = useState('');
+  const [category, setCategory] = useState('all');
+  const [sortBy, setSortBy] = useState('newest');
+
+  const filteredProducts = products
+    .filter(product => product.title.toLowerCase().includes(searchTerm.toLowerCase()))
+    .filter(product => category === 'all' || product.category === category)
+    .sort((a, b) => {
+        if (sortBy === 'price-asc') return a.price - b.price;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-4xl font-bold tracking-tight text-foreground font-headline">Agro Marketplace</h1>
+        <p className="mt-2 text-lg text-muted-foreground">Connecting local farmers with buyers across the nation.</p>
+      </div>
+
+      <div className="flex flex-col gap-4 md:flex-row">
+          <Input 
+            placeholder="Search products..." 
+            className="flex-1"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <div className="flex gap-4">
+            <Select value={category} onValueChange={setCategory}>
+              <SelectTrigger className="w-full md:w-[180px]">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                <SelectItem value="grain">Grains</SelectItem>
+                <SelectItem value="fruit">Fruits</SelectItem>
+                <SelectItem value="vegetable">Vegetables</SelectItem>
+                <SelectItem value="livestock">Livestock</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-full md:w-[180px]">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="price-asc">Price: Low to High</SelectItem>
+                <SelectItem value="price-desc">Price: High to Low</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+      </div>
+
+       {isLoading ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {[...Array(8)].map((_, i) => <ProductSkeleton key={i} />)}
+            </div>
+        ) : (
+          <AnimatePresence>
+            <motion.div 
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              {filteredProducts.map((product) => (
+                  <motion.div
+                    key={product.id}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Link href={`/marketplace/${product.id}`} className="block group">
+                      <Card className="h-full overflow-hidden transition-all duration-300 border-2 border-transparent group-hover:shadow-lg group-hover:border-primary/50">
+                        <div className="relative w-full h-48">
+                            <Image 
+                                src={`https://placehold.co/600x400.png?text=${encodeURIComponent(product.title)}`}
+                                alt={product.title}
+                                fill
+                                style={{ objectFit: 'cover' }}
+                                className="transition-transform duration-300 group-hover:scale-105"
+                                data-ai-hint={`${product.category} ${product.title.split(' ')[1] || ''}`}
+                            />
+                             <Badge className="absolute top-2 right-2" variant={product.status === 'available' ? 'default' : 'destructive'}>{product.status}</Badge>
+                        </div>
+                        <CardContent className="p-4">
+                          <h3 className="text-lg font-semibold font-headline">{product.title}</h3>
+                          <p className="mt-2 text-2xl font-bold text-foreground">
+                            {formatCurrency(product.price)}
+                          </p>
+                          <p className="mt-1 text-sm text-muted-foreground">per {product.unit}</p>
+                          
+                           <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
+                            <MapPin className="w-4 h-4" />
+                            <span>{product.location}</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  </motion.div>
+                ))}
+            </motion.div>
+          </AnimatePresence>
+      )}
+      {filteredProducts.length === 0 && !isLoading && (
+        <div className="py-24 text-center">
+            <h3 className="text-2xl font-semibold">No Products Found</h3>
+            <p className="mt-2 text-muted-foreground">Try adjusting your search or filters.</p>
+        </div>
+      )}
+    </div>
+  );
+}

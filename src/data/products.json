@@ -1,0 +1,45 @@
+
+[
+  {
+    "id": "prod_01",
+    "ownerId": "user_01",
+    "title": "Organic Maize",
+    "description": "Freshly harvested organic maize from the Ashanti Region. Grown without any chemical pesticides or fertilizers. Perfect for kenkey, banku, or roasting.",
+    "category": "grain",
+    "price": 25,
+    "unit": "50kg bag",
+    "quantity": 50,
+    "location": "Ashanti Region, GH",
+    "images": ["/images/maize_01.jpg", "/images/maize_02.jpg"],
+    "status": "available",
+    "createdAt": "2025-08-01T10:00:00Z"
+  },
+  {
+    "id": "prod_02",
+    "ownerId": "user_03",
+    "title": "Fresh Tomatoes",
+    "description": "Vine-ripened tomatoes from our farm in the Central Region. Juicy and full of flavor, ideal for stews, sauces, and salads.",
+    "category": "vegetable",
+    "price": 15,
+    "unit": "box",
+    "quantity": 100,
+    "location": "Central Region, GH",
+    "images": ["/images/tomatoes_01.jpg"],
+    "status": "available",
+    "createdAt": "2025-07-28T14:20:00Z"
+  },
+    {
+    "id": "prod_03",
+    "ownerId": "user_04",
+    "title": "Organic Coffee Beans",
+    "description": "High-quality Arabica coffee beans, shade-grown in the mountains of Tolima. Medium roast with notes of chocolate and citrus.",
+    "category": "grain",
+    "price": 40,
+    "unit": "kg",
+    "quantity": 200,
+    "location": "Tolima, CO",
+    "images": ["/images/coffee_01.jpg"],
+    "status": "available",
+    "createdAt": "2025-08-05T11:00:00Z"
+  }
+]

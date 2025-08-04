@@ -1,5 +1,7 @@
-import { DashboardClient } from '@/components/DashboardClient';
+import { MarketplaceClient } from '@/components/MarketplaceClient';
+import { getProducts } from '@/lib/data';
 
 export default function HomePage() {
-  return <DashboardClient initialGoods={[]} />;
+  const products = getProducts();
+  return <MarketplaceClient initialProducts={products} />;
 }

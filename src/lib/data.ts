@@ -1,6 +1,11 @@
-import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Component, Palmtree as Palm } from 'lucide-react';
-import agroGoods from '@/data/agro-goods.json';
-import schedule from '@/data/schedule.json';
+import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Component } from 'lucide-react';
+import agroGoodsData from '@/data/agro-goods.json';
+import scheduleData from '@/data/schedule.json';
+import usersData from '@/data/users.json';
+import productsData from '@/data/products.json';
+import ordersData from '@/data/orders.json';
+import messagesData from '@/data/messages.json';
+import reviewsData from '@/data/reviews.json';
 
 export const ICONS: Record<string, LucideIcon> = {
   Coffee: Coffee,
@@ -12,9 +17,9 @@ export const ICONS: Record<string, LucideIcon> = {
   Citrus: Citrus,
   Beef: Beef,
   Component: Component,
-  Palm: Palm
 };
 
+// Pricing Dashboard Types
 export interface PriceData {
   date: string;
   price: number;
@@ -30,6 +35,67 @@ export interface AgroGood {
   description: string;
 }
 
+// Marketplace Types
+export interface User {
+  id: string;
+  role: 'farmer' | 'buyer';
+  name: string;
+  email: string;
+  password?: string; // Should be handled securely on a real backend
+  verified: boolean;
+  location?: string;
+}
+
+export interface Product {
+    id: string;
+    ownerId: string;
+    title: string;
+    description: string;
+    category: 'grain' | 'fruit' | 'vegetable' | 'livestock' | 'other';
+    price: number;
+    unit: string;
+    quantity: number;
+    location: string;
+    images: string[];
+    status: 'available' | 'unavailable';
+    createdAt: string;
+}
+
+export interface Order {
+    id: string;
+    buyerId: string;
+    items: {
+        productId: string;
+        quantity: number;
+        price: number; // Price at time of order
+    }[];
+    total: number;
+    status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+    deliveryMethod: 'pickup' | 'delivery';
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface Message {
+    id: string;
+    orderId: string;
+    fromUserId: string;
+    toUserId: string;
+    content: string;
+    timestamp: string;
+    isRead: boolean;
+}
+
+export interface Review {
+    id: string;
+    orderId: string;
+    productId: string;
+    buyerId: string;
+    rating: number; // 1-5
+    comment: string;
+    timestamp: string;
+}
+
 export interface ScheduleItem {
   id: string;
   date: string;
@@ -40,6 +106,9 @@ export interface ScheduleItem {
   productsUsed?: string;
   workDays?: number;
 }
+
+
+// --- Data Fetching Functions ---
 
 // Dummy translation function for server-side fetching
 const t = {
@@ -55,35 +124,20 @@ const t = {
     }
 }
 
+// Pricing Dashboard Functions
 export const getAgroGoods = (): AgroGood[] => {
-  return agroGoods.map(good => {
-    const typedGood: AgroGood = {
-      ...good,
-      icon: good.icon as keyof typeof ICONS,
-      // Temporarily map name and description until full i18n is implemented on the "backend"
-      name: t.goods[good.id as keyof typeof t.goods] || good.name,
-      description: t.descriptions[good.id as keyof typeof t.descriptions] || good.description,
-    };
-    return typedGood;
-  });
-};
-
-export const getSchedule = (): ScheduleItem[] => {
-    return schedule.map(item => ({
-        ...item,
-        icon: item.icon as keyof typeof ICONS,
-        category: item.category as 'Planting' | 'Maintenance' | 'Harvest' | 'Planning'
-    }));
+  return agroGoodsData.map(good => ({
+    ...good,
+    icon: good.icon as keyof typeof ICONS,
+  }));
 };
 
 export const getAgroGoodById = (id: string): AgroGood | undefined => {
-  const good = agroGoods.find((good) => good.id === id);
+  const good = agroGoodsData.find((good) => good.id === id);
   if (good) {
     return { 
         ...good, 
         icon: good.icon as keyof typeof ICONS,
-        name: t.goods[good.id as keyof typeof t.goods] || good.name,
-        description: t.descriptions[good.id as keyof typeof t.descriptions] || good.description 
     };
   }
   return undefined;
@@ -101,4 +155,30 @@ export const getPriceChangePercentage = (current: number, last: number): number 
     return parseFloat(percentage.toFixed(2));
 }
 
-    
+// Schedule Functions
+export const getSchedule = (): ScheduleItem[] => {
+    return scheduleData.map(item => ({
+        ...item,
+        icon: item.icon as keyof typeof ICONS,
+        category: item.category as 'Planting' | 'Maintenance' | 'Harvest' | 'Planning'
+    }));
+};
+
+// Marketplace Functions
+export const getUsers = (): User[] => usersData as User[];
+export const getProducts = (): Product[] => productsData as Product[];
+export const getOrders = (): Order[] => ordersData as Order[];
+export const getMessages = (): Message[] => messagesData as Message[];
+export const getReviews = (): Review[] => reviewsData as Review[];
+
+export const getProductById = (id: string): Product | undefined => {
+    return productsData.find(p => p.id === id) as Product | undefined;
+}
+
+export const getReviewsForProduct = (productId: string): Review[] => {
+    return reviewsData.filter(r => r.productId === productId) as Review[];
+}
+
+export const getSellerForProduct = (ownerId: string): User | undefined => {
+    return usersData.find(u => u.id === ownerId) as User | undefined;
+}
