@@ -2,7 +2,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { DayPicker, type DayProps } from 'react-day-picker';
 import { isSameDay, getDaysInMonth, startOfMonth } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -12,7 +12,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
 import { type ScheduleItem } from '@/lib/data';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { locales } from '@/lib/locales';
 import { es } from 'date-fns/locale';
 import { getMoonPhase, type MoonPhase } from '@/lib/moon';
@@ -135,13 +135,13 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
         </div>
     );
     
-    const tooltipContent = useMemo(() => {
+    const popoverContent = useMemo(() => {
         const content = [];
         if (tasksForDay.length > 0) {
             content.push(
                 <div key="tasks">
                     <p className="font-bold">{t.schedule.title}</p>
-                    <ul className="list-disc pl-4">
+                    <ul className="list-disc pl-4 text-sm">
                         {tasksForDay.map(task => <li key={task.id}>{task.task}</li>)}
                     </ul>
                 </div>
@@ -154,7 +154,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
             content.push(
                 <div key="insight">
                     <p className="font-bold">{t.moonCalendar.growingInsight}</p>
-                    <p>{insight}</p>
+                    <p className="text-sm">{insight}</p>
                 </div>
             )
         }
@@ -163,16 +163,18 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
     }, [tasksForDay, insight, t]);
 
 
-    if (tooltipContent) {
+    if (popoverContent) {
         return (
-            <TooltipProvider>
-                <Tooltip>
-                    <TooltipTrigger className="h-full w-full">{dayContent}</TooltipTrigger>
-                    <TooltipContent>
-                        {tooltipContent}
-                    </TooltipContent>
-                </Tooltip>
-            </TooltipProvider>
+            <Popover>
+                <PopoverTrigger asChild>
+                    {dayContent}
+                </PopoverTrigger>
+                <PopoverContent className="w-60 sm:w-80">
+                    <div className="space-y-2">
+                        {popoverContent}
+                    </div>
+                </PopoverContent>
+            </Popover>
         )
     }
 
@@ -325,7 +327,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
                             head_row: "flex",
                             head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
                             row: "flex w-full mt-2",
-                            cell: "h-20 sm:h-24 md:h-28 w-full text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                            cell: "h-20 sm:h-24 md:h-28 w-full text-center text-sm p-0 relative first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
                             day_today: "bg-accent text-accent-foreground",
                             day_hidden: "invisible",
                         }}
