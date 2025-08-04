@@ -1,4 +1,4 @@
-import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Puzzle, Palmtree as Palm } from 'lucide-react';
+import { type LucideIcon, Coffee, Wheat, Leaf, Calendar, Bean, Cloud, Citrus, Beef, Component, Palmtree as Palm } from 'lucide-react';
 import agroGoods from '@/data/agro-goods.json';
 import schedule from '@/data/schedule.json';
 
@@ -11,7 +11,7 @@ export const ICONS: Record<string, LucideIcon> = {
   Cloud: Cloud,
   Citrus: Citrus,
   Beef: Beef,
-  Puzzle: Puzzle,
+  Component: Component,
   Palm: Palm
 };
 
@@ -100,3 +100,5 @@ export const getPriceChangePercentage = (current: number, last: number): number 
     const percentage = ((current - last) / last) * 100;
     return parseFloat(percentage.toFixed(2));
 }
+
+    

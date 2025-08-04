@@ -163,7 +163,7 @@
   {
     "id": "sugar",
     "name": "Sugar",
-    "icon": "Puzzle",
+    "icon": "Component",
     "currentPrice": 0.19,
     "lastPrice": 0.18,
     "priceHistory": [
@@ -261,3 +261,5 @@
     "description": "An edible vegetable oil derived from the mesocarp of the fruit of the oil palms."
   }
 ]
+
+    
