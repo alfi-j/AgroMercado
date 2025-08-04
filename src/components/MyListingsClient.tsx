@@ -295,8 +295,15 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
             </div>
             <div className="space-y-4">
                  {farmerProducts.length > 0 ? farmerProducts.map(product => {
-                    const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
-                    const Icon = agroGood ? ICONS[agroGood.icon] : null;
+                    let Icon = null;
+                    if (product.title.toLowerCase().includes('tomatoes')) {
+                        Icon = ICONS['Tomato'];
+                    } else {
+                        const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
+                        if (agroGood) {
+                            Icon = ICONS[agroGood.icon];
+                        }
+                    }
 
                      return (
                          <Card key={product.id} className="flex flex-col md:flex-row items-start gap-4 p-4">

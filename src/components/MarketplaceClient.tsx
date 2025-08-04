@@ -124,8 +124,15 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
               exit={{ opacity: 0 }}
             >
               {filteredProducts.map((product) => {
-                  const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
-                  const Icon = agroGood ? ICONS[agroGood.icon] : null;
+                    let Icon = null;
+                    if (product.title.toLowerCase().includes('tomatoes')) {
+                        Icon = ICONS['Tomato'];
+                    } else {
+                        const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
+                        if (agroGood) {
+                            Icon = ICONS[agroGood.icon];
+                        }
+                    }
 
                   return (
                   <motion.div

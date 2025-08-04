@@ -1,8 +1,8 @@
 
 
 import type { IconType } from 'react-icons';
-import { FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog } from 'react-icons/fa';
-import { GiChocolateBar, GiCoffeeBeans, GiCorn, GiCottonFlower, GiGrain, GiMeat, GiPalmTree, GiSugarCane, GiWheat, GiOrangeSlice } from 'react-icons/gi';
+import { FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog, FaCarrot } from 'react-icons/fa';
+import { GiChocolateBar, GiCoffeeBeans, GiCorn, GiCottonFlower, GiGrain, GiMeat, GiPalmTree, GiSugarCane, GiWheat, GiOrangeSlice, GiTomato } from 'react-icons/gi';
 import { IoIosWater, IoMdResize, IoIosTrendingUp, IoIosTrendingDown, IoMdListBox, IoMdChatboxes } from 'react-icons/io';
 import { BsGraphUp, BsBook, BsWallet2, BsCalendarDate, BsFillPersonFill } from 'react-icons/bs';
 import { MdOutlineLocationOn, MdCategory, MdPriceChange, MdAccessTime, MdUpdate } from 'react-icons/md';
@@ -27,6 +27,7 @@ export const ICONS: Record<string, IconType> = {
   Sugar: GiSugarCane,
   Cotton: GiCottonFlower,
   Orange: GiOrangeSlice,
+  Tomato: GiTomato,
   "Live-Cattle": GiMeat,
   "Palm-Oil": GiPalmTree,
   Calendar: FaRegCalendarAlt,
