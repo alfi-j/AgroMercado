@@ -96,14 +96,14 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
             isOutside && "text-muted-foreground opacity-50",
             "border border-border/50"
         )}>
-             <div className="flex justify-between w-full items-start">
+             <div className="flex justify-between w-full items-start h-8">
                  {tasksForDay.length > 0 ? (
                     <div className="text-primary">
                         <CalendarCheck2 className="w-4 h-4" />
                     </div>
                  ) : <div></div>}
                 {data && (
-                    <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-6 h-6"/>
+                    <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-8 h-8"/>
                 )}
             </div>
             <div className="flex-grow flex items-center justify-center pb-2">
@@ -350,3 +350,5 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
+
+    
