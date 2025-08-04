@@ -41,6 +41,86 @@ const en = {
         generateGuide: 'Generate Guide',
         guideError: 'Could not generate the guide. Please try again.',
     },
+    marketplace: {
+        title: 'Agro Marketplace',
+        description: 'Connecting local farmers with buyers across the nation.',
+        searchPlaceholder: 'Search products...',
+        filters: {
+            category: 'Category',
+            allCategories: 'All Categories',
+            grain: 'Grains',
+            fruit: 'Fruits',
+            vegetable: 'Vegetables',
+            livestock: 'Livestock',
+            other: 'Other',
+            sortBy: 'Sort by',
+            newest: 'Newest',
+            priceAsc: 'Price: Low to High',
+            priceDesc: 'Price: High to Low',
+        },
+        perUnit: 'per {unit}',
+        noProducts: {
+            title: 'No Products Found',
+            description: 'Try adjusting your search or filters.',
+        }
+    },
+    myListings: {
+        title: 'My Listings',
+        description: 'Manage your products available in the marketplace.',
+        addProduct: 'Add Product',
+        editProduct: 'Edit Product',
+        addNewProduct: 'Add a New Product',
+        noProducts: {
+            title: 'You have no products listed',
+            description: "Click 'Add Product' to create your first listing.",
+        },
+        form: {
+            title: {
+                label: 'Product Title',
+                placeholder: 'e.g., Fresh Organic Maize',
+            },
+            description: {
+                label: 'Description',
+                placeholder: 'Describe your product in detail...',
+            },
+            category: {
+                label: 'Category',
+                placeholder: 'Select a category',
+            },
+            status: {
+                label: 'Status',
+                placeholder: 'Select status',
+                available: 'Available',
+                unavailable: 'Unavailable',
+            },
+            price: {
+                label: 'Price',
+                placeholder: 'e.g., 25.00',
+            },
+            unit: {
+                label: 'Unit',
+                placeholder: 'e.g., 50kg bag',
+            },
+            quantity: {
+                label: 'Quantity',
+                placeholder: 'e.g., 100',
+            },
+            location: {
+                label: 'Location',
+                placeholder: 'e.g., Ashanti Region, GH',
+            },
+            save: 'Save Product',
+            cancel: 'Cancel',
+            edit: 'Edit',
+            delete: 'Delete',
+        },
+        deleteConfirmation: {
+            title: "Are you sure?",
+            description: "This action cannot be undone. This will permanently delete this product listing.",
+            cancel: "Cancel",
+            confirm: "Yes, delete",
+        }
+    },
     settings: {
         title: 'Settings',
         description: 'Customize your app experience.',
@@ -489,7 +569,7 @@ const es: typeof en = {
         settings: 'Ajustes',
         moonCalendar: 'Calendario Lunar',
         marketplace: 'Mercado',
-        myListings: 'Mis Listados',
+        myListings: 'Mis Anuncios',
         orders: 'Pedidos',
         messages: 'Mensajes',
     },
@@ -512,6 +592,86 @@ const es: typeof en = {
         growingGuideDesc: 'Una guía completa para cultivar este producto.',
         generateGuide: 'Generar Guía',
         guideError: 'No se pudo generar la guía. Por favor, inténtelo de nuevo.',
+    },
+    marketplace: {
+        title: 'Agro Mercado',
+        description: 'Conectando agricultores locales con compradores de todo el país.',
+        searchPlaceholder: 'Buscar productos...',
+        filters: {
+            category: 'Categoría',
+            allCategories: 'Todas las Categorías',
+            grain: 'Granos',
+            fruit: 'Frutas',
+            vegetable: 'Verduras',
+            livestock: 'Ganado',
+            other: 'Otros',
+            sortBy: 'Ordenar por',
+            newest: 'Más Recientes',
+            priceAsc: 'Precio: Menor a Mayor',
+            priceDesc: 'Precio: Mayor a Menor',
+        },
+        perUnit: 'por {unit}',
+        noProducts: {
+            title: 'No se Encontraron Productos',
+            description: 'Intenta ajustar tu búsqueda o filtros.',
+        }
+    },
+     myListings: {
+        title: 'Mis Anuncios',
+        description: 'Gestiona tus productos disponibles en el mercado.',
+        addProduct: 'Añadir Producto',
+        editProduct: 'Editar Producto',
+        addNewProduct: 'Añadir un Nuevo Producto',
+        noProducts: {
+            title: 'No tienes productos anunciados',
+            description: "Haz clic en 'Añadir Producto' para crear tu primer anuncio.",
+        },
+        form: {
+            title: {
+                label: 'Título del Producto',
+                placeholder: 'Ej: Maíz Orgánico Fresco',
+            },
+            description: {
+                label: 'Descripción',
+                placeholder: 'Describe tu producto en detalle...',
+            },
+            category: {
+                label: 'Categoría',
+                placeholder: 'Selecciona una categoría',
+            },
+            status: {
+                label: 'Estado',
+                placeholder: 'Selecciona un estado',
+                available: 'Disponible',
+                unavailable: 'No disponible',
+            },
+            price: {
+                label: 'Precio',
+                placeholder: 'Ej: 25.00',
+            },
+            unit: {
+                label: 'Unidad',
+                placeholder: 'Ej: Saco de 50kg',
+            },
+            quantity: {
+                label: 'Cantidad',
+                placeholder: 'Ej: 100',
+            },
+            location: {
+                label: 'Ubicación',
+                placeholder: 'Ej: Jalisco, MX',
+            },
+            save: 'Guardar Producto',
+            cancel: 'Cancelar',
+            edit: 'Editar',
+            delete: 'Eliminar',
+        },
+        deleteConfirmation: {
+            title: "¿Estás seguro?",
+            description: "Esta acción no se puede deshacer. Esto eliminará permanentemente este anuncio de producto.",
+            cancel: "Cancelar",
+            confirm: "Sí, eliminar",
+        }
     },
     settings: {
         title: 'Configuración',
@@ -948,3 +1108,5 @@ Los racimos de frutos cosechados deben ser transportados a un molino y procesado
 export const locales = { en, es };
 
 export type Translations = typeof en;
+
+    
