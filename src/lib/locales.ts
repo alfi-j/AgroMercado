@@ -545,10 +545,10 @@ const es: typeof en = {
         coffee: 'Café',
         maize: 'Maíz',
         rice: 'Arroz',
-        soybean: 'Soja',
+        soybean: 'Soya',
         sugar: 'Azúcar',
         cotton: 'Algodón',
-        'orange-juice': 'Jugo de Naranja',
+        'orange-juice': 'Jugo de Cítricos',
         'live-cattle': 'Ganado en Pie',
         'palm-oil': 'Aceite de Palma',
     },
@@ -723,15 +723,15 @@ La cosecha se realiza cuando los granos están amarillos y duros, generalmente d
         soybean: `
 **1. Clima y Suelo:**
 
-La soja crece mejor en condiciones cálidas con humedad adecuada. Es sensible a las heladas. Prefiere suelos francos bien drenados con un pH entre 6.0 y 6.8.
+La soya crece mejor en condiciones cálidas con humedad adecuada. Es sensible a las heladas. Prefiere suelos francos bien drenados con un pH entre 6.0 y 6.8.
 
 **2. Siembra:**
 
-Plante las semillas a una profundidad de 2.5-4 cm en hileras espaciadas de 40 a 75 cm. La soja es una leguminosa y puede fijar su propio nitrógeno de la atmósfera con la ayuda de la bacteria Bradyrhizobium; la inoculación de las semillas con esta bacteria es crucial en campos donde no se ha cultivado soja anteriormente.
+Plante las semillas a una profundidad de 2.5-4 cm en hileras espaciadas de 40 a 75 cm. La soya es una leguminosa y puede fijar su propio nitrógeno de la atmósfera con la ayuda de la bacteria Bradyrhizobium; la inoculación de las semillas con esta bacteria es crucial en campos donde no se ha cultivado soya anteriormente.
 
 **3. Manejo del Agua:**
 
-La humedad constante es importante, especialmente durante las etapas de floración y llenado de vainas. La soja es relativamente tolerante a la sequía, pero el rendimiento se reducirá significativamente sin agua adecuada durante estos períodos clave.
+La humedad constante es importante, especialmente durante las etapas de floración y llenado de vainas. La soya es relativamente tolerante a la sequía, pero el rendimiento se reducirá significativamente sin agua adecuada durante estos períodos clave.
 
 **4. Control de Malezas:**
 
@@ -739,7 +739,7 @@ El control agresivo de malezas es crítico durante las primeras 4-6 semanas de c
 
 **5. Control de Plagas y Enfermedades:**
 
-Monitoree plagas como los áfidos y el nematodo del quiste de la soja. La rotación de cultivos es una estrategia clave para el manejo de enfermedades y plagas.
+Monitoree plagas como los áfidos y el nematodo del quiste de la soya. La rotación de cultivos es una estrategia clave para el manejo de enfermedades y plagas.
 
 **6. Cosecha:**
 
