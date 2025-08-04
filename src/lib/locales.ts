@@ -3,12 +3,24 @@
 export type Locale = 'en' | 'es';
 
 const en = {
+    auth: {
+        login: 'Login',
+        logout: 'Logout',
+        email: 'Email',
+        password: 'Password',
+        error: 'Invalid email or password. Please try again.',
+        welcome: 'Welcome back!',
+        loginPrompt: 'Sign in to access the marketplace.',
+    },
     sidebar: {
         dashboard: 'Dashboard',
         schedule: 'Schedule',
         settings: 'Settings',
         moonCalendar: 'Moon Calendar',
         marketplace: 'Marketplace',
+        myListings: 'My Listings',
+        orders: 'Orders',
+        messages: 'Messages',
     },
     dashboard: {
         title: 'Market Dashboard',
@@ -463,12 +475,24 @@ The harvested fruit bunches must be transported to a mill and processed within 2
 };
 
 const es: typeof en = {
+    auth: {
+        login: 'Iniciar Sesión',
+        logout: 'Cerrar Sesión',
+        email: 'Correo Electrónico',
+        password: 'Contraseña',
+        error: 'Correo o contraseña no válidos. Inténtelo de nuevo.',
+        welcome: '¡Bienvenido de nuevo!',
+        loginPrompt: 'Inicia sesión para acceder al mercado.',
+    },
     sidebar: {
         dashboard: 'Tablero',
         schedule: 'Agenda',
-        settings: 'Configuración',
+        settings: 'Ajustes',
         moonCalendar: 'Calendario Lunar',
         marketplace: 'Mercado',
+        myListings: 'Mis Listados',
+        orders: 'Pedidos',
+        messages: 'Mensajes',
     },
     dashboard: {
         title: 'Tablero de Mercado',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SettingsProvider } from '@/contexts/SettingsContext';
+import { AuthProvider } from '@/contexts/AuthContext';
 import { AppLayout } from '@/components/AppLayout';
 
 export const metadata: Metadata = {
@@ -25,10 +26,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SettingsProvider>
-          <AppLayout>{children}</AppLayout>
-          <Toaster />
-        </SettingsProvider>
+        <AuthProvider>
+          <SettingsProvider>
+            <AppLayout>{children}</AppLayout>
+            <Toaster />
+          </SettingsProvider>
+        </AuthProvider>
       </body>
     </html>
   );

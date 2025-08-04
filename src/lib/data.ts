@@ -110,19 +110,17 @@ export interface ScheduleItem {
 
 // --- Data Fetching Functions ---
 
-// Dummy translation function for server-side fetching
-const t = {
-    goods: {
-        cocoa: 'Cocoa',
-        coffee: 'Coffee',
-        maize: 'Maize (Corn)',
-    },
-    descriptions: {
-        cocoa: 'A key ingredient for chocolate...',
-        coffee: 'One of the world\'s most popular beverages...',
-        maize: 'A staple food crop...',
+// Auth Functions
+export const authenticateUser = (email: string, password: string): User | undefined => {
+    const user = usersData.find(u => u.email.toLowerCase() === email.toLowerCase());
+    // In a real app, you would compare a hashed password.
+    // For this simulation, we'll do a direct comparison.
+    if (user && user.password === password) {
+        return user as User;
     }
+    return undefined;
 }
+
 
 // Pricing Dashboard Functions
 export const getAgroGoods = (): AgroGood[] => {
@@ -165,7 +163,13 @@ export const getSchedule = (): ScheduleItem[] => {
 };
 
 // Marketplace Functions
-export const getUsers = (): User[] => usersData as User[];
+export const getUsers = (): User[] => {
+    // Exclude passwords when fetching all users
+    return usersData.map(u => {
+        const { password, ...user } = u;
+        return user;
+    }) as User[];
+};
 export const getProducts = (): Product[] => productsData as Product[];
 export const getOrders = (): Order[] => ordersData as Order[];
 export const getMessages = (): Message[] => messagesData as Message[];
@@ -180,5 +184,8 @@ export const getReviewsForProduct = (productId: string): Review[] => {
 }
 
 export const getSellerForProduct = (ownerId: string): User | undefined => {
-    return usersData.find(u => u.id === ownerId) as User | undefined;
+    const user = usersData.find(u => u.id === ownerId);
+    if (!user) return undefined;
+    const { password, ...seller } = user;
+    return seller as User;
 }
