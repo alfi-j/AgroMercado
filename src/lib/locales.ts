@@ -8,6 +8,7 @@ const en = {
         schedule: 'Schedule',
         settings: 'Settings',
         moonCalendar: 'Moon Calendar',
+        marketplace: 'Marketplace',
     },
     dashboard: {
         title: 'Market Dashboard',
@@ -467,6 +468,7 @@ const es: typeof en = {
         schedule: 'Agenda',
         settings: 'Configuración',
         moonCalendar: 'Calendario Lunar',
+        marketplace: 'Mercado',
     },
     dashboard: {
         title: 'Tablero de Mercado',

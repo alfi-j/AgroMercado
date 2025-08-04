@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Settings, CalendarDays, Moon } from 'lucide-react';
+import { Home, Settings, CalendarDays, Moon, ShoppingCart } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { cn } from '@/lib/utils';
 
@@ -13,6 +13,7 @@ export function TabNavigation() {
 
     const navItems = [
         { href: '/', label: t.sidebar.dashboard, icon: Home, isActive: pathname === '/' },
+        { href: '/marketplace', label: t.sidebar.marketplace, icon: ShoppingCart, isActive: pathname.startsWith('/marketplace') },
         { href: '/schedule', label: t.sidebar.schedule, icon: CalendarDays, isActive: pathname.startsWith('/schedule') },
         { href: '/moon-calendar', label: t.sidebar.moonCalendar, icon: Moon, isActive: pathname.startsWith('/moon-calendar') },
         { href: '/settings', label: t.sidebar.settings, icon: Settings, isActive: pathname.startsWith('/settings') },

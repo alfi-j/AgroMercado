@@ -47,7 +47,7 @@ export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) 
 
   useEffect(() => {
     const fetchCommodities = async () => {
-        if (initialGoods.length > 0) {
+        if (initialGoods && initialGoods.length > 0) {
             setIsLoading(false);
             return;
         }
