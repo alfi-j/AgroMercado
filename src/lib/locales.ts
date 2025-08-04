@@ -1,5 +1,4 @@
 
-
 export type Locale = 'en' | 'es';
 
 const en = {
@@ -318,7 +317,7 @@ While it requires a lot of water, sugarcane is sensitive to waterlogging. Proper
 
 **5. Weed and Pest Control:**
 
-Weed control is crucial in the early stages. The sugarcane borer is a major pest. Integrated pest management strategies are recommended.
+Weed control is crucial in the early stages. The sugarcane borer is a major pest. Se recomiendan estrategias de manejo integrado de plagas.
 
 **6. Harvesting:**
 
@@ -949,6 +948,3 @@ Los racimos de frutos cosechados deben ser transportados a un molino y procesado
 export const locales = { en, es };
 
 export type Translations = typeof en;
-
-    
-    

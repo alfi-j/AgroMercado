@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { type Product } from '@/lib/data';
+import { type Product, getAgroGoodById, ICONS } from '@/lib/data';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Skeleton } from './ui/skeleton';
 import { Input } from './ui/input';
@@ -123,7 +123,11 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product) => {
+                  const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
+                  const Icon = agroGood ? ICONS[agroGood.icon] : null;
+
+                  return (
                   <motion.div
                     key={product.id}
                     layout
@@ -134,15 +138,12 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                   >
                     <Link href={`/marketplace/${product.id}`} className="block group">
                       <Card className="h-full overflow-hidden transition-all duration-300 border-2 border-transparent group-hover:shadow-lg group-hover:border-primary/50">
-                        <div className="relative w-full h-48">
-                            <Image 
-                                src={product.images[0] || `https://placehold.co/600x400.png?text=${encodeURIComponent(product.title)}`}
-                                alt={product.title}
-                                fill
-                                style={{ objectFit: 'cover' }}
-                                className="transition-transform duration-300 group-hover:scale-105"
-                                data-ai-hint={`${product.category} ${product.title.split(' ')[1] || ''}`}
-                            />
+                        <div className="relative flex items-center justify-center w-full bg-muted h-48">
+                            {Icon ? (
+                                <Icon className="w-24 h-24 text-primary/70 transition-transform duration-300 group-hover:scale-110" />
+                            ) : (
+                                <div className="w-24 h-24 bg-background rounded-md" />
+                            )}
                              <Badge className="absolute top-2 right-2" variant={product.status === 'available' ? 'default' : 'destructive'}>{product.status}</Badge>
                         </div>
                         <CardContent className="p-4">
@@ -160,7 +161,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                       </Card>
                     </Link>
                   </motion.div>
-                ))}
+                )})}
             </motion.div>
           </AnimatePresence>
       )}

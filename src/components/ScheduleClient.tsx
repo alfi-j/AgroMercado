@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSettings } from "@/contexts/SettingsContext";
-import { type ScheduleItem, ICONS } from "@/lib/data";
+import { type ScheduleItem, ICONS, getAgroGoods } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,7 @@ const scheduleSchema = z.object({
 
 type ScheduleFormValues = z.infer<typeof scheduleSchema>;
 
-const defaultFormValues: ScheduleFormValues = {
+const defaultFormValues: Partial<ScheduleFormValues> = {
     task: "",
     category: "Maintenance" as const,
     cropId: "maize",

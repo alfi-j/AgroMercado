@@ -8,7 +8,7 @@ import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings } from "@/contexts/SettingsContext";
-import { type Product } from "@/lib/data";
+import { type Product, ICONS, getAgroGoodById } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FaPen, FaTrash, FaPlusCircle } from "react-icons/fa";
+import { FaPen, FaTrash, FaPlusCircle, FaShoppingCart } from "react-icons/fa";
+import { CgSpinner } from "react-icons/cg";
 import { cn } from "@/lib/utils";
 import { Textarea } from "./ui/textarea";
 import Image from "next/image";
@@ -293,62 +294,66 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                 </Dialog>
             </div>
             <div className="space-y-4">
-                 {farmerProducts.length > 0 ? farmerProducts.map(product => (
-                     <Card key={product.id} className="flex flex-col md:flex-row items-start gap-4 p-4">
-                         <Image 
-                            src={product.images[0] || `https://placehold.co/600x400.png?text=${encodeURIComponent(product.title)}`}
-                            alt={product.title}
-                            width={150}
-                            height={150}
-                            className="rounded-md object-cover w-full md:w-[150px] md:h-[150px]"
-                            data-ai-hint={`${product.category} ${product.title.split(' ')[1] || ''}`}
-                         />
-                         <div className="flex-grow">
-                             <CardHeader className="p-0">
-                                <div className="flex justify-between items-start">
-                                     <CardTitle className="text-xl mb-1">{product.title}</CardTitle>
-                                     <Badge variant={product.status === 'available' ? 'default' : 'destructive'}>{product.status}</Badge>
-                                </div>
-                                <CardDescription className="line-clamp-2">{product.description}</CardDescription>
-                             </CardHeader>
-                             <CardContent className="p-0 mt-2 space-y-2">
-                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                                    <div className="font-semibold">{formatCurrency(product.price)} <span className="font-normal text-muted-foreground">per {product.unit}</span></div>
-                                    <div className="text-muted-foreground">|</div>
-                                    <div><span className="font-semibold">{product.quantity}</span> units available</div>
-                                    <div className="text-muted-foreground">|</div>
-                                    <div>{product.location}</div>
-                                </div>
-                             </CardContent>
-                         </div>
-                         <CardFooter className="p-0 w-full md:w-auto flex flex-row md:flex-col justify-end md:justify-start items-center gap-2">
-                            <Button variant="outline" size="sm" onClick={() => handleEdit(product)} className="w-full sm:w-auto">
-                                <FaPen className="mr-2 h-4 w-4" />
-                                Edit
-                            </Button>
-                            <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button variant="destructive" size="sm" className="w-full sm:w-auto">
-                                        <FaTrash className="mr-2 h-4 w-4" />
-                                        Delete
-                                    </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                        <AlertDialogDescription>
-                                            This action cannot be undone. This will permanently delete this product listing.
-                                        </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                        <AlertDialogAction onClick={() => handleDelete(product.id)}>Yes, delete</AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
-                        </CardFooter>
-                     </Card>
-                 )) : (
+                 {farmerProducts.length > 0 ? farmerProducts.map(product => {
+                    const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
+                    const Icon = agroGood ? ICONS[agroGood.icon] : null;
+
+                     return (
+                         <Card key={product.id} className="flex flex-col md:flex-row items-start gap-4 p-4">
+                             <div className="w-full md:w-24 flex justify-center items-center">
+                                {Icon ? (
+                                    <Icon className="w-16 h-16 text-primary" />
+                                ) : (
+                                    <div className="w-16 h-16 bg-muted rounded-md" />
+                                )}
+                             </div>
+                             <div className="flex-grow">
+                                 <CardHeader className="p-0">
+                                    <div className="flex justify-between items-start">
+                                         <CardTitle className="text-xl mb-1">{product.title}</CardTitle>
+                                         <Badge variant={product.status === 'available' ? 'default' : 'destructive'}>{product.status}</Badge>
+                                    </div>
+                                    <CardDescription className="line-clamp-2">{product.description}</CardDescription>
+                                 </CardHeader>
+                                 <CardContent className="p-0 mt-2 space-y-2">
+                                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                                        <div className="font-semibold">{formatCurrency(product.price)} <span className="font-normal text-muted-foreground">per {product.unit}</span></div>
+                                        <div className="text-muted-foreground">|</div>
+                                        <div><span className="font-semibold">{product.quantity}</span> units available</div>
+                                        <div className="text-muted-foreground">|</div>
+                                        <div>{product.location}</div>
+                                    </div>
+                                 </CardContent>
+                             </div>
+                             <CardFooter className="p-0 w-full md:w-auto flex flex-row md:flex-col justify-end md:justify-start items-center gap-2">
+                                <Button variant="outline" size="sm" onClick={() => handleEdit(product)} className="w-full sm:w-auto">
+                                    <FaPen className="mr-2 h-4 w-4" />
+                                    Edit
+                                </Button>
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="destructive" size="sm" className="w-full sm:w-auto">
+                                            <FaTrash className="mr-2 h-4 w-4" />
+                                            Delete
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                This action cannot be undone. This will permanently delete this product listing.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDelete(product.id)}>Yes, delete</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            </CardFooter>
+                         </Card>
+                     )
+                 }) : (
                      <Card className="text-center p-8 border-dashed">
                          <div className="flex flex-col items-center gap-4">
                             <FaShoppingCart className="w-16 h-16 text-muted-foreground" />

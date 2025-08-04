@@ -1,3 +1,4 @@
+
 import { getSchedule } from '@/lib/data';
 import { ScheduleClient } from '@/components/ScheduleClient';
 import { notFound } from 'next/navigation';
