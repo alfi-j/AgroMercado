@@ -31,23 +31,54 @@ const legendPhases = (t: any) => [
 ];
 
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
-    const size = className || "w-6 h-6";
-    
+    const size = className ? parseInt(className.match(/w-(\d+)/)?.[1] || '6', 10) * 4 : 24; // convert tailwind width to pixels
     const isWaning = phase.toLowerCase().includes('waning');
+    const isFullOrNew = phase.toLowerCase().includes('full') || phase.toLowerCase().includes('new');
     
-    const darkPercentage = isWaning ? (1 - illumination) * 100 : illumination * 100;
+    // Calculate the horizontal offset for the shadow terminator
+    // This creates the crescent/gibbous shape
+    const terminatorX = useMemo(() => {
+        if (isFullOrNew) return size / 2; // Full circle for full/new moon
+
+        const phasePercent = isWaning ? (1 - illumination) * 2 : (illumination) * 2;
+        
+        if (phasePercent <= 1) { // Crescent to Quarter
+            return size * phasePercent / 2;
+        } else { // Gibbous to Full
+            return size * (1 - (phasePercent - 1) / 2);
+        }
+    }, [illumination, isWaning, isFullOrNew, size]);
+
+    // Determine which side is lit
+    const litSide = isWaning ? 'right' : 'left';
+    const darkSide = isWaning ? 'left' : 'right';
     
-    const gradient = `linear-gradient(90deg, #1f2937 0%, #1f2937 ${50 - darkPercentage/2}%, #fde047 ${50 - darkPercentage/2}%, #fde047 ${50 + darkPercentage/2}%, #1f2937 ${50 + darkPercentage/2}%, #1f2937 100%)`;
-    const waningGradient = `linear-gradient(90deg, #fde047 0%, #fde047 ${50 - darkPercentage/2}%, #1f2937 ${50 - darkPercentage/2}%, #1f2937 ${50 + darkPercentage/2}%, #fde047 ${50 + darkPercentage/2}%, #fde047 100%)`;
+    // Determine the color of the main circle based on the phase
+    const mainCircleColor = useMemo(() => {
+        if (phase === 'New Moon') return '#1f2937'; // Dark for new moon
+        if (phase === 'Full Moon') return '#fde047'; // Light for full moon
+        return litSide === 'left' ? '#fde047' : '#1f2937';
+    }, [phase, litSide]);
+
+    const shadowCircleColor = mainCircleColor === '#fde047' ? '#1f2937' : '#fde047';
 
     return (
-        <div 
-            title={phase}
-            className={`${size} rounded-full overflow-hidden bg-gray-400 relative flex items-center justify-center border-2 border-slate-600`}
-            style={{ 
-                background: isWaning ? waningGradient : gradient,
-             }}
-        >
+        <div title={phase} className={cn("relative rounded-full border-2 border-slate-600", className)} style={{ width: size, height: size }}>
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rounded-full">
+                {/* Base circle */}
+                <circle cx={size/2} cy={size/2} r={size/2 - 2} fill={mainCircleColor} />
+                
+                {/* Terminator shadow ellipse */}
+                {!isFullOrNew && (
+                    <ellipse 
+                        cx={size/2} 
+                        cy={size/2} 
+                        rx={terminatorX} 
+                        ry={size/2 - 2} 
+                        fill={shadowCircleColor}
+                    />
+                )}
+            </svg>
         </div>
     );
 }
@@ -353,5 +384,3 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
         </div>
     )
 }
-
-    
