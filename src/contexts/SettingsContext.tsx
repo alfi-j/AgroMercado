@@ -82,7 +82,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     try {
-      const storedSettings = localStorage.getItem('agriValueSettings');
+      const storedSettings = localStorage.getItem('agroMarketSettings');
       if (storedSettings) {
         const parsedSettings = JSON.parse(storedSettings);
         // Ensure country is a valid object, not just a code
@@ -112,7 +112,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
                 ...updatedSettings,
                 country: updatedSettings.country.code,
             };
-            localStorage.setItem('agriValueSettings', JSON.stringify(settingsToStore));
+            localStorage.setItem('agroMarketSettings', JSON.stringify(settingsToStore));
         } catch (error) {
             console.error("Could not save settings to localStorage", error);
         }

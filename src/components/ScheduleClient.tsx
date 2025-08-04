@@ -69,7 +69,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
     useEffect(() => {
         setIsMounted(true);
         try {
-            const storedSchedule = localStorage.getItem('agriValueSchedule');
+            const storedSchedule = localStorage.getItem('agroMarketSchedule');
             if (storedSchedule) {
                 setSchedule(sortSchedule(JSON.parse(storedSchedule)));
             } else {
@@ -84,7 +84,7 @@ export function ScheduleClient({ schedule: initialSchedule }: { schedule: Schedu
     useEffect(() => {
         if (isMounted) {
             try {
-                localStorage.setItem('agriValueSchedule', JSON.stringify(schedule));
+                localStorage.setItem('agroMarketSchedule', JSON.stringify(schedule));
             } catch (error) {
                 console.error("Could not save schedule to localStorage", error);
             }

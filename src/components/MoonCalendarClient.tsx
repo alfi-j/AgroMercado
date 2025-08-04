@@ -193,7 +193,7 @@ export function MoonCalendarClient({ initialSchedule }: { initialSchedule: Sched
      useEffect(() => {
         if (isMounted) {
             try {
-                const storedSchedule = localStorage.getItem('agriValueSchedule');
+                const storedSchedule = localStorage.getItem('agroMarketSchedule');
                 const parsedSchedule = storedSchedule ? JSON.parse(storedSchedule) : [];
                  const combinedSchedule = [...initialSchedule];
                 const initialIds = new Set(initialSchedule.map(item => item.id));

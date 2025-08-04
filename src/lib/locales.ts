@@ -2,6 +2,7 @@
 export type Locale = 'en' | 'es';
 
 const en = {
+    appName: 'AgroMarket',
     auth: {
         login: 'Login',
         logout: 'Logout',
@@ -554,6 +555,7 @@ The harvested fruit bunches must be transported to a mill and processed within 2
 };
 
 const es: typeof en = {
+    appName: 'AgroMercado',
     auth: {
         login: 'Iniciar Sesión',
         logout: 'Cerrar Sesión',
@@ -594,7 +596,7 @@ const es: typeof en = {
         guideError: 'No se pudo generar la guía. Por favor, inténtelo de nuevo.',
     },
     marketplace: {
-        title: 'Agro Mercado',
+        title: 'AgroMercado',
         description: 'Conectando agricultores locales con compradores de todo el país.',
         searchPlaceholder: 'Buscar productos...',
         filters: {

@@ -24,14 +24,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     try {
-      const storedUser = localStorage.getItem('agriValueUser');
+      const storedUser = localStorage.getItem('agroMarketUser');
       if (storedUser) {
         setUser(JSON.parse(storedUser));
       }
     } catch (error) {
       console.error("Could not parse user from localStorage", error);
       setUser(null);
-      localStorage.removeItem('agriValueUser');
+      localStorage.removeItem('agroMarketUser');
     } finally {
       setIsLoading(false);
     }
@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       setUser(userToStore);
       try {
-        localStorage.setItem('agriValueUser', JSON.stringify(userToStore));
+        localStorage.setItem('agroMarketUser', JSON.stringify(userToStore));
       } catch (error) {
          console.error("Could not save user to localStorage", error);
       }
@@ -64,7 +64,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setUser(null);
     try {
-        localStorage.removeItem('agriValueUser');
+        localStorage.removeItem('agroMarketUser');
     } catch (error) {
         console.error("Could not remove user from localStorage", error);
     }

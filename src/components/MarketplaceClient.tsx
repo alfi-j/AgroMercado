@@ -13,6 +13,7 @@ import { Skeleton } from './ui/skeleton';
 import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { FaMapMarkerAlt } from 'react-icons/fa';
+import { GiTomato } from 'react-icons/gi';
 
 function ProductSkeleton() {
     return (
@@ -45,7 +46,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
   useEffect(() => {
     setIsMounted(true);
     try {
-      const storedProducts = localStorage.getItem('agriValueProducts');
+      const storedProducts = localStorage.getItem('agroMarketProducts');
       if (storedProducts) {
         setProducts(JSON.parse(storedProducts));
       } else {
@@ -73,13 +74,13 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-foreground font-headline">Agro Marketplace</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Connecting local farmers with buyers across the nation.</p>
+        <h1 className="text-4xl font-bold tracking-tight text-foreground font-headline">{t.marketplace.title}</h1>
+        <p className="mt-2 text-lg text-muted-foreground">{t.marketplace.description}</p>
       </div>
 
       <div className="flex flex-col gap-4 md:flex-row">
           <Input 
-            placeholder="Search products..." 
+            placeholder={t.marketplace.searchPlaceholder}
             className="flex-1"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -87,25 +88,25 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
           <div className="flex gap-4">
             <Select value={category} onValueChange={setCategory}>
               <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder="Category" />
+                <SelectValue placeholder={t.marketplace.filters.category} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                <SelectItem value="grain">Grains</SelectItem>
-                <SelectItem value="fruit">Fruits</SelectItem>
-                <SelectItem value="vegetable">Vegetables</SelectItem>
-                <SelectItem value="livestock">Livestock</SelectItem>
-                 <SelectItem value="other">Other</SelectItem>
+                <SelectItem value="all">{t.marketplace.filters.allCategories}</SelectItem>
+                <SelectItem value="grain">{t.marketplace.filters.grain}</SelectItem>
+                <SelectItem value="fruit">{t.marketplace.filters.fruit}</SelectItem>
+                <SelectItem value="vegetable">{t.marketplace.filters.vegetable}</SelectItem>
+                <SelectItem value="livestock">{t.marketplace.filters.livestock}</SelectItem>
+                 <SelectItem value="other">{t.marketplace.filters.other}</SelectItem>
               </SelectContent>
             </Select>
             <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder="Sort by" />
+                <SelectValue placeholder={t.marketplace.filters.sortBy} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="newest">Newest</SelectItem>
-                <SelectItem value="price-asc">Price: Low to High</SelectItem>
-                <SelectItem value="price-desc">Price: High to Low</SelectItem>
+                <SelectItem value="newest">{t.marketplace.filters.newest}</SelectItem>
+                <SelectItem value="price-asc">{t.marketplace.filters.priceAsc}</SelectItem>
+                <SelectItem value="price-desc">{t.marketplace.filters.priceDesc}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -126,7 +127,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
               {filteredProducts.map((product) => {
                     let Icon = null;
                     if (product.title.toLowerCase().includes('tomatoes')) {
-                        Icon = ICONS['Tomato'];
+                        Icon = GiTomato;
                     } else {
                         const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
                         if (agroGood) {
@@ -158,7 +159,7 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
                           <p className="mt-2 text-2xl font-bold text-foreground">
                             {formatCurrency(product.price)}
                           </p>
-                          <p className="mt-1 text-sm text-muted-foreground">per {product.unit}</p>
+                          <p className="mt-1 text-sm text-muted-foreground">{t.marketplace.perUnit.replace('{unit}', product.unit)}</p>
                           
                            <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
                             <FaMapMarkerAlt className="w-4 h-4" />
@@ -174,8 +175,8 @@ export function MarketplaceClient({ initialProducts }: { initialProducts: Produc
       )}
       {filteredProducts.length === 0 && !isLoading && (
         <div className="py-24 text-center">
-            <h3 className="text-2xl font-semibold">No Products Found</h3>
-            <p className="mt-2 text-muted-foreground">Try adjusting your search or filters.</p>
+            <h3 className="text-2xl font-semibold">{t.marketplace.noProducts.title}</h3>
+            <p className="mt-2 text-muted-foreground">{t.marketplace.noProducts.description}</p>
         </div>
       )}
     </div>

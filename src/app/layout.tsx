@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -6,8 +7,14 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { AppLayout } from '@/components/AppLayout';
 
 export const metadata: Metadata = {
-  title: 'AgriValue - Precios del Mercado Agrícola',
-  description: 'Rastree los precios en tiempo real de los productos agrícolas.',
+  title: 'AgroMarket - Agricultural Market Prices',
+  description: 'Track real-time prices for agricultural commodities.',
+  alternates: {
+    languages: {
+      'en': '/en',
+      'es': '/es',
+    },
+  },
 };
 
 export default function RootLayout({

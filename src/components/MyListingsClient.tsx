@@ -22,6 +22,7 @@ import { CgSpinner } from "react-icons/cg";
 import { cn } from "@/lib/utils";
 import { Textarea } from "./ui/textarea";
 import Image from "next/image";
+import { GiTomato } from "react-icons/gi";
 
 const productSchema = z.object({
     id: z.string().optional(),
@@ -53,7 +54,7 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
     useEffect(() => {
         setIsMounted(true);
         try {
-            const storedProducts = localStorage.getItem('agriValueProducts');
+            const storedProducts = localStorage.getItem('agroMarketProducts');
             if (storedProducts) {
                 setProducts(JSON.parse(storedProducts));
             } else {
@@ -68,7 +69,7 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
     useEffect(() => {
         if (isMounted) {
             try {
-                localStorage.setItem('agriValueProducts', JSON.stringify(products));
+                localStorage.setItem('agroMarketProducts', JSON.stringify(products));
             } catch (error) {
                 console.error("Could not save products to localStorage", error);
             }
@@ -136,8 +137,8 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold font-headline text-foreground">{t.sidebar.myListings}</h1>
-                    <p className="text-muted-foreground">Manage your products available in the marketplace.</p>
+                    <h1 className="text-3xl font-bold font-headline text-foreground">{t.myListings.title}</h1>
+                    <p className="text-muted-foreground">{t.myListings.description}</p>
                 </div>
                  <Dialog open={isDialogOpen} onOpenChange={(open) => {
                     setIsDialogOpen(open);
@@ -152,12 +153,12 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                             setIsDialogOpen(true);
                         }}>
                             <FaPlusCircle className="mr-2 h-4 w-4" />
-                            Add Product
+                            {t.myListings.addProduct}
                         </Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-lg">
                         <DialogHeader>
-                            <DialogTitle>{form.getValues('id') ? "Edit Product" : "Add a New Product"}</DialogTitle>
+                            <DialogTitle>{form.getValues('id') ? t.myListings.editProduct : t.myListings.addNewProduct}</DialogTitle>
                         </DialogHeader>
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto p-2">
@@ -166,9 +167,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                     name="title"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Product Title</FormLabel>
+                                            <FormLabel>{t.myListings.form.title.label}</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="e.g., Fresh Organic Maize" {...field} />
+                                                <Input placeholder={t.myListings.form.title.placeholder} {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
@@ -179,9 +180,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                     name="description"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Description</FormLabel>
+                                            <FormLabel>{t.myListings.form.description.label}</FormLabel>
                                             <FormControl>
-                                                <Textarea placeholder="Describe your product in detail..." {...field} />
+                                                <Textarea placeholder={t.myListings.form.description.placeholder} {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
@@ -193,14 +194,14 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                         name="category"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Category</FormLabel>
+                                                <FormLabel>{t.myListings.form.category.label}</FormLabel>
                                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                     <FormControl>
-                                                        <SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger>
+                                                        <SelectTrigger><SelectValue placeholder={t.myListings.form.category.placeholder} /></SelectTrigger>
                                                     </FormControl>
                                                     <SelectContent>
                                                         {categories.map(cat => (
-                                                            <SelectItem key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</SelectItem>
+                                                            <SelectItem key={cat} value={cat}>{t.marketplace.filters[cat]}</SelectItem>
                                                         ))}
                                                     </SelectContent>
                                                 </Select>
@@ -213,14 +214,14 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                         name="status"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Status</FormLabel>
+                                                <FormLabel>{t.myListings.form.status.label}</FormLabel>
                                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                     <FormControl>
-                                                        <SelectTrigger><SelectValue placeholder="Select status" /></SelectTrigger>
+                                                        <SelectTrigger><SelectValue placeholder={t.myListings.form.status.placeholder} /></SelectTrigger>
                                                     </FormControl>
                                                     <SelectContent>
-                                                        <SelectItem value="available">Available</SelectItem>
-                                                        <SelectItem value="unavailable">Unavailable</SelectItem>
+                                                        <SelectItem value="available">{t.myListings.form.status.available}</SelectItem>
+                                                        <SelectItem value="unavailable">{t.myListings.form.status.unavailable}</SelectItem>
                                                     </SelectContent>
                                                 </Select>
                                                 <FormMessage />
@@ -234,9 +235,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                         name="price"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Price</FormLabel>
+                                                <FormLabel>{t.myListings.form.price.label}</FormLabel>
                                                 <FormControl>
-                                                    <Input type="number" step="0.01" placeholder="e.g., 25.00" {...field} />
+                                                    <Input type="number" step="0.01" placeholder={t.myListings.form.price.placeholder} {...field} />
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
@@ -247,9 +248,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                         name="unit"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Unit</FormLabel>
+                                                <FormLabel>{t.myListings.form.unit.label}</FormLabel>
                                                 <FormControl>
-                                                    <Input placeholder="e.g., 50kg bag" {...field} />
+                                                    <Input placeholder={t.myListings.form.unit.placeholder} {...field} />
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
@@ -260,9 +261,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                         name="quantity"
                                         render={({ field }) => (
                                             <FormItem>
-                                                <FormLabel>Quantity</FormLabel>
+                                                <FormLabel>{t.myListings.form.quantity.label}</FormLabel>
                                                 <FormControl>
-                                                    <Input type="number" placeholder="e.g., 100" {...field} />
+                                                    <Input type="number" placeholder={t.myListings.form.quantity.placeholder} {...field} />
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
@@ -274,9 +275,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                     name="location"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Location</FormLabel>
+                                            <FormLabel>{t.myListings.form.location.label}</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="e.g., Ashanti Region, GH" {...field} />
+                                                <Input placeholder={t.myListings.form.location.placeholder} {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
@@ -284,9 +285,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                 />
                                 <DialogFooter>
                                     <DialogClose asChild>
-                                        <Button type="button" variant="ghost">Cancel</Button>
+                                        <Button type="button" variant="ghost">{t.myListings.form.cancel}</Button>
                                     </DialogClose>
-                                    <Button type="submit">Save Product</Button>
+                                    <Button type="submit">{t.myListings.form.save}</Button>
                                 </DialogFooter>
                             </form>
                         </Form>
@@ -297,7 +298,7 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                  {farmerProducts.length > 0 ? farmerProducts.map(product => {
                     let Icon = null;
                     if (product.title.toLowerCase().includes('tomatoes')) {
-                        Icon = ICONS['Tomato'];
+                        Icon = GiTomato;
                     } else {
                         const agroGood = getAgroGoodById(product.category === 'grain' ? product.title.toLowerCase().split(' ')[1] : product.title.toLowerCase());
                         if (agroGood) {
@@ -324,9 +325,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                                  </CardHeader>
                                  <CardContent className="p-0 mt-2 space-y-2">
                                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                                        <div className="font-semibold">{formatCurrency(product.price)} <span className="font-normal text-muted-foreground">per {product.unit}</span></div>
+                                        <div className="font-semibold">{formatCurrency(product.price)} <span className="font-normal text-muted-foreground">{t.marketplace.perUnit.replace('{unit}', product.unit)}</span></div>
                                         <div className="text-muted-foreground">|</div>
-                                        <div><span className="font-semibold">{product.quantity}</span> units available</div>
+                                        <div><span className="font-semibold">{product.quantity}</span> {t.myListings.form.unit.label.toLowerCase()}s {t.myListings.form.status.available.toLowerCase()}</div>
                                         <div className="text-muted-foreground">|</div>
                                         <div>{product.location}</div>
                                     </div>
@@ -335,25 +336,25 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                              <CardFooter className="p-0 w-full md:w-auto flex flex-row md:flex-col justify-end md:justify-start items-center gap-2">
                                 <Button variant="outline" size="sm" onClick={() => handleEdit(product)} className="w-full sm:w-auto">
                                     <FaPen className="mr-2 h-4 w-4" />
-                                    Edit
+                                    {t.myListings.form.edit}
                                 </Button>
                                 <AlertDialog>
                                     <AlertDialogTrigger asChild>
                                         <Button variant="destructive" size="sm" className="w-full sm:w-auto">
                                             <FaTrash className="mr-2 h-4 w-4" />
-                                            Delete
+                                            {t.myListings.form.delete}
                                         </Button>
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
-                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                            <AlertDialogTitle>{t.myListings.deleteConfirmation.title}</AlertDialogTitle>
                                             <AlertDialogDescription>
-                                                This action cannot be undone. This will permanently delete this product listing.
+                                                {t.myListings.deleteConfirmation.description}
                                             </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
-                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                            <AlertDialogAction onClick={() => handleDelete(product.id)}>Yes, delete</AlertDialogAction>
+                                            <AlertDialogCancel>{t.myListings.deleteConfirmation.cancel}</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDelete(product.id)}>{t.myListings.deleteConfirmation.confirm}</AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
                                 </AlertDialog>
@@ -364,9 +365,9 @@ export function MyListingsClient({ initialProducts }: { initialProducts: Product
                      <Card className="text-center p-8 border-dashed">
                          <div className="flex flex-col items-center gap-4">
                             <FaShoppingCart className="w-16 h-16 text-muted-foreground" />
-                            <CardTitle>You have no products listed</CardTitle>
+                            <CardTitle>{t.myListings.noProducts.title}</CardTitle>
                              <CardContent className="pt-0">
-                               <p>Click 'Add Product' to create your first listing.</p>
+                               <p>{t.myListings.noProducts.description}</p>
                             </CardContent>
                          </div>
                     </Card>

@@ -1,3 +1,4 @@
+
 import { getAgroGoodById, getAgroGoods } from '@/lib/data';
 import { ProductDetailClient } from '@/components/ProductDetailClient';
 import { notFound } from 'next/navigation';
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }
   }
   return {
-    title: `${good.name} Price Trends | AgriValue`,
+    title: `${good.name} Price Trends | AgroMarket`,
     description: `View detailed market data and price trends for ${good.name}.`,
   }
 }
