@@ -7,7 +7,7 @@ import { DayPicker, type DayProps } from 'react-day-picker';
 import { isSameDay, getDaysInMonth, startOfMonth } from 'date-fns';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, CalendarCheck2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CalendarCheck2, Percent } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
@@ -51,7 +51,6 @@ function MoonPhaseIcon({ illumination, phase, className }: { illumination: numbe
 
     // Determine which side is lit
     const litSide = isWaning ? 'right' : 'left';
-    const darkSide = isWaning ? 'left' : 'right';
     
     // Determine the color of the main circle based on the phase
     const mainCircleColor = useMemo(() => {
@@ -149,7 +148,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
         )}>
             {data && (
                 <div className="absolute top-1 right-1">
-                    <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-4 h-4"/>
+                    <MoonPhaseIcon illumination={data.illumination} phase={data.phase} className="w-6 h-6"/>
                 </div>
             )}
              {tasksForDay.length > 0 && (
@@ -167,6 +166,8 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
     );
     
     const popoverContent = useMemo(() => {
+        if (!data) return null;
+
         const content = [];
         if (tasksForDay.length > 0) {
             content.push(
@@ -178,9 +179,21 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
                 </div>
             );
         }
+
+        const illuminationPercent = (data.illumination * 100).toFixed(1);
+        content.push(
+             <div key="illumination" className="flex items-center gap-2 mt-2">
+                <Percent className="w-4 h-4 text-muted-foreground" />
+                <div>
+                    <p className="font-bold">{t.moonCalendar.illumination}</p>
+                    <p className="text-sm">{illuminationPercent}%</p>
+                </div>
+            </div>
+        );
+
         if (insight) {
             if (content.length > 0) {
-                 content.push(<hr key="divider" className="my-2" />);
+                 content.push(<hr key="divider-insight" className="my-2" />);
             }
             content.push(
                 <div key="insight">
@@ -191,7 +204,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
         }
         return content.length > 0 ? content : null;
 
-    }, [tasksForDay, insight, t]);
+    }, [data, tasksForDay, insight, t]);
 
 
     if (popoverContent) {

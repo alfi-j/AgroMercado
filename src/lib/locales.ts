@@ -229,6 +229,7 @@ Maize is ready for harvest approximately 3-4 months after planting. For fresh co
         legendTitle: 'Moon Phase Legend',
         legendDescription: 'The key phases of the moon for the month.',
         growingInsight: 'Growing Insight',
+        illumination: 'Illumination',
         phases: {
             newMoon: 'New Moon',
             waxingCrescent: 'Waxing Crescent',
@@ -527,6 +528,7 @@ El maíz está listo para la cosecha aproximadamente 3-4 meses después de la si
         legendTitle: 'Leyenda de Fases Lunares',
         legendDescription: 'Las fases clave de la luna para el mes.',
         growingInsight: 'Consejo de Cultivo',
+        illumination: 'Iluminación',
         phases: {
             newMoon: 'Luna Nueva',
             waxingCrescent: 'Luna Creciente',
