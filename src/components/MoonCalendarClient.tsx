@@ -26,10 +26,10 @@ interface MoonData {
 }
 
 const legendPhases = (t: any) => [
-    { name: t.moonCalendar.phases.newMoon, illumination: 0.01, phase: 'New Moon' },
-    { name: t.moonCalendar.phases.firstQuarter, illumination: 0.5, phase: 'First Quarter' },
-    { name: t.moonCalendar.phases.fullMoon, illumination: 1, phase: 'Full Moon' },
-    { name: t.moonCalendar.phases.lastQuarter, illumination: 0.5, phase: 'Last Quarter' },
+    { name: t.moonCalendar.phases.newMoon, illumination: 0.01, phase: 'New Moon' as const },
+    { name: t.moonCalendar.phases.firstQuarter, illumination: 0.5, phase: 'First Quarter' as const },
+    { name: t.moonCalendar.phases.fullMoon, illumination: 1, phase: 'Full Moon' as const },
+    { name: t.moonCalendar.phases.lastQuarter, illumination: 0.5, phase: 'Last Quarter' as const },
 ];
 
 const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCalendar']['phases'] } = {
@@ -157,7 +157,7 @@ function MoonDay({ date, displayMonth, ...props }: DayProps & { data?: MoonData,
         
         return content.length > 0 ? content : null;
 
-    }, [data, tasksForDay, insight, t, settings.language]);
+    }, [data, tasksForDay, insight, t, settings.language, translatedPhase]);
 
 
     if (popoverContent && !isOutside) {
