@@ -38,8 +38,8 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
             {Icon && <Icon className="w-8 h-8 text-primary" />}
         </div>
         <div className="text-center sm:text-left">
-            <h1 className="text-3xl sm:text-4xl font-bold font-headline">{t.goods[good.id] || good.name}</h1>
-            <p className="text-muted-foreground">{t.descriptions[good.id] || good.description}</p>
+            <h1 className="text-3xl sm:text-4xl font-bold font-headline">{t.goods[good.id as keyof typeof t.goods] || good.name}</h1>
+            <p className="text-muted-foreground">{t.descriptions[good.id as keyof typeof t.descriptions] || good.description}</p>
         </div>
       </div>
       
@@ -122,22 +122,22 @@ export function ProductDetailClient({ good }: { good: AgroGood }) {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5" />
-            {t.product.growingGuide}
-          </CardTitle>
-          <CardDescription>{t.product.growingGuideDesc}</CardDescription>
-        </CardHeader>
-        <CardContent>
-            {guide && (
-                <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
-                    <ReactMarkdown>{guide}</ReactMarkdown>
-                </div>
-            )}
-        </CardContent>
-      </Card>
+      {guide && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BookOpen className="w-5 h-5" />
+                {t.product.growingGuide}
+              </CardTitle>
+              <CardDescription>{t.product.growingGuideDesc}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                    <div className="prose prose-sm max-w-none text-foreground dark:prose-invert">
+                        <ReactMarkdown>{guide}</ReactMarkdown>
+                    </div>
+            </CardContent>
+          </Card>
+      )}
     </div>
   );
 }
