@@ -32,47 +32,48 @@ const legendPhases = (t: any) => [
 
 function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
     const size = className ? parseInt(className.match(/w-(\d+)/)?.[1] || '6', 10) * 4 : 24; // convert tailwind width to pixels
-    const isWaning = phase.toLowerCase().includes('waning');
-    const isFullOrNew = phase.toLowerCase().includes('full') || phase.toLowerCase().includes('new');
-    
-    // Calculate the horizontal offset for the shadow terminator
-    // This creates the crescent/gibbous shape
-    const terminatorX = useMemo(() => {
-        if (isFullOrNew) return size / 2; // Full circle for full/new moon
+    const isWaning = phase === 'Waning Crescent' || phase === 'Last Quarter' || phase === 'Waning Gibbous';
+    const isFullOrNew = phase === 'Full Moon' || phase === 'New Moon';
 
-        const phasePercent = isWaning ? (1 - illumination) * 2 : (illumination) * 2;
+    // Calculate the horizontal radius of the shadow ellipse (the terminator)
+    const terminatorRx = useMemo(() => {
+        if (isFullOrNew) return size / 2;
         
-        if (phasePercent <= 1) { // Crescent to Quarter
-            return size * phasePercent / 2;
-        } else { // Gibbous to Full
-            return size * (1 - (phasePercent - 1) / 2);
-        }
+        // This maps the illumination (0 to 1) to a value from 1 to 0 and back to 1
+        // It represents the horizontal radius of the shadow ellipse.
+        // At quarter phases (illumination ~0.25 or ~0.75), rx should be near 0.
+        // At new/full phases, rx should be near size/2.
+        const phaseValue = (ageInCycle: number) => Math.cos(ageInCycle * Math.PI * 2);
+        const age = isWaning ? 1 - (illumination / 2) : illumination / 2;
+
+        // Use absolute value because the ellipse radius cannot be negative
+        return Math.abs(phaseValue(age)) * (size / 2 - 2);
+
     }, [illumination, isWaning, isFullOrNew, size]);
 
-    // Determine which side is lit
-    const litSide = isWaning ? 'right' : 'left';
+
+    // Determine which side is lit based on the phase
+    const litSideColor = '#fde047'; // yellow
+    const darkSideColor = '#1f2937'; // dark gray
+
+    // New moon is fully dark, Full moon is fully lit
+    const baseCircleColor = phase === 'New Moon' ? darkSideColor : litSideColor;
     
-    // Determine the color of the main circle based on the phase
-    const mainCircleColor = useMemo(() => {
-        if (phase === 'New Moon') return '#1f2937'; // Dark for new moon
-        if (phase === 'Full Moon') return '#fde047'; // Light for full moon
-        return litSide === 'left' ? '#fde047' : '#1f2937';
-    }, [phase, litSide]);
-
-    const shadowCircleColor = mainCircleColor === '#fde047' ? '#1f2937' : '#fde047';
-
+    // For waning phases, the dark side is on the left. For waxing, it's on the right.
+    const shadowCircleColor = isWaning ? litSideColor : darkSideColor;
+    
     return (
         <div title={phase} className={cn("relative rounded-full border-2 border-slate-600", className)} style={{ width: size, height: size }}>
             <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rounded-full">
                 {/* Base circle */}
-                <circle cx={size/2} cy={size/2} r={size/2 - 2} fill={mainCircleColor} />
+                <circle cx={size/2} cy={size/2} r={size/2 - 2} fill={baseCircleColor} />
                 
                 {/* Terminator shadow ellipse */}
                 {!isFullOrNew && (
                     <ellipse 
                         cx={size/2} 
                         cy={size/2} 
-                        rx={terminatorX} 
+                        rx={terminatorRx} 
                         ry={size/2 - 2} 
                         fill={shadowCircleColor}
                     />
