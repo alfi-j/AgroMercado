@@ -42,27 +42,25 @@ function CommoditySkeleton() {
 
 export function DashboardClient({ initialGoods }: { initialGoods: AgroGood[] }) {
   const [goods, setGoods] = useState<AgroGood[]>(initialGoods || []);
-  const [isLoading, setIsLoading] = useState(!initialGoods);
+  const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { formatCurrency, t } = useSettings();
 
   useEffect(() => {
     const fetchCommodities = async () => {
-        if (!initialGoods) {
-            setIsLoading(true);
-            try {
-                const response = await fetch('/api/commodities');
-                const data = await response.json();
-                setGoods(data);
-            } catch (error) {
-                console.error("Failed to fetch commodities", error);
-            } finally {
-                setIsLoading(false);
-            }
+        setIsLoading(true);
+        try {
+            const response = await fetch('/api/commodities');
+            const data = await response.json();
+            setGoods(data);
+        } catch (error) {
+            console.error("Failed to fetch commodities", error);
+        } finally {
+            setIsLoading(false);
         }
     };
     fetchCommodities();
-  }, [initialGoods]);
+  }, []);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
