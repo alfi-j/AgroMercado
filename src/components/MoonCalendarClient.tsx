@@ -16,6 +16,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { locales } from '@/lib/locales';
 import { es } from 'date-fns/locale';
 import { getMoonPhase, type MoonPhase } from '@/lib/moon';
+import { MoonPhaseIcon } from './MoonPhaseIcon';
+
 
 interface MoonData {
     day: number;
@@ -29,69 +31,6 @@ const legendPhases = (t: any) => [
     { name: t.moonCalendar.phases.fullMoon, illumination: 1, phase: 'Full Moon' },
     { name: t.moonCalendar.phases.lastQuarter, illumination: 0.5, phase: 'Last Quarter' },
 ];
-
-function MoonPhaseIcon({ illumination, phase, className }: { illumination: number, phase: string, className?: string }) {
-    const size = className ? parseInt(className.match(/w-(\d+)/)?.[1] || '6', 10) * 4 : 24; // convert tailwind width to pixels
-    const r = size / 2 - 1; // radius
-    
-    // Determine which side is lit based on the phase
-    const isWaning = phase.includes('Waning') || phase === 'Last Quarter';
-    const isFullOrNew = phase === 'Full Moon' || phase === 'New Moon';
-
-    // Simplified illumination calculation for visualization
-    // illumination: 0 -> New, 0.25 -> First Q, 0.5 -> Full, 0.75 -> Last Q
-    // We map this to a value from -1 to 1 for our ellipse calculation
-    let phaseValue = (illumination - 0.5) * 2;
-    if (phase === 'First Quarter' || phase === 'Last Quarter') {
-        phaseValue = 0;
-    }
-     if (phase === 'New Moon') {
-        phaseValue = -1;
-    }
-     if (phase === 'Full Moon') {
-        phaseValue = 1;
-    }
-
-    const rx = Math.abs(phaseValue * r);
-
-    const litSideColor = '#fde047'; // yellow-400
-    const darkSideColor = '#4b5563'; // gray-600
-
-    return (
-        <div title={phase} className={cn("relative rounded-full", className)} style={{ width: size, height: size }}>
-            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="rounded-full bg-transparent">
-                 <defs>
-                    <clipPath id="moon-clip">
-                        <circle cx={size/2} cy={size/2} r={r} />
-                    </clipPath>
-                </defs>
-                <g clipPath="url(#moon-clip)">
-                    {/* Dark side of the moon */}
-                    <circle cx={size/2} cy={size/2} r={r} fill={darkSideColor} />
-
-                    {/* Lit side of the moon */}
-                    <ellipse
-                        cx={size/2}
-                        cy={size/2}
-                        rx={r}
-                        ry={r}
-                        fill={litSideColor}
-                        transform={`rotate(${isWaning ? 180 : 0} ${size/2} ${size/2})`}
-                    />
-                    <ellipse
-                        cx={size/2}
-                        cy={size/2}
-                        rx={rx}
-                        ry={r}
-                        fill={isWaning ? litSideColor : darkSideColor}
-                         transform={`rotate(${isWaning ? 180 : 0} ${size/2} ${size/2})`}
-                    />
-                </g>
-                <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="hsl(var(--muted-foreground))" strokeWidth="1" />
-            </svg>
-        </div>
-    );
-}
 
 const phaseTranslationMap: { [key: string]: keyof typeof locales['es']['moonCalendar']['phases'] } = {
     "New Moon": "newMoon",
