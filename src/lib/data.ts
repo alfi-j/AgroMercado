@@ -1,4 +1,5 @@
 
+
 import type { IconType } from 'react-icons';
 import { FaCarrot, FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaCube, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog } from 'react-icons/fa';
 import { GiChocolateBar, GiCoffeeBeans, GiCorn, GiCottonFlower, GiGrain, GiMeat, GiPalmTree, GiSugarCane, GiWheat } from 'react-icons/gi';
@@ -23,7 +24,7 @@ export const ICONS: Record<string, IconType> = {
   Wheat: GiWheat,
   Rice: GiGrain,
   Soybean: FaSeedling,
-  Sugar: GiSugarCane,
+  Sugar: FaCube,
   Cotton: GiCottonFlower,
   Orange: FaCarrot, // Using carrot as a stand-in for citrus fruit
   "Live-Cattle": GiMeat,
