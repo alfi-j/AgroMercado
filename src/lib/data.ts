@@ -1,7 +1,7 @@
 
 
 import type { IconType } from 'react-icons';
-import { FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaCube, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog } from 'react-icons/fa';
+import { FaLeaf, FaRegCalendarAlt, FaSeedling, FaShoppingCart, FaDollarSign, FaWeightHanging, FaChartLine, FaRegUserCircle, FaSignOutAlt, FaSignInAlt, FaSync, FaArrowUp, FaArrowDown, FaRegClock, FaRegCalendarCheck, FaPercentage, FaPen, FaTrash, FaPlusCircle, FaBox, FaBriefcase, FaRegMap, FaHome, FaCog, FaMoon, FaRegListAlt, FaRegComments, FaRegSun, FaCloud, FaTint, FaTag, FaPaw, FaRegBuilding, FaTree, FaSmog } from 'react-icons/fa';
 import { GiChocolateBar, GiCoffeeBeans, GiCorn, GiCottonFlower, GiGrain, GiMeat, GiPalmTree, GiSugarCane, GiWheat, GiOrangeSlice } from 'react-icons/gi';
 import { IoIosWater, IoMdResize, IoIosTrendingUp, IoIosTrendingDown, IoMdListBox, IoMdChatboxes } from 'react-icons/io';
 import { BsGraphUp, BsBook, BsWallet2, BsCalendarDate, BsFillPersonFill } from 'react-icons/bs';
@@ -24,7 +24,7 @@ export const ICONS: Record<string, IconType> = {
   Wheat: GiWheat,
   Rice: GiGrain,
   Soybean: FaSeedling,
-  Sugar: FaCube,
+  Sugar: GiSugarCane,
   Cotton: GiCottonFlower,
   Orange: GiOrangeSlice,
   "Live-Cattle": GiMeat,
@@ -35,7 +35,7 @@ export const ICONS: Record<string, IconType> = {
   Cloud: FaCloud,
   Citrus: GiOrangeSlice,
   Beef: GiMeat,
-  Component: FaCube,
+  Component: GiSugarCane,
   Palm: GiPalmTree,
 };
 
