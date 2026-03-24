@@ -1,0 +1,38 @@
+
+[
+  {
+    "id": "user_01",
+    "role": "farmer",
+    "name": "María Rodriguez",
+    "email": "maria@farm.com",
+    "password": "hashed_pw_maria",
+    "verified": true,
+    "location": "Ashanti Region, GH"
+  },
+  {
+    "id": "user_02",
+    "role": "buyer",
+    "name": "John Doe",
+    "email": "john.doe@buyer.com",
+    "password": "hashed_pw_john",
+    "verified": true
+  },
+    {
+    "id": "user_03",
+    "role": "farmer",
+    "name": "Kwame Nkrumah",
+    "email": "kwame@farm.com",
+    "password": "hashed_pw_kwame",
+    "verified": true,
+    "location": "Central Region, GH"
+  },
+    {
+    "id": "user_04",
+    "role": "farmer",
+    "name": "Catalina Pérez",
+    "email": "catalina@finca.com",
+    "password": "hashed_pw_catalina",
+    "verified": false,
+    "location": "Tolima, CO"
+  }
+]

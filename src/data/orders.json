@@ -1,0 +1,19 @@
+
+[
+    {
+        "id": "order_01",
+        "buyerId": "user_02",
+        "items": [
+            {
+                "productId": "prod_01",
+                "quantity": 20,
+                "price": 25.00
+            }
+        ],
+        "total": 500.00,
+        "status": "pending",
+        "deliveryMethod": "pickup",
+        "createdAt": "2025-08-02T09:30:00Z",
+        "updatedAt": "2025-08-02T09:30:00Z"
+    }
+]

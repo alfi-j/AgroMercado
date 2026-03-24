@@ -1,0 +1,12 @@
+
+[
+    {
+        "id": "rev_01",
+        "orderId": "order_01",
+        "productId": "prod_01",
+        "buyerId": "user_02",
+        "rating": 5,
+        "comment": "Excellent quality maize! The delivery was quick and the seller was very responsive. Highly recommend.",
+        "timestamp": "2025-08-05T14:00:00Z"
+    }
+]

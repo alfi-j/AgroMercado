@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 60 56% 91%;
+    --foreground: 20 15% 20%;
+    --card: 60 56% 93%;
+    --card-foreground: 20 15% 20%;
+    --popover: 60 56% 91%;
+    --popover-foreground: 20 15% 20%;
+    --primary: 80 60% 34%;
+    --primary-foreground: 60 100% 97%;
+    --secondary: 80 20% 80%;
+    --secondary-foreground: 80 60% 20%;
+    --muted: 80 20% 85%;
+    --muted-foreground: 20 15% 40%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 40 100% 15%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 80 20% 75%;
+    --input: 80 20% 80%;
+    --ring: 80 60% 34%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 80 25% 96%;
+    --sidebar-foreground: 80 60% 20%;
+    --sidebar-primary: 80 60% 34%;
+    --sidebar-primary-foreground: 60 100% 97%;
+    --sidebar-accent: 80 30% 90%;
+    --sidebar-accent-foreground: 80 60% 20%;
+    --sidebar-border: 80 20% 85%;
+    --sidebar-ring: 80 60% 34%;
+  }
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 80 60% 45%;
+    --primary-foreground: 60 100% 97%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 51 100% 60%;
+    --accent-foreground: 40 100% 15%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 27%;
+    --input: 217 33% 27%;
+    --ring: 80 60% 45%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 80 60% 45%;
+    --sidebar-primary-foreground: 60 100% 97%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 27%;
+    --sidebar-ring: 80 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* OpenLayers map container styles */
+html, body, #root, #__next {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Force OpenLayers to fill container using viewport units */
+.ol-viewport {
+  width: 100vw !important;
+  height: 100vh !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-map {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-layer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-layer canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Target the actual OpenLayers canvas element */
+canvas.ol-unselectable {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Ensure app layout containers have proper dimensions */
+.flex.flex-col.min-h-svh {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content area */
+main.flex-1 {
+  flex: 1;
+  min-height: 0; /* Allow shrinking */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force OpenLayers to fill container */
+.ol-viewport {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-map {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-layer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ol-layer canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Target the actual OpenLayers canvas element */
+canvas.ol-unselectable {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Map Toolbar Styles */
+.map-toolbar {
+  @apply bg-background border rounded-lg shadow-lg;
+}
+
+.map-toolbar-button {
+  @apply h-10 w-10 p-0 hover:bg-muted transition-colors;
+}
+
+.map-toolbar-button.active {
+  @apply bg-primary text-primary-foreground;
+}
+
+.map-toolbar-separator {
+  @apply w-px h-6 bg-border mx-2;
+}
+
+/* OpenLayers Popup Styles */
+.ol-popup {
+  position: absolute;
+  background-color: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid #cccccc;
+  bottom: 12px;
+  left: -50%;
+  transform: translateX(50%);
+  min-width: 250px;
+  z-index: 1000;
+}
+
+.ol-popup:after, .ol-popup:before {
+  top: 100%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.ol-popup:after {
+  border-top-color: white;
+  border-width: 10px;
+  left: 50%;
+  margin-left: -10px;
+}
+
+.ol-popup:before {
+  border-top-color: #cccccc;
+  border-width: 11px;
+  left: 50%;
+  margin-left: -11px;
+}
+
+/* Measurement Tooltip Styles */
+.ol-tooltip {
+  position: relative;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+  pointer-events: none;
+  margin-bottom: 30px;
+}
+
+.ol-tooltip-measure {
+  opacity: 0.9;
+  font-weight: bold;
+}
+
+.ol-tooltip-static {
+  background-color: #333;
+  color: white;
+  border: 1px solid #666;
+}
+
+/* Drawing layer styles */
+.ol-drawing {
+  cursor: crosshair;
+}
+
+.ol-modify {
+  cursor: move;
+}

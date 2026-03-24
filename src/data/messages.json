@@ -1,0 +1,21 @@
+
+[
+    {
+        "id": "msg_01",
+        "orderId": "order_01",
+        "fromUserId": "user_02",
+        "toUserId": "user_01",
+        "content": "Hi María, I'm interested in the organic maize. Is it possible to arrange delivery for next week?",
+        "timestamp": "2025-08-02T10:00:00Z",
+        "isRead": true
+    },
+    {
+        "id": "msg_02",
+        "orderId": "order_01",
+        "fromUserId": "user_01",
+        "toUserId": "user_02",
+        "content": "Hello! Yes, that works for me. We can deliver on Wednesday. Does that suit you?",
+        "timestamp": "2025-08-02T10:05:00Z",
+        "isRead": false
+    }
+]

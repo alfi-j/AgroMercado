@@ -1,0 +1,214 @@
+[
+  {
+    "id": "field_001",
+    "name": "Main Farm Field",
+    "ownerId": "user_01",
+    "center": {
+      "lat": 6.6833,
+      "lng": -1.6167
+    },
+    "area": 12.5,
+    "boundary": [
+      {"lat": 6.6823, "lng": -1.6177},
+      {"lat": 6.6843, "lng": -1.6177},
+      {"lat": 6.6843, "lng": -1.6157},
+      {"lat": 6.6823, "lng": -1.6157},
+      {"lat": 6.6823, "lng": -1.6177}
+    ],
+    "cropType": "Maize",
+    "plantingDate": "2025-03-15",
+    "status": "active",
+    "sectors": [
+      {
+        "id": "sector_001",
+        "fieldId": "field_001",
+        "name": "Northern Section",
+        "boundary": [
+          {"lat": 6.6833, "lng": -1.6177},
+          {"lat": 6.6843, "lng": -1.6177},
+          {"lat": 6.6843, "lng": -1.6167},
+          {"lat": 6.6833, "lng": -1.6167},
+          {"lat": 6.6833, "lng": -1.6177}
+        ],
+        "cropType": "Maize",
+        "plantingDate": "2025-03-15",
+        "area": 6.25,
+        "status": "active",
+        "color": "#FF6B6B",
+        "notes": "High yield variety planted",
+        "createdAt": "2025-03-15T10:00:00Z",
+        "updatedAt": "2025-03-15T10:00:00Z"
+      },
+      {
+        "id": "sector_002",
+        "fieldId": "field_001",
+        "name": "Southern Section",
+        "boundary": [
+          {"lat": 6.6823, "lng": -1.6177},
+          {"lat": 6.6833, "lng": -1.6177},
+          {"lat": 6.6833, "lng": -1.6167},
+          {"lat": 6.6823, "lng": -1.6167},
+          {"lat": 6.6823, "lng": -1.6177}
+        ],
+        "cropType": "Beans",
+        "plantingDate": "2025-03-20",
+        "area": 6.25,
+        "status": "active",
+        "color": "#4ECDC4",
+        "notes": "Intercropping with maize",
+        "createdAt": "2025-03-20T10:00:00Z",
+        "updatedAt": "2025-03-20T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-03-01T10:00:00Z",
+    "updatedAt": "2025-03-20T15:30:00Z"
+  },
+  {
+    "id": "field_002",
+    "name": "Hillside Orchard",
+    "ownerId": "user_01",
+    "center": {
+      "lat": 6.7000,
+      "lng": -1.5833
+    },
+    "area": 8.2,
+    "boundary": [
+      {"lat": 6.6980, "lng": -1.5853},
+      {"lat": 6.7020, "lng": -1.5853},
+      {"lat": 6.7020, "lng": -1.5813},
+      {"lat": 6.6980, "lng": -1.5813},
+      {"lat": 6.6980, "lng": -1.5853}
+    ],
+    "cropType": "Citrus",
+    "plantingDate": "2024-05-10",
+    "status": "active",
+    "sectors": [
+      {
+        "id": "sector_003",
+        "fieldId": "field_002",
+        "name": "Orange Grove",
+        "boundary": [
+          {"lat": 6.6990, "lng": -1.5853},
+          {"lat": 6.7020, "lng": -1.5853},
+          {"lat": 6.7020, "lng": -1.5833},
+          {"lat": 6.6990, "lng": -1.5833},
+          {"lat": 6.6990, "lng": -1.5853}
+        ],
+        "cropType": "Oranges",
+        "plantingDate": "2024-05-10",
+        "area": 4.1,
+        "status": "active",
+        "color": "#FFEAA7",
+        "notes": "Valencia variety, 3-year-old trees",
+        "createdAt": "2024-05-10T09:00:00Z",
+        "updatedAt": "2025-02-15T14:20:00Z"
+      },
+      {
+        "id": "sector_004",
+        "fieldId": "field_002",
+        "name": "Lemon Section",
+        "boundary": [
+          {"lat": 6.6980, "lng": -1.5853},
+          {"lat": 6.7010, "lng": -1.5853},
+          {"lat": 6.7010, "lng": -1.5833},
+          {"lat": 6.6980, "lng": -1.5833},
+          {"lat": 6.6980, "lng": -1.5853}
+        ],
+        "cropType": "Lemons",
+        "plantingDate": "2024-06-01",
+        "area": 4.1,
+        "status": "active",
+        "color": "#96CEB4",
+        "notes": "Eureka lemon trees, recently pruned",
+        "createdAt": "2024-06-01T11:00:00Z",
+        "updatedAt": "2025-03-01T09:15:00Z"
+      }
+    ],
+    "createdAt": "2024-05-01T08:00:00Z",
+    "updatedAt": "2025-03-01T09:15:00Z"
+  },
+  {
+    "id": "field_003",
+    "name": "Greenhouse Complex",
+    "ownerId": "user_03",
+    "center": {
+      "lat": 4.8333,
+      "lng": -74.0000
+    },
+    "area": 2.8,
+    "boundary": [
+      {"lat": 4.8323, "lng": -74.0010},
+      {"lat": 4.8343, "lng": -74.0010},
+      {"lat": 4.8343, "lng": -73.9990},
+      {"lat": 4.8323, "lng": -73.9990},
+      {"lat": 4.8323, "lng": -74.0010}
+    ],
+    "cropType": "Vegetables",
+    "plantingDate": "2025-02-01",
+    "status": "active",
+    "sectors": [
+      {
+        "id": "sector_005",
+        "fieldId": "field_003",
+        "name": "Tomato House",
+        "boundary": [
+          {"lat": 4.8328, "lng": -74.0005},
+          {"lat": 4.8338, "lng": -74.0005},
+          {"lat": 4.8338, "lng": -73.9995},
+          {"lat": 4.8328, "lng": -73.9995},
+          {"lat": 4.8328, "lng": -74.0005}
+        ],
+        "cropType": "Tomatoes",
+        "plantingDate": "2025-02-15",
+        "area": 1.0,
+        "status": "active",
+        "color": "#DDA0DD",
+        "notes": "Cherry tomato variety, hydroponic system",
+        "createdAt": "2025-02-15T07:00:00Z",
+        "updatedAt": "2025-03-10T16:45:00Z"
+      },
+      {
+        "id": "sector_006",
+        "fieldId": "field_003",
+        "name": "Pepper Section",
+        "boundary": [
+          {"lat": 4.8333, "lng": -74.0005},
+          {"lat": 4.8343, "lng": -74.0005},
+          {"lat": 4.8343, "lng": -73.9995},
+          {"lat": 4.8333, "lng": -73.9995},
+          {"lat": 4.8333, "lng": -74.0005}
+        ],
+        "cropType": "Bell Peppers",
+        "plantingDate": "2025-02-20",
+        "area": 0.9,
+        "status": "active",
+        "color": "#98D8C8",
+        "notes": "Red and yellow varieties, drip irrigation",
+        "createdAt": "2025-02-20T08:30:00Z",
+        "updatedAt": "2025-03-12T11:20:00Z"
+      },
+      {
+        "id": "sector_007",
+        "fieldId": "field_003",
+        "name": "Herb Garden",
+        "boundary": [
+          {"lat": 4.8323, "lng": -74.0005},
+          {"lat": 4.8333, "lng": -74.0005},
+          {"lat": 4.8333, "lng": -73.9995},
+          {"lat": 4.8323, "lng": -73.9995},
+          {"lat": 4.8323, "lng": -74.0005}
+        ],
+        "cropType": "Herbs",
+        "plantingDate": "2025-01-10",
+        "area": 0.9,
+        "status": "active",
+        "color": "#F7DC6F",
+        "notes": "Basil, cilantro, and parsley, organic growing",
+        "createdAt": "2025-01-10T09:15:00Z",
+        "updatedAt": "2025-03-05T13:30:00Z"
+      }
+    ],
+    "createdAt": "2025-01-01T06:00:00Z",
+    "updatedAt": "2025-03-12T11:20:00Z"
+  }
+]
